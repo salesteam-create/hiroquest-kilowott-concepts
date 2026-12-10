@@ -179,9 +179,12 @@
     const cw = sm ? Math.min(innerWidth * .27, 130) : Math.min(innerWidth * .13, 230);
     const cx = sm ? 0 : -innerWidth * .14, cy = sm ? -innerHeight * .16 : innerHeight * .02;
     allCards.forEach(c => c.style.setProperty('--cw', cw + 'px'));
+    // three cards each side of the big one, each stepping out far enough to show itself
+    const n = fanCards.length, left = Math.ceil(n / 2);
     const poses = fanCards.map((c, i) => {
-      const k = i - 3;
-      return { x: cx + k * cw * (sm ? .36 : .5), y: cy + Math.abs(k) ** 1.6 * (sm ? 6 : 10) + (sm ? 10 : 20), rotation: k * 7, z: -Math.abs(k) * 40 - 30, scale: .92 };
+      const side = i < left ? -1 : 1, j = i < left ? left - i : i - left + 1;
+      const x0 = sm ? .62 : .66, st = sm ? .3 : .42;
+      return { x: cx + side * cw * (x0 + (j - 1) * st), y: cy + j ** 1.5 * (sm ? 5 : 9) + (sm ? 8 : 16), rotation: side * j * 6, z: -j * 40 - 30, scale: .92 - j * .02 };
     });
     poses.push({ x: cx, y: cy - (sm ? 6 : 14), rotation: 0, z: 120, scale: 1.16 });
     return poses;

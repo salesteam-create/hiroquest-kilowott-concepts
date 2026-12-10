@@ -120,21 +120,60 @@ window.HQ_SCENES = () => {
   };
   const cardHTML = (base, pop, alt) => `<div class="card__float"><div class="card__in"><img class="card__base" src="${base}" alt="${alt}" loading="lazy" draggable="false">${pop ? `<img class="card__pop" src="${pop}" alt="" loading="lazy" draggable="false">` : ''}<div class="card__foil"></div><div class="card__glare"></div></div></div>`;
 
-  /* ---------- Double Helix: box, packs, options ---------- */
-  const orbit = $('#s3orbit');
-  for (let i = 0; i < 10; i++) { const im = document.createElement('img'); im.src = 'img/pack.webp'; im.alt = ''; im.loading = 'lazy'; im.style.setProperty('--a', i * 36 + 'deg'); orbit.appendChild(im); }
-  const packs = $$('img', orbit), lent = $$('.s3box__lent span');
+  /* ---------- Double Helix: the box in front of its 12 packs, a live helix behind ---------- */
+  const dhPacks = $('#dhPacks');
+  const packs = Array.from({ length: 12 }, (_, i) => {
+    const im = document.createElement('img'); im.src = 'img/pack.webp'; im.alt = ''; im.loading = 'lazy'; im.draggable = false;
+    im.style.setProperty('--a', (i - 5.5) * 13 + 'deg'); im.style.setProperty('--i', i); dhPacks.appendChild(im);
+    return im;
+  });
   tiltTile($('#boxTile')); tiltTile($('.gen__case'));
-  let lentI = 0;
-  if (!reduce) setInterval(() => { lentI = (lentI + 1) % 3; lent.forEach((l, i) => l.classList.toggle('is-on', i === lentI)); }, 1800);
-  const OPT = { box: ['box', 'Add the box to cart · $180'], case: ['case', 'Add the case to cart · $1,800'], blister: [null, 'Blister pre-order opens in December'] };
+  // the lenticular cover: the word flips between HIRO and HYRO as the pointer crosses the box
+  const lentEl = $('#dhLent');
+  $('#boxTile').addEventListener('pointermove', e => { const r = e.currentTarget.getBoundingClientRect(); lentEl.textContent = (e.clientX - r.left) / r.width > .5 ? 'HYRO' : 'HIRO'; });
+  if (!reduce) setInterval(() => { if (!$('#boxTile').classList.contains('is-hover')) lentEl.textContent = lentEl.textContent === 'HIRO' ? 'HYRO' : 'HIRO'; }, 2200);
+  const OPT = {
+    box: ['box', 'Add the box to cart · $180', 'img/p-dh-box.webp', 'Every box has at least one card numbered /50 or rarer.', 1],
+    case: ['case', 'Add the case to cart · $1,800', 'img/p-dh-case.webp', 'Every case has a 1/1, an autograph or a Founder’s Words card.', 0],
+    blister: [null, 'Blister pre-order opens in December', 'img/p-dh-blister.webp', 'Three packs in a blister. Pre-order opens in December.', 0]
+  };
   $$('.opt').forEach(b => b.addEventListener('click', () => {
+    if (b.classList.contains('is-on')) return;
     $$('.opt').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-checked', x === b); });
-    const [k, label] = OPT[b.dataset.opt], btn = $('#buyBtn');
+    const [k, label, img, guar, showPacks] = OPT[b.dataset.opt], btn = $('#buyBtn');
     btn.textContent = label; btn.disabled = !k; if (k) btn.dataset.add = k; else delete btn.dataset.add;
+    $('#dhGuar').textContent = guar;
+    const im = $('#dhImg');
+    if (reduce) { im.src = img; return; }
+    gsap.timeline().to('#boxTile', { rotationY: 90, scale: .9, duration: .2, ease: 'power2.in' }).add(() => { im.src = img; })
+      .fromTo('#boxTile', { rotationY: -90 }, { rotationY: 0, scale: 1, duration: .55, ease: 'back.out(1.6)' });
+    gsap.to(packs, { autoAlpha: showPacks ? 1 : .25, duration: .4 });
   }));
 
-  /* ---------- ten worlds ---------- */
+  // the helix: two strands, red for Hiro and blue for Hyro, twisting behind the box
+  const hx = $('#helix'), hctx = hx.getContext('2d');
+  let hxOn = false, hxT = 0;
+  const hxSize = () => { const r = hx.getBoundingClientRect(); hx.width = r.width * DPR; hx.height = r.height * DPR; };
+  const hxDraw = () => {
+    const w = hx.width, h = hx.height, cy = h * .5, amp = h * (small() ? .2 : .22), step = 26 * DPR, k = Math.PI * 2 / (w * (small() ? .9 : .55));
+    hctx.clearRect(0, 0, w, h);
+    for (let x = 0; x < w; x += step) {
+      const a = x * k + hxT, s = Math.sin(a), c = Math.cos(a);
+      hctx.strokeStyle = 'rgba(22,19,31,.07)'; hctx.lineWidth = 2 * DPR;
+      hctx.beginPath(); hctx.moveTo(x, cy + s * amp); hctx.lineTo(x, cy - s * amp); hctx.stroke();
+      [[1, '255,45,85'], [-1, '59,91,255']].forEach(([d, rgb]) => {
+        const front = c * d > 0, r = (front ? 7 : 4) * DPR;
+        hctx.fillStyle = `rgba(${rgb},${front ? .55 : .2})`;
+        hctx.beginPath(); hctx.arc(x, cy + s * amp * d, r, 0, Math.PI * 2); hctx.fill();
+      });
+    }
+  };
+  const hxLoop = () => { if (!hxOn) return; hxT += .012; hxDraw(); requestAnimationFrame(hxLoop); };
+  hxSize(); hxDraw();
+  addEventListener('resize', () => { hxSize(); hxDraw(); });
+  ScrollTrigger.create({ trigger: '#dh', start: 'top bottom', end: 'bottom top', onToggle: s => { hxOn = s.isActive && !reduce; if (hxOn) hxLoop(); } });
+
+  /* ---------- ten worlds: a ring dial, the chosen world spins in the middle ---------- */
   const WORLDS = [
     ['Astrals', 'Celestial rulers, worshipped by the near-numberless Kult.', '#b065ff', ''],
     ['Taurobons', 'A robot world where three machines learned to think.', '#ffb03a', ''],
@@ -147,27 +186,41 @@ window.HQ_SCENES = () => {
     ['Protea', 'A world of its own faction, waiting for Hiro’s arrival.', '#ff5ccf', 'protea'],
     ['Shamasaya', 'Ten worlds in. Is it still Hiro collecting the rings?', '#ffd36b', 'shamasaya']
   ];
-  const track = $('#s5track');
-  WORLDS.forEach(([n, t, glow], i) => {
+  const tex = i => `url(../assets/media/world-texture-${String(i + 2).padStart(2, '0')}.jpg)`;
+  const dial = $('#dial'), orbsEl = $('#dialOrbs'), planet = $('#dialPlanet');
+  let wi = 0, wRot = 0, wHover = false, wVis = false, wShown = reduce;
+  const orbs = WORLDS.map(([n, , glow], i) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'world'; b.style.setProperty('--glow', glow); b.style.setProperty('--tex', `url(../assets/media/world-texture-${String(i + 2).padStart(2, '0')}.jpg)`);
-    b.style.setProperty('--i', i);
-    b.innerHTML = `<span class="world__p"></span><span class="world__n">${String(i + 1).padStart(2, '0')}</span><span class="world__name">${n}</span>`;
-    b.setAttribute('aria-label', `World ${i + 1}: ${n}`);
-    b.addEventListener('click', () => openWorld(i));
-    track.appendChild(b);
+    b.type = 'button'; b.className = 'orb'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', `World ${i + 1}: ${n}`);
+    b.style.setProperty('--a', i * 36 + 'deg'); b.style.setProperty('--glow', glow); b.style.setProperty('--tex', tex(i));
+    b.innerHTML = `<span class="orb__p"></span><span class="orb__n">${String(i + 1).padStart(2, '0')}</span>`;
+    b.addEventListener('click', () => worldGo(i));
+    orbsEl.appendChild(b);
+    return b;
   });
-  const wp = $('#worldpop');
-  const openWorld = i => {
+  const worldGo = (i, instant) => {
+    // turn the shortest way so the chosen world comes to the top
+    let d = ((i - wi) % 10 + 10) % 10; if (d > 5) d -= 10;
+    wi = i; wRot -= d * 36;
+    dial.style.setProperty('--rot', wRot + 'deg');
     const [n, t, glow, slug] = WORLDS[i];
-    $('#wpN').textContent = `World ${String(i + 1).padStart(2, '0')} of 10`; $('#wpName').textContent = n; $('#wpText').textContent = t;
-    $('#wpLink').href = slug ? `https://hiroquest.com/worlds/${slug}` : 'https://hiroquest.com/cards';
-    $('#wpLink').textContent = slug ? `Explore ${n} and its cards` : 'See the cards from this world';
-    wp.style.setProperty('--glow', glow); wp.hidden = false;
-    gsap.fromTo(wp, { autoAlpha: 0, y: 20, scale: .96 }, { autoAlpha: 1, y: 0, scale: 1, duration: .35, ease: 'power3.out' });
-    $('.x', wp).focus();
+    dial.style.setProperty('--glow', glow); $('#s5').style.setProperty('--glow', glow);
+    orbs.forEach((o, k) => { o.classList.toggle('is-on', k === i); o.setAttribute('aria-selected', k === i); });
+    const fill = () => {
+      planet.style.setProperty('--tex', tex(i));
+      $('#wN').textContent = `World ${String(i + 1).padStart(2, '0')} of 10`; $('#wName').textContent = n; $('#wText').textContent = t;
+      $('#wLink').href = slug ? `https://hiroquest.com/worlds/${slug}` : 'https://hiroquest.com/cards';
+      $('#wLink').textContent = slug ? `Explore ${n}` : 'See the cards from this world';
+    };
+    if (instant || reduce) { fill(); return; }
+    gsap.timeline().to(['#dialPlanet', '#wDetail'], { autoAlpha: 0, scale: .92, duration: .2, ease: 'power2.in' }).add(fill)
+      .to('#dialPlanet', { autoAlpha: 1, scale: 1, duration: .6, ease: 'back.out(1.6)' })
+      .to('#wDetail', { autoAlpha: 1, scale: 1, duration: .4, ease: 'power2.out' }, '<');
   };
-  $('.x', wp).addEventListener('click', () => { wp.hidden = true; });
+  worldGo(0, true);
+  dial.addEventListener('pointerenter', () => { wHover = true; }); dial.addEventListener('pointerleave', () => { wHover = false; });
+  ScrollTrigger.create({ trigger: '#s5', start: 'top bottom', end: 'bottom top', onToggle: s => { wVis = s.isActive; } });
+  if (!reduce) setInterval(() => { if (wShown && wVis && !wHover) worldGo((wi + 1) % 10); }, 4200);
 
   /* ---------- the crew: a clean grid of flip cards ---------- */
   const CREW = [
@@ -180,6 +233,7 @@ window.HQ_SCENES = () => {
     ['Morgana Grimfeather', 'morgana', 'As beautiful as she is dangerous. What is she afraid of?'],
     ['Kong', 'kong', 'Once an ape, now a mutated experiment from Diasos.']
   ];
+  const CREWC = { hiro: '#ffc23a', hyro: '#ff2d55', alora: '#56d46b', gothholly: '#ff8a3d', obsidian: '#3ddc84', techno: '#ff3a5c', morgana: '#7ad7ff', kong: '#c264ff' };
   const crewEl = $('#flowStage');
   const crewCards = CREW.map(([n, k, d], i) => {
     const el = document.createElement('div');
@@ -200,7 +254,7 @@ window.HQ_SCENES = () => {
   const flowGo = (a, instant) => {
     fa = (a + crewCards.length) % crewCards.length;
     crewCards.forEach((c, i) => { const p = flowPose(i, fa); c.classList.toggle('is-front', i === fa); if (i !== fa) c.classList.remove('is-flipped'); gsap.to(c, { ...p, rotationY: p.rotationY, duration: instant ? 0 : .8, ease: 'power3.out', overwrite: 'auto' }); });
-    const [n, , d] = CREW[fa];
+    const [n, k, d] = CREW[fa]; $('#cards').style.setProperty('--crew', CREWC[k]);
     if (!instant) gsap.fromTo('.flow__info > :not(.flow__nav)', { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .45, stagger: .05, ease: 'power2.out', overwrite: true });
     $('#flowN').textContent = `${String(fa + 1).padStart(2, '0')} / 0${crewCards.length}`; $('#flowName').textContent = n; $('#flowBio').textContent = d;
   };
@@ -230,7 +284,7 @@ window.HQ_SCENES = () => {
   const rows = RAR.map(([n, o, img, c], i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'rar'; b.setAttribute('role', 'tab'); b.style.setProperty('--c', c);
-    b.innerHTML = `<i></i><b>${n}</b><span>${o}</span>`;
+    b.innerHTML = `<span class="rar__img"><img src="${img}" alt="" loading="lazy" draggable="false"></span><b>${n}</b><span>${o}</span>`;
     b.addEventListener('click', () => chaseGo(i)); rarEl.appendChild(b);
     return b;
   });
@@ -238,7 +292,7 @@ window.HQ_SCENES = () => {
     ra = (i + RAR.length) % RAR.length;
     const [n, , img, c, tag] = RAR[ra];
     rows.forEach((r, k) => { r.classList.toggle('is-on', k === ra); r.setAttribute('aria-selected', k === ra); });
-    const swap = () => { $('#chaseImg').src = img; $('#chaseImg').alt = n + ' card'; $('#chaseTag').textContent = tag; chaseCard.parentElement.style.setProperty('--c', c); };
+    const swap = () => { $('#chaseOdds').textContent = RAR[ra][1].replace(' packs', ''); $('#chaseName').textContent = n; $('#chaseImg').src = img; $('#chaseImg').alt = n + ' card'; $('#chaseTag').textContent = tag; chaseCard.parentElement.style.setProperty('--c', c); };
     if (instant || reduce) { swap(); return; }
     gsap.timeline().to(chaseCard, { rotationY: 90, scale: .92, duration: .22, ease: 'power2.in', overwrite: 'auto' }).add(swap)
       .fromTo(chaseCard, { rotationY: -90 }, { rotationY: 0, scale: 1, duration: .6, ease: 'back.out(1.7)' });
@@ -249,23 +303,30 @@ window.HQ_SCENES = () => {
   ScrollTrigger.create({ trigger: '.chase2', start: 'top bottom', end: 'bottom top', onToggle: s => { chaseVis = s.isActive; } });
   if (!reduce) setInterval(() => { if (chaseShown && chaseVis && !chaseHover) chaseGo(ra + 1); }, 3200);
 
-  /* ---------- bounty posters ---------- */
+  /* ---------- bounty wall ---------- */
   const POSTERS = [
-    ['cards/p-gold.webp', 'Aoki One of One', 30000],
-    ['', 'Grembolds + Extant signed autos', 12000],
-    ['cards/hiro.webp', 'Hiro base · B01K', 10000],
-    ['', 'Hiro chibi · C01K', 7000],
-    ['cards/hyro.webp', 'Hyro rare · R02K', 5000],
-    ['', '121 more cards', null]
+    ['cards/p-gold.webp', 'Aoki One of One', 30000, 'Gold 1/1'],
+    ['', 'Grembolds + Extant signed autos', 12000, 'Autograph'],
+    ['cards/hiro.webp', 'Hiro base', 10000, 'B01K'],
+    ['', 'Hiro chibi', 7000, 'C01K'],
+    ['cards/hyro.webp', 'Hyro rare', 5000, 'R02K']
   ];
   const postersEl = $('#posters');
-  const posters = POSTERS.map(([img, n, v]) => {
+  const posters = POSTERS.map(([img, n, v, code], i) => {
     const el = document.createElement('a');
-    el.className = 'poster'; el.href = 'https://hiroquest.com/bounty';
-    el.innerHTML = `<small>Wanted</small><span class="poster__img">${img ? `<img src="${img}" alt="" loading="lazy">` : '<i>?</i>'}</span><b>${n}</b><em>${v ? '$' + v.toLocaleString('en-US') : 'See the list'}</em>`;
+    el.className = 'bcard' + (i === 0 ? ' bcard--top' : ''); el.href = 'https://hiroquest.com/bounty';
+    el.innerHTML = `<span class="bcard__art">${img ? `<img src="${img}" alt="" loading="lazy" draggable="false">` : `<span class="bcard__mystery"><i>?</i><small>${code}</small></span>`}<span class="bcard__shine"></span><span class="bcard__pill">Wanted</span></span>
+      <span class="bcard__price">$${v.toLocaleString('en-US')}</span><b>${n}</b><small>${code}</small>`;
     postersEl.appendChild(el);
+    const art = $('.bcard__art', el);
+    el.addEventListener('pointermove', e => { const r = art.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; art.style.transform = `rotateY(${(x - .5) * 20}deg) rotateX(${(.5 - y) * 16}deg)`; el.style.setProperty('--gx', x * 100 + '%'); el.style.setProperty('--gy', y * 100 + '%'); el.classList.add('is-hover'); });
+    el.addEventListener('pointerleave', () => { art.style.transform = ''; el.classList.remove('is-hover'); });
     return el;
   });
+  const more = document.createElement('a');
+  more.className = 'bcard bcard--more'; more.href = 'https://hiroquest.com/bounty';
+  more.innerHTML = '<span class="bcard__art"><span class="bcard__mystery"><i>+121</i><small>more cards</small></span></span><span class="bcard__price">See the list</span><b>Every live bounty</b><small>Updated weekly</small>';
+  postersEl.appendChild(more); posters.push(more);
 
   /* ---------- merch as big trading cards on a shelf ---------- */
   const rail = $('#rail');
@@ -288,7 +349,6 @@ window.HQ_SCENES = () => {
   $('#news').addEventListener('submit', e => { e.preventDefault(); $('#newsMsg').textContent = 'Thanks! In the build this joins the HiROQUEST mailing list.'; e.target.reset(); });
 
   /* ambient particle layers */
-  const leaves = particles($('.s8 .leaves'), { n: 14, r: [2, 4], color: '#d9822b', blow: true });
   const flies = particles($('.foot .flies'), { n: 40, r: [1, 2.2], color: '#d8ff7a', glow: true, blink: true });
 
   /* ---------- layout ---------- */
@@ -324,16 +384,6 @@ window.HQ_SCENES = () => {
   const scrubClip = (tl, p, at, dur) => { const o = { f: 0 }; tl.to(o, { f: () => p.c.m.n - 1, duration: dur, onUpdate: () => p.draw(Math.round(o.f)) }, at); };
   const copyIn = (tl, sel, at) => tl.from(sel + ' > *', { y: 36, autoAlpha: 0, stagger: .03, duration: .12, ease: 'power2.out' }, at);
 
-  // Ten worlds: vertical scroll flies the camera sideways past every world
-  const trackW = () => track.scrollWidth - innerWidth * .55;
-  pin('.s5', 240, tl => {
-    tl.to(track, { x: () => -trackW(), duration: 1 }, 0)
-      .to('#s5far', { x: () => -innerWidth * .9, duration: 1 }, 0)
-      .to('#s5grass', { x: () => -innerWidth * 1.8, duration: 1 }, 0)
-      .to('.s5sky', { backgroundPosition: '0% 100%', duration: 1 }, 0)
-      .to('.s5copy', { autoAlpha: 0, y: -30, duration: .06 }, .12);
-  }, { update: p => { $('#s5n').textContent = String(Math.min(10, 1 + Math.floor(p * 10))).padStart(2, '0'); gsap.to('.hiro--fly', { rotation: (p * 400 % 2 > 1 ? -1 : 1) * 2, y: Math.sin(p * 40) * 10, duration: .6, overwrite: 'auto' }); } });
-
   // the menu bar gets a dark backing over the light sections so it stays readable
   $$('.pl--light').forEach(sec => ScrollTrigger.create({ trigger: sec, start: 'top 70px', end: 'bottom 70px', toggleClass: { targets: '.bar', className: 'is-solid' } }));
 
@@ -347,14 +397,15 @@ window.HQ_SCENES = () => {
   };
   const textIn = (tl, sel, at = 0) => tl.from($$(sel), { y: 30, autoAlpha: 0, stagger: .07, duration: .7, ease: 'power3.out' }, at);
 
-  // Double Helix: the box spins in, the packs burst out into orbit
+  // Double Helix: the packs fan out behind the box, the numbers count up
   reveal('#dh', tl => {
-    tl.from('#s3box .ptile', { rotationY: -70, rotationX: 10, scale: .6, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.3)' }, 0)
-      .from(packs, { scale: 0, autoAlpha: 0, duration: .7, stagger: .04, ease: 'back.out(2)' }, .35)
-      .from('.s3box__lent', { autoAlpha: 0, y: 10, duration: .4 }, .9);
-    textIn(tl, '#buy > *', .1);
+    tl.from('.dh__word span', { yPercent: 100, autoAlpha: 0, duration: 1, stagger: .12, ease: 'power4.out' }, 0)
+      .from('#boxTile', { y: 120, rotationX: 30, scale: .7, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.3)' }, .1)
+      .from(packs, { rotation: 0, y: 60, autoAlpha: 0, duration: .9, stagger: { each: .04, from: 'center' }, ease: 'back.out(1.6)' }, .5)
+      .from('.opt', { y: 40, autoAlpha: 0, duration: .6, stagger: .08, ease: 'power3.out' }, .5);
+    $$('.dh__stats dt').forEach(dt => { const o = { v: 0 }, to = +dt.dataset.to; tl.to(o, { v: to, duration: 1.4, ease: 'power2.out', onUpdate: () => { dt.textContent = Math.round(o.v).toLocaleString('en-US') + (dt.hasAttribute('data-plus') ? '+' : ''); } }, .4); });
+    textIn(tl, '#buy > :not(.dh__opts)', .1);
   });
-
   // The cards: the deck fans out from the middle, then the carousel takes over
   reveal('#crew', tl => {
     tl.add(() => {
@@ -374,15 +425,23 @@ window.HQ_SCENES = () => {
     textIn(tl, '.chase2__copy > :not(.rarity)', .2);
   });
 
-  // Bounty board: posters swing in, the prize total counts up
+  // Bounty wall: the total counts up, the cards drop onto the wall one by one
   const bounty = { v: 0 };
-  reveal('.s8', tl => {
-    tl.from('#board', { y: -120, rotation: -4, autoAlpha: 0, duration: .9, ease: 'bounce.out' }, 0);
-    posters.forEach((p, i) => tl.fromTo(p, { rotation: (i % 2 ? 1 : -1) * 70, y: -60, autoAlpha: 0 }, { rotation: [-1.8, 1.5, -.6, 2, -1.2, .8][i], y: 0, autoAlpha: 1, duration: .6, ease: 'back.out(2)', immediateRender: true }, .5 + i * .1));
-    tl.to(bounty, { v: 273011, duration: 1.6, ease: 'power2.out', onUpdate: () => { $('#bountyN').textContent = Math.round(bounty.v).toLocaleString('en-US'); } }, .5);
-    textIn(tl, '.s8copy > *', .2);
-  }, 'top 60%');
-  ScrollTrigger.create({ trigger: '.s8', start: 'top bottom', end: 'bottom top', onToggle: s => s.isActive ? leaves.start() : leaves.stop() });
+  reveal('#s8', tl => {
+    textIn(tl, '.bounty__head > div > *, .bounty__side > *', 0);
+    tl.from(posters, { y: 120, rotationX: -40, autoAlpha: 0, duration: .9, stagger: .09, ease: 'back.out(1.4)' }, .3)
+      .from('.bcard__price', { scale: .4, autoAlpha: 0, duration: .5, stagger: .09, ease: 'back.out(2.4)' }, .8)
+      .to(bounty, { v: 273011, duration: 2, ease: 'power3.out', onUpdate: () => { $('#bountyN').textContent = Math.round(bounty.v).toLocaleString('en-US'); } }, .1);
+  }, 'top 65%');
+
+  // Ten worlds: the ring of planets turns in, then the dial takes over
+  reveal('#s5', tl => {
+    textIn(tl, '.worlds__copy > *', 0);
+    tl.from('.dial__ring', { scale: .5, rotation: -90, autoAlpha: 0, duration: 1.2, ease: 'power3.out' }, 0)
+      .from('.orb', { scale: 0, autoAlpha: 0, duration: .6, stagger: .06, ease: 'back.out(2.2)' }, .3)
+      .from('#dialPlanet', { scale: .3, rotation: -60, autoAlpha: 0, duration: 1.2, ease: 'back.out(1.4)' }, .4)
+      .add(() => { wShown = true; });
+  });
 
   // Genesis: the case tips into place, partners pop in
   reveal('#genesis', tl => {
