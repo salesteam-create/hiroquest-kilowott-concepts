@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HiROQUEST · New direction · Storyboard and wireframe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B12;--panel:#13131c;--ink:#F5F4F8;--muted:#B4B3BC;--dim:#7d7c86;--pink:#FF0088;--sky:#3DDCFF;--gold:#FFC23A;--line:rgba(255,255,255,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:72px 28px 140px}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:800;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(44px,7vw,88px);line-height:.98}h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin-bottom:12px}h3{font-size:26px}
+.eyebrow{font:600 14px/1 Inter;color:var(--pink);margin:0 0 16px}
+p{color:var(--muted);max-width:720px}b{color:var(--ink);font-weight:600}
+.lead{font-size:19px;max-width:760px;margin-top:22px}
+.block{padding:72px 0;border-top:1px solid var(--line)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:28px}
+.idea{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.idea h4{font:700 19px/1.2 Outfit;margin:0 0 8px}.idea p{margin:0;font-size:15px}
+/* journey strip */
+.journey{position:relative;margin-top:36px;padding-top:70px}
+.arc{position:absolute;left:0;right:0;top:0;height:90px}
+.strip{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
+.strip a{display:block;text-decoration:none;color:var(--muted);font:500 12px/1.3 Inter}
+.strip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid var(--line);filter:grayscale(.2);transition:transform .3s}
+.strip a:hover img{transform:translateY(-4px);border-color:var(--pink)}.strip span{display:block;margin-top:6px}
+.sky{height:10px;border-radius:99px;margin-top:14px;background:linear-gradient(90deg,#f7b57a,#8fd3ff 30%,#6cc4ff 50%,#ffb35c 76%,#7b4fd1 88%,#141433)}
+.skylbl{display:flex;justify-content:space-between;font:500 12px Inter;color:var(--dim);margin-top:6px}
+/* persistent ui */
+.chrome{position:relative;aspect-ratio:16/8;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#1b2440,#141420 60%,#10101a);overflow:hidden;margin-top:28px}
+.chrome .b{position:absolute;border:1.5px dashed var(--c,#9a9aa3);border-radius:10px;color:var(--c,#9a9aa3);font:600 13px/1.25 Inter;padding:8px 10px;background:rgba(0,0,0,.25)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.type{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+.type .h{font:800 46px/1 Outfit}.type .s{font:400 16px/1.6 Inter;color:var(--muted);margin-top:10px}
+.type .l{font:600 14px Inter;color:var(--pink);margin-top:14px}
+.type small{display:block;margin-top:16px;color:var(--dim);font-size:13px}
+.no{text-decoration:line-through;color:var(--dim);font:500 11px/1 ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase}
+/* scenes */
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:18px 0 8px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:10px;border:1.5px dashed var(--c);border-radius:3px;margin-right:7px;vertical-align:-1px}
+.toggle{margin-left:auto;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:6px 14px;font:600 13px Inter;cursor:pointer}
+.scene{padding:44px 0;border-top:1px solid var(--line)}
+.scene header{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.num{font:800 15px Outfit;color:var(--pink)}
+.tod{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:500 13px Inter;color:var(--muted)}.tod svg{width:40px;height:22px;color:#fff}
+.body{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start}
+.frame{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#ddd}
+.frame img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.ovs{position:absolute;inset:0;transition:opacity .3s}.hide-ov .ovs{opacity:0}
+.ov{position:absolute;border:2px dashed var(--c);border-radius:8px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.ov span{position:absolute;left:6px;top:6px;background:#0B0B12;color:var(--c);font:600 11.5px/1.2 Inter;padding:4px 7px;border-radius:5px;max-width:calc(100% - 12px)}
+.subbar{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:62%;text-align:center;background:rgba(0,0,0,.62);border-radius:8px;padding:6px 10px;backdrop-filter:blur(4px)}
+.subbar b{display:block;font:600 13px/1.3 Inter;color:#fff}.subbar i{display:block;font:400 11.5px/1.3 Inter;color:#cfcfd6;font-style:normal}
+dl{margin:0;display:grid;gap:12px}.r{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 15px}
+dt{font:600 13px Inter;color:var(--dim);margin-bottom:3px}dd{margin:0;font-size:15px;color:var(--ink)}
+.r.hl{border-color:rgba(61,220,255,.45)}.r.hl dt{color:var(--sky)}
+/* layers + pipeline */
+.layers{display:grid;gap:8px;margin-top:24px;max-width:640px}
+.layers div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:15px}
+.layers div span{color:var(--muted);font-size:14px;text-align:right}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.step .k{font:800 14px Outfit;color:var(--pink)}.step h4{font:700 19px/1.2 Outfit;margin:6px 0 8px}.step p{font-size:15px;margin:0}
+.callout{margin-top:28px;border:1px solid rgba(255,0,136,.5);background:rgba(255,0,136,.07);border-radius:16px;padding:22px 24px}
+.callout p{margin:6px 0 0;max-width:none}
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:15px}td{padding:10px 8px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;color:var(--muted)}
+@media(max-width:900px){.body,.two{grid-template-columns:1fr}.strip{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><main>
+
+<p class="eyebrow">HiROQUEST redesign · New direction · For approval before build</p>
+<h1>One day in<br>Hiro's world</h1>
+<p class="lead">The site becomes one continuous anime episode. You arrive at dawn with Hiro on the cliff, and by the time you reach the footer it is night at the campfire. Every section is a scene in that one world, Hiro is the animated lead in each scene, and the page stays calm: one headline, one line, one action per scene.</p>
+
+<div class="ideas">
+<div class="idea"><h4>Watch it like an episode</h4><p>Hiro speaks in Norwegian (Jake's voice), with subtitles at the bottom of the screen like an anime, English underneath.</p></div>
+<div class="idea"><h4>The sun moves as you scroll</h4><p>Dawn, noon, sunset, night. The light, the sky colour and the shadows change with your progress through the site.</p></div>
+<div class="idea"><h4>A real animated character</h4><p>Hiro is frame-by-frame animation: he leaps, flies, walks, presents, waves. Not a still picture sliding around.</p></div>
+<div class="idea"><h4>Alive, never busy</h4><p>Backgrounds move gently (grass, clouds, water, fire). Text sits in clear space. Nothing competes with the buy button.</p></div>
+</div>
+
+<section class="block"><h2>The journey</h2><p>Eleven scenes, one scroll. Click a frame to jump to it.</p>
+<div class="journey">
+<svg class="arc" viewBox="0 0 1000 90" preserveAspectRatio="none"><path d="M20 86 Q500 -70 980 86" fill="none" stroke="rgba(255,255,255,.2)" stroke-dasharray="4 6"/><circle cx="60" cy="70" r="9" fill="#FFC23A"/><circle cx="500" cy="8" r="13" fill="#FFC23A"/><circle cx="880" cy="50" r="11" fill="#FF8A3A"/><circle cx="968" cy="80" r="7" fill="#E6E6F5"/></svg>
+<div class="strip"><a href="#s01" style="--p:8"><img src="storyboard/01-hero.jpg" alt=""><span>01 The Call</span></a><a href="#s02" style="--p:17"><img src="storyboard/02-lab.jpg" alt=""><span>02 Origin</span></a><a href="#s03" style="--p:26"><img src="storyboard/03-mirror.jpg" alt=""><span>03 Hiro and Hyro</span></a><a href="#s04" style="--p:40"><img src="storyboard/04-worlds.jpg" alt=""><span>04 Ten Worlds</span></a><a href="#s05" style="--p:50"><img src="storyboard/05-crew.jpg" alt=""><span>05 The Crew</span></a><a href="#s06" style="--p:62"><img src="storyboard/06-helix.jpg" alt=""><span>06 Double Helix</span></a><a href="#s07" style="--p:72"><img src="storyboard/07-bounty.jpg" alt=""><span>07 Bounty Board</span></a><a href="#s08" style="--p:82"><img src="storyboard/08-sound.jpg" alt=""><span>08 The Sound</span></a><a href="#s09" style="--p:90"><img src="storyboard/09-allies.jpg" alt=""><span>09 Allies</span></a><a href="#s10" style="--p:97"><img src="storyboard/10-finale.jpg" alt=""><span>10 The Camp</span></a><a href="#s11" style="--p:100"><img src="storyboard/11-footer.jpg" alt=""><span>11 Footer</span></a></div>
+<div class="sky"></div><div class="skylbl"><span>Dawn</span><span>Morning</span><span>Noon</span><span>Afternoon</span><span>Sunset</span><span>Night</span></div>
+</div></section>
+
+<section class="block"><h2>Always on screen</h2><p>Kept to four small things so the scenes can breathe.</p>
+<div class="chrome">
+<div class="b" style="left:3%;top:5%;width:16%;height:11%">Logo</div>
+<div class="b" style="left:66%;top:5%;width:14%;height:11%;--c:#9a9aa3">Sound on / off</div>
+<div class="b" style="left:82%;top:5%;width:15%;height:11%;--c:#FF0088">Pre-order</div>
+<div class="b" style="left:3%;top:80%;width:13%;height:13%">Sun progress + scene name</div>
+<div class="b" style="left:26%;top:78%;width:48%;height:15%;--c:#fff">Subtitle bar: Hiro's Norwegian line, English below</div>
+<div class="b" style="left:40%;top:30%;width:20%;height:38%;--c:#3DDCFF">Scene + animated Hiro</div>
+</div>
+<div class="two" style="margin-top:28px">
+<div><h2 style="font-size:28px">Type</h2><p>Two clean Google fonts. <b>Outfit</b> for headlines, <b>Inter</b> for everything else. Small labels are normal sentence case. The wide-spaced code-style labels go.</p><p><span class="no">The mission · 01</span> &nbsp;becomes&nbsp; <b style="color:var(--pink)">The mission</b></p></div>
+<div class="type"><div class="h">Ten rings. Ten worlds.</div><div class="s">Hiro was created in a lab to save humanity. To do it, he has to collect ten rings from ten worlds.</div><div class="l">Explore the worlds</div><small>Outfit 800 · Inter 400 · Inter 600</small></div>
+</div></section>
+
+<section class="block"><h2>Scene by scene</h2>
+<p>Each frame is a rough storyboard sketch with the layout drawn on top. Hiro's line for the scene sits in the subtitle bar.</p>
+<div class="legend"><span><i style="--c:#3DDCFF"></i>Hiro (animated character)</span><span><i style="--c:#ffffff"></i>Headline and text</span><span><i style="--c:#FF0088"></i>Buy and CTA</span><span><i style="--c:#FFC23A"></i>Cards and objects</span><span><i style="--c:#9a9aa3"></i>Site UI</span><button class="toggle" onclick="document.body.classList.toggle('hide-ov');this.textContent=document.body.classList.contains('hide-ov')?'Show layout':'Hide layout'">Hide layout</button></div>
+<section class="scene" id="s01">
+<header><span class="num">01</span><h3>The Call</h3><span class="tod"><svg viewBox="0 0 40 22"><path d="M2 20a18 18 0 0136 0" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle r="3" cx="2.6" cy="15.5" fill="#FFC23A"/></svg>Dawn</span></header>
+<div class="body"><div class="frame"><img src="storyboard/01-hero.jpg" alt="Storyboard: The Call" loading="lazy"><div class="ovs"><div class="ov" style="left:5%;top:30%;width:36%;height:22%;--c:#ffffff"><span>Headline + one line</span></div><div class="ov" style="left:5%;top:58%;width:20%;height:7%;--c:#FF0088"><span>Pre-order Double Helix</span></div><div class="ov" style="left:27%;top:58%;width:14%;height:7%;--c:#FF0088"><span>Watch trailer</span></div><div class="ov" style="left:54%;top:4%;width:38%;height:80%;--c:#3DDCFF"><span>Hiro: animated idle loop</span></div></div><div class="subbar"><b lang="nb">Hei! Jeg er Hiro. Ti ringer, ti verdener. Er du klar for eventyret?</b><i>Hi! I&#x27;m Hiro. Ten rings, ten worlds. Ready for the quest?</i></div></div><dl><div class="r "><dt>What you see</dt><dd>Kept from the version you liked. Hiro on a cliff at sunrise over the valley.</dd></div><div class="r hl"><dt>Hiro's animation</dt><dd>Animated idle loop: cape and hair moving in the wind, breathing, blinking. On first scroll he crouches and leaps up out of frame (scroll-scrubbed jump clip).</dd></div><div class="r "><dt>Background motion</dt><dd>Sun rises slowly, clouds drift, light grass and dust in the wind.</dd></div><div class="r "><dt>On scroll</dt><dd>Camera tilts down after his leap and drops us into the world below.</dd></div><div class="r "><dt>Interaction</dt><dd>Cursor moves the clouds and Hiro&#x27;s eyes follow it. The trailer opens in a full-screen player instead of its own section.</dd></div><div class="r "><dt>Content</dt><dd>HiROQUEST. One line. Pre-order Double Helix. Watch trailer.</dd></div></dl></div></section>
+<section class="scene" id="s02">
+<header><span class="num">02</span><h3>Origin</h3><span class="tod"><svg viewBox="0 0 40 22"><path d="M2 20a18 18 0 0136 0" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle r="3" cx="4.5" cy="10.8" fill="#FFC23A"/></svg>Early morning</span></header>
+<div class="body"><div class="frame"><img src="storyboard/02-lab.jpg" alt="Storyboard: Origin" loading="lazy"><div class="ovs"><div class="ov" style="left:5%;top:34%;width:30%;height:20%;--c:#ffffff"><span>Two short lines of story</span></div><div class="ov" style="left:50%;top:4%;width:20%;height:92%;--c:#3DDCFF"><span>Hiro awakens in the tube</span></div></div><div class="subbar"><b lang="nb">Jeg ble skapt for å redde menneskeheten. Men jeg klarer det ikke alene.</b><i>I was created to save humanity. But I can&#x27;t do it alone.</i></div></div><dl><div class="r "><dt>What you see</dt><dd>A quiet lab. Hiro inside a glowing test tube.</dd></div><div class="r hl"><dt>Hiro's animation</dt><dd>Awakening clip scrubbed by scroll: eyes open, hand on the glass, the tube opens and he steps out.</dd></div><div class="r "><dt>Background motion</dt><dd>Light rays move across the floor, tube liquid bubbles, monitors flicker softly.</dd></div><div class="r "><dt>On scroll</dt><dd>Story text appears line by line as the tube opens.</dd></div><div class="r "><dt>Interaction</dt><dd>Hover the tube to see bubbles react.</dd></div><div class="r "><dt>Content</dt><dd>Created in a lab to save humanity. Ten rings. Ten worlds.</dd></div></dl></div></section>
+<section class="scene" id="s03">
+<header><span class="num">03</span><h3>Hiro and Hyro</h3><span class="tod"><svg viewBox="0 0 40 22"><path d="M2 20a18 18 0 0136 0" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle r="3" cx="7.7" cy="6.9" fill="#FFC23A"/></svg>Morning</span></header>
+<div class="body"><div class="frame"><img src="storyboard/03-mirror.jpg" alt="Storyboard: Hiro and Hyro" loading="lazy"><div class="ovs"><div class="ov" style="left:20%;top:4%;width:36%;height:44%;--c:#3DDCFF"><span>Hiro (animated)</span></div><div class="ov" style="left:20%;top:52%;width:34%;height:46%;--c:#B065FF"><span>Hyro in the reflection</span></div><div class="ov" style="left:64%;top:40%;width:32%;height:26%;--c:#ffffff"><span>Short bio, both sides</span></div></div><div class="subbar"><b lang="nb">Hyro… Han ser ut som meg. Men han er ikke meg.</b><i>Hyro… He looks like me. But he isn&#x27;t me.</i></div></div><dl><div class="r "><dt>What you see</dt><dd>A still mountain lake. Hiro&#x27;s reflection is Hyro.</dd></div><div class="r hl"><dt>Hiro's animation</dt><dd>Hiro kneels and touches the water. His reflection does not copy him: Hyro smirks and turns away.</dd></div><div class="r "><dt>Background motion</dt><dd>Mist drifts, water ripples, light shimmer on the lake.</dd></div><div class="r "><dt>On scroll</dt><dd>Scrolling ripples the water and swaps the focus from Hiro to Hyro.</dd></div><div class="r "><dt>Interaction</dt><dd>Move the cursor over the lake to make ripples and reveal more of Hyro.</dd></div><div class="r "><dt>Content</dt><dd>Hiro and Hyro. Two names, one face. One line on each.</dd></div></dl></div></section>
+<section class="scene" id="s04">
+<header><span class="num">04</span><h3>Ten Worlds</h3><span class="tod"><svg viewBox="0 0 40 22"><path d="M2 20a18 18 0 0136 0" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle r="3" cx="14.4" cy="2.9" fill="#FFC23A"/></svg>Late morning to noon</span></header>
+<div class="body"><div class="frame"><img src="storyboard/04-worlds.jpg" alt="Storyboard: Ten Worlds" loading="lazy"><div class="ovs"><div class="ov" style="left:32%;top:38%;width:36%;height:26%;--c:#3DDCFF"><span>Hiro flying (animated)</span></div><div class="ov" style="left:55%;top:3%;width:14%;height:22%;--c:#FFC23A"><span>World stop</span></div><div class="ov" style="left:78%;top:5%;width:14%;height:24%;--c:#FFC23A"><span>World stop</span></div><div class="ov" style="left:3%;top:8%;width:26%;height:16%;--c:#ffffff"><span>World name + one line</span></div><div class="ov" style="left:86%;top:84%;width:10%;height:8%;--c:#9a9aa3"><span>1 / 10</span></div></div><div class="subbar"><b lang="nb">Hold deg fast! Neste verden, her kommer vi!</b><i>Hold on tight! Next world, here we come!</i></div></div><dl><div class="r "><dt>What you see</dt><dd>A side-scrolling journey over grass hills. Ten worlds hang in the sky like stops.</dd></div><div class="r hl"><dt>Hiro's animation</dt><dd>Fly cycle loop (real frame animation), banking up and down as you scroll. Lands briefly at each world stop with a short pose.</dd></div><div class="r "><dt>Background motion</dt><dd>Grass bends in waves, the sun climbs, clouds pass at three depths.</dd></div><div class="r "><dt>On scroll</dt><dd>Vertical scroll moves the camera sideways through the ten worlds.</dd></div><div class="r "><dt>Interaction</dt><dd>Click a world to open its card: name, ring, one line of lore.</dd></div><div class="r "><dt>Content</dt><dd>Ten rings. Ten worlds. World name and one line each.</dd></div></dl></div></section>
+<section class="scene" id="s05">
+<header><span class="num">05</span><h3>The Crew</h3><span class="tod"><svg viewBox="0 0 40 22"><path d="M2 20a18 18 0 0136 0" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle r="3" cx="20.0" cy="2.0" fill="#FFC23A"/></svg>Noon</span></header>
+<div class="body"><div class="frame"><img src="storyboard/05-crew.jpg" alt="Storyboard: The Crew" loading="lazy"><div class="ovs"><div class="ov" style="left:4%;top:4%;width:42%;height:92%;--c:#FFC23A"><span>Hero card, Hiro breaks the frame</span></div><div class="ov" style="left:46%;top:6%;width:20%;height:70%;--c:#FFC23A"><span>Cards behind, deeper layers</span></div><div class="ov" style="left:72%;top:34%;width:24%;height:18%;--c:#ffffff"><span>Name + role</span></div></div><div class="subbar"><b lang="nb">Venner og fiender. Velg med omhu.</b><i>Friends and foes. Choose wisely.</i></div></div><dl><div class="r "><dt>What you see</dt><dd>Big anime trading cards, in your face. Characters break out of their frames.</dd></div><div class="r hl"><dt>Hiro's animation</dt><dd>Hiro jumps out of his card toward you, then lands back into it.</dd></div><div class="r "><dt>Background motion</dt><dd>Soft noon light, foil shine sweeps across the cards.</dd></div><div class="r "><dt>On scroll</dt><dd>Cards fly in at different depths, then settle into a row. Strong parallax.</dd></div><div class="r "><dt>Interaction</dt><dd>Cards tilt toward the cursor in 3D: background, character, foil and frame move at different speeds. Click a card to flip it.</dd></div><div class="r "><dt>Content</dt><dd>Character name and role. No paragraphs.</dd></div></dl></div></section>
+<section class="scene" id="s06">
+<header><span class="num">06</span><h3>Double Helix</h3><span class="tod"><svg viewBox="0 0 40 22"><path d="M2 20a18 18 0 0136 0" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle r="3" cx="26.6" cy="3.3" fill="#FFC23A"/></svg>Afternoon</span></header>
+<div class="body"><div class="frame"><img src="storyboard/06-helix.jpg" alt="Storyboard: Double Helix" loading="lazy"><div class="ovs"><div class="ov" style="left:6%;top:8%;width:34%;height:90%;--c:#3DDCFF"><span>Hiro presents (animated)</span></div><div class="ov" style="left:40%;top:8%;width:30%;height:84%;--c:#FFC23A"><span>Box opens, cards burst</span></div><div class="ov" style="left:73%;top:24%;width:24%;height:52%;--c:#FF0088"><span>Buy panel: price, presale, Pre-order</span></div></div><div class="subbar"><b lang="nb">Double Helix er her. Sikre deg ditt eksemplar før det er borte!</b><i>Double Helix is here. Grab your copy before it&#x27;s gone!</i></div></div><dl><div class="r "><dt>What you see</dt><dd>The product moment. The collector box opens and the nine parallels burst toward the camera.</dd></div><div class="r hl"><dt>Hiro's animation</dt><dd>Presents the box with a flourish, then points at the Pre-order button.</dd></div><div class="r "><dt>Background motion</dt><dd>Dust in the sunbeams, cards spin slowly in the air.</dd></div><div class="r "><dt>On scroll</dt><dd>Scroll opens the lid. Cards come out in layers toward the camera, then settle in a fan.</dd></div><div class="r "><dt>Interaction</dt><dd>Hover each card to see the parallel. A clean buy panel stays fixed on the right. Unboxing video sits here as a small &#x27;Watch unboxing&#x27; button.</dd></div><div class="r "><dt>Content</dt><dd>Double Helix. Nine parallels, one gold. Price, presale status, Pre-order.</dd></div></dl></div></section>
+<section class="scene" id="s07">
+<header><span class="num">07</span><h3>Bounty Board</h3><span class="tod"><svg viewBox="0 0 40 22"><path d="M2 20a18 18 0 0136 0" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle r="3" cx="31.5" cy="6.1" fill="#FFC23A"/></svg>Late afternoon</span></header>
+<div class="body"><div class="frame"><img src="storyboard/07-bounty.jpg" alt="Storyboard: Bounty Board" loading="lazy"><div class="ovs"><div class="ov" style="left:3%;top:10%;width:28%;height:22%;--c:#ffffff"><span>Prize total ($272,011)</span></div><div class="ov" style="left:40%;top:18%;width:28%;height:80%;--c:#3DDCFF"><span>Hiro pins a poster</span></div><div class="ov" style="left:68%;top:2%;width:30%;height:88%;--c:#FFC23A"><span>Board with wanted cards</span></div></div><div class="subbar"><b lang="nb">Et nytt oppdrag venter. Tør du?</b><i>A new quest awaits. Do you dare?</i></div></div><dl><div class="r "><dt>What you see</dt><dd>A town square with a big bounty board of wanted cards.</dd></div><div class="r hl"><dt>Hiro's animation</dt><dd>Walks in and pins a new wanted poster, then taps it.</dd></div><div class="r "><dt>Background motion</dt><dd>Banners flutter, long shadows stretch, a few leaves blow past.</dd></div><div class="r "><dt>On scroll</dt><dd>The prize total counts up. Posters swing in one by one.</dd></div><div class="r "><dt>Interaction</dt><dd>Hover a poster to see the bounty and the card it needs.</dd></div><div class="r "><dt>Content</dt><dd>Prize total. Four top bounties. See all 125 bounties.</dd></div></dl></div></section>
+<section class="scene" id="s08">
+<header><span class="num">08</span><h3>The Sound</h3><span class="tod"><svg viewBox="0 0 40 22"><path d="M2 20a18 18 0 0136 0" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle r="3" cx="35.2" cy="10.4" fill="#FFC23A"/></svg>Sunset</span></header>
+<div class="body"><div class="frame"><img src="storyboard/08-sound.jpg" alt="Storyboard: The Sound" loading="lazy"><div class="ovs"><div class="ov" style="left:3%;top:5%;width:40%;height:26%;--c:#ffffff"><span>Quote + music player</span></div><div class="ov" style="left:50%;top:8%;width:38%;height:72%;--c:#3DDCFF"><span>Hiro on the roof, headphones</span></div></div><div class="subbar"><b lang="nb">Skru opp lyden! Dette er kampsangen min.</b><i>Turn it up! This is my battle anthem.</i></div></div><dl><div class="r "><dt>What you see</dt><dd>Rooftop at sunset over a futuristic city.</dd></div><div class="r hl"><dt>Hiro's animation</dt><dd>Sitting on the roof edge, head-bob loop with headphones, foot tapping.</dd></div><div class="r "><dt>Background motion</dt><dd>The sun sets, the city lights switch on, birds cross the sky.</dd></div><div class="r "><dt>On scroll</dt><dd>Light shifts from orange to purple as you scroll.</dd></div><div class="r "><dt>Interaction</dt><dd>Press play: city lights pulse to the beat and Hiro&#x27;s head-bob syncs to the music.</dd></div><div class="r "><dt>Content</dt><dd>Music quote. Player with the releases.</dd></div></dl></div></section>
+<section class="scene" id="s09">
+<header><span class="num">09</span><h3>Allies</h3><span class="tod"><svg viewBox="0 0 40 22"><path d="M2 20a18 18 0 0136 0" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle r="3" cx="37.1" cy="14.4" fill="#FFC23A"/></svg>Dusk</span></header>
+<div class="body"><div class="frame"><img src="storyboard/09-allies.jpg" alt="Storyboard: Allies" loading="lazy"><div class="ovs"><div class="ov" style="left:6%;top:12%;width:56%;height:46%;--c:#9a9aa3"><span>Partner banners and logos</span></div><div class="ov" style="left:72%;top:52%;width:14%;height:36%;--c:#3DDCFF"><span>Hiro walks (small)</span></div></div></div><dl><div class="r "><dt>What you see</dt><dd>A calm path lined with banners carrying the partner logos.</dd></div><div class="r hl"><dt>Hiro's animation</dt><dd>Walk cycle, small in the distance, heading toward the night camp.</dd></div><div class="r "><dt>Background motion</dt><dd>Lanterns light up one by one, first stars appear.</dd></div><div class="r "><dt>On scroll</dt><dd>Banners rise into view in a gentle wave.</dd></div><div class="r "><dt>Interaction</dt><dd>Hover a banner to see the collab.</dd></div><div class="r "><dt>Content</dt><dd>Partner logos only. One short title.</dd></div></dl></div></section>
+<section class="scene" id="s10">
+<header><span class="num">10</span><h3>The Camp</h3><span class="tod"><svg viewBox="0 0 40 22"><path d="M2 20a18 18 0 0136 0" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle r="3" cx="37.9" cy="18.3" fill="#FFC23A"/></svg>Night</span></header>
+<div class="body"><div class="frame"><img src="storyboard/10-finale.jpg" alt="Storyboard: The Camp" loading="lazy"><div class="ovs"><div class="ov" style="left:3%;top:8%;width:30%;height:18%;--c:#ffffff"><span>Final headline</span></div><div class="ov" style="left:3%;top:30%;width:16%;height:7%;--c:#FF0088"><span>Pre-order</span></div><div class="ov" style="left:3%;top:40%;width:28%;height:8%;--c:#ffffff"><span>Newsletter</span></div><div class="ov" style="left:60%;top:8%;width:24%;height:90%;--c:#3DDCFF"><span>Hiro waves (animated)</span></div></div><div class="subbar"><b lang="nb">Takk for at du ble med. Eventyret fortsetter. Ha det!</b><i>Thanks for joining. The quest continues. See you!</i></div></div><dl><div class="r "><dt>What you see</dt><dd>A campfire on a hill under the stars, the whole crew around it.</dd></div><div class="r hl"><dt>Hiro's animation</dt><dd>Turns to the camera and waves goodbye. Idle by the fire if you stay.</dd></div><div class="r "><dt>Background motion</dt><dd>Fire flickers, sparks rise, a shooting star crosses the sky.</dd></div><div class="r "><dt>On scroll</dt><dd>The crew fades in around the fire.</dd></div><div class="r "><dt>Interaction</dt><dd>Click the fire for sparks. Sign up for news here.</dd></div><div class="r "><dt>Content</dt><dd>The quest continues. Pre-order. Newsletter sign-up.</dd></div></dl></div></section>
+<section class="scene" id="s11">
+<header><span class="num">11</span><h3>Footer</h3><span class="tod"><svg viewBox="0 0 40 22"><path d="M2 20a18 18 0 0136 0" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle r="3" cx="38.0" cy="20.0" fill="#FFC23A"/></svg>Night</span></header>
+<div class="body"><div class="frame"><img src="storyboard/11-footer.jpg" alt="Storyboard: Footer" loading="lazy"><div class="ovs"><div class="ov" style="left:4%;top:62%;width:56%;height:32%;--c:#9a9aa3"><span>Logo, links, social, legal</span></div></div></div><dl><div class="r "><dt>What you see</dt><dd>We look down at the grass with fireflies. Calm end.</dd></div><div class="r hl"><dt>Hiro's animation</dt><dd>Seen from behind, he walks off into the night. The episode ends.</dd></div><div class="r "><dt>Background motion</dt><dd>Fireflies drift, grass moves slightly.</dd></div><div class="r "><dt>On scroll</dt><dd>None.</dd></div><div class="r "><dt>Interaction</dt><dd>Standard links.</dd></div><div class="r "><dt>Content</dt><dd>Shop, Press kit, Socials, Legal.</dd></div></dl></div></section>
+
+</section>
+
+<section class="block"><h2>How each scene is layered</h2><p>Every scene is built from separate painted layers that move at different speeds. That is what gives the depth and the anime feel, and keeps everything sharp.</p>
+<div class="layers">
+<div><b>Sky</b><span>Gradient and sun tied to scroll</span></div>
+<div><b>Far</b><span>Mountains, city, planets. Slow drift</span></div>
+<div><b>Mid</b><span>Hills, buildings, lake. Moves with scroll</span></div>
+<div style="border-color:rgba(61,220,255,.5)"><b style="color:var(--sky)">Hiro</b><span>Animated character clip or rig</span></div>
+<div><b>Near</b><span>Grass, leaves, sparks. Fastest layer, gentle loops</span></div>
+<div><b>Interface</b><span>Headline, button, subtitles</span></div>
+</div></section>
+
+<section class="block"><h2>How we build it</h2>
+<div class="steps">
+<div class="step"><span class="k">Character</span><h4>Real animation clips</h4><p>Higgsfield turns the approved Hiro into short anime clips (leap, fly cycle, walk, present, wave, head-bob) on a plain background. Blender cleans them: removes the background, fixes size and timing, and exports light, transparent frame sequences.</p></div>
+<div class="step"><span class="k">Rig</span><h4>A rig for the live moments</h4><p>Hiro is split into parts (head, arms, body, cape) and rigged with bones in Blender. That powers the free, reactive moments: idle breathing, talking with lip-sync, eyes and head following the cursor.</p></div>
+<div class="step"><span class="k">Scenes</span><h4>Painted worlds, gently alive</h4><p>Each background is painted in Higgsfield and split into depth layers. Sun, clouds, grass, water and fire animate live in the browser, so they stay sharp on any screen.</p></div>
+<div class="step"><span class="k">Cards</span><h4>Anime cards that pop</h4><p>Bold new card art, each card built from four layers (background, character, foil, frame) that tilt and shift with the cursor and the scroll.</p></div>
+</div>
+<div class="callout"><b>Proof first.</b><p>Before building all eleven scenes, I build two of them fully: <b>01 The Call</b> and <b>04 Ten Worlds</b>, with real animated Hiro, the live background and the rig. You approve the look and the quality there, then I roll it out to the rest.</p></div>
+<table>
+<tr><td>Proof: two scenes, animated Hiro, rig test</td><td>about 60 to 90 Higgsfield credits</td></tr>
+<tr><td>Full build: all scenes, about 20 character clips, backgrounds, card art</td><td>about 450 to 550 credits</td></tr>
+<tr><td>Credits available now</td><td>1,385</td></tr>
+</table>
+<p style="margin-top:18px">On phones the scenes stack vertically, Ten Worlds becomes a swipe, and animation clips load in a lighter size. Each scene only loads when you get close to it, so the first screen stays fast.</p>
+</section>
+</main></body></html>
