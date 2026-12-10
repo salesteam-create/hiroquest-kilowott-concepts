@@ -355,9 +355,22 @@ window.HQ_SCENES = () => {
   // The cards: the deck fans out from the middle, then the carousel takes over
   reveal('#crew', tl => {
     tl.add(() => {
-      flowShown = true;
-      crewCards.forEach((c, i) => { const p = flowPose(i, 0); gsap.to(c, { ...p, duration: 1.2, delay: Math.abs(p.zIndex - 20) * .12, ease: 'back.out(1.2)' }); });
+      // one card arrives on its own, charges up, then splits into the whole crew
       flowGo(0, true);
+      const front = crewCards[0], rest = crewCards.slice(1);
+      gsap.set(rest, { x: 0, y: 0, z: -20, rotationY: 0, rotation: 0, scale: 1, autoAlpha: 0, filter: 'brightness(1) saturate(1)' });
+      const split = gsap.timeline({ onComplete: () => { flowShown = true; } });
+      split.fromTo(front, { x: 0, y: 60, z: -600, scale: .4, rotationY: -180, autoAlpha: 0, filter: 'brightness(2) saturate(1)' },
+          { y: 0, z: 0, scale: 1, rotationY: 0, autoAlpha: 1, filter: 'brightness(1) saturate(1)', duration: 1.1, ease: 'power3.out' })
+        .to(front, { scale: 1.07, filter: 'brightness(1.35) saturate(1.2)', duration: .35, ease: 'power2.in' }, '+=.15')
+        .set(rest, { autoAlpha: 1 })
+        .to(front, { scale: 1, filter: 'brightness(1) saturate(1)', duration: .6, ease: 'elastic.out(1,.5)' })
+        .fromTo('.flow__stage', { '--flash': 0 }, { '--flash': 1, duration: .08, yoyo: true, repeat: 1 }, '<');
+      rest.map((c, k) => [c, k + 1, 20 - flowPose(k + 1, 0).zIndex]).sort((a, b) => a[2] - b[2]).forEach(([c, i, ad], n) => {
+        const p = flowPose(i, 0);
+        split.fromTo(c, { x: 0, y: 0, z: -20, rotationY: 0, rotation: (i % 2 ? 1 : -1) * 4, scale: 1, filter: 'brightness(1.4) saturate(1)' },
+          { ...p, rotation: 0, duration: 1.1, ease: 'expo.out', overwrite: 'auto' }, n === 0 ? '<' : '<.06');
+      });
     }, 0);
     textIn(tl, '.flow__info > *', .3);
   }, 'top 75%');

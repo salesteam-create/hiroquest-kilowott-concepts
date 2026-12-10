@@ -500,3 +500,4 @@
 .fin__foot{justify-content:center}.fin__cta{justify-items:center}
 @media (max-width:900px){.fin__foot{align-items:center}.fin__cta .btn{width:auto}}
 @media (min-width:901px){.merchsec{min-height:100svh;padding:clamp(88px,11vh,120px) 0 clamp(20px,3vh,36px);display:flex;flex-direction:column;justify-content:center}.merchsec .pl__head{margin-bottom:clamp(20px,3.5vh,44px)}}
+.flow__stage::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--cw) * 2.2);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(120,200,255,.25) 45%,transparent);opacity:var(--flash,0);pointer-events:none;z-index:30;mix-blend-mode:screen}
