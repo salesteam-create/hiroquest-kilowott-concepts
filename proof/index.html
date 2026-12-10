@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HiROQUEST · Proof · The Call and Rip a pack</title>
+<meta name="description" content="HiROQUEST redesign proof: scenes 01 and 02 with animated Hiro and 3D Double Helix cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="proof.css">
+</head>
+<body>
+
+<!-- loader -->
+<div class="loader" id="loader"><img src="../assets/media/loader-logo.png" alt="HiROQUEST"><div class="loader__bar"><i id="loadbar"></i></div><p>Loading the quest</p></div>
+
+<!-- always on screen -->
+<header class="bar">
+  <a class="bar__logo" href="#top" aria-label="HiROQUEST home"><img src="../assets/media/loader-logo.png" alt="HiROQUEST"></a>
+  <nav class="bar__nav" aria-label="Main">
+    <a href="https://hiroquest.com/products">Shop</a>
+    <a href="https://hiroquest.com/cards?set=HiROQUEST%20GENESIS">Cards</a>
+    <a href="https://hiroquest.com/characters">Lore</a>
+    <a href="https://hiroquest.com/bounty">Bounty</a>
+  </nav>
+  <div class="bar__act">
+    <button class="pill pill--ghost" id="soundBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path class="w" d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sound</span></button>
+    <button class="pill pill--ghost cartbtn" id="cartBtn" type="button" aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.6 8.2a2 2 0 01-2 1.6H9.2a2 2 0 01-2-1.6L5 3H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.5"/><circle cx="17.5" cy="20" r="1.5"/></svg><b id="cartCount">0</b></button>
+    <button class="pill pill--pink" type="button" data-add="box">Pre-order</button>
+  </div>
+</header>
+
+<div class="progress" aria-hidden="true">
+  <svg viewBox="0 0 64 34"><path d="M4 31a28 28 0 0156 0" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.5" stroke-dasharray="2 3"/><circle id="progSun" r="4.5" cx="4" cy="31" fill="#FFC23A"/></svg>
+  <div><b id="progNum">01</b><span id="progName">The Call</span></div>
+</div>
+
+<div class="subs" id="subs" role="status" aria-live="polite"><p class="subs__no" lang="nb" id="subNo"></p><p class="subs__en" id="subEn"></p></div>
+
+<main id="top">
+
+<!-- 01 THE CALL -->
+<section class="s1" id="s1" data-n="01" data-name="The Call" aria-label="The Call">
+  <div class="s1__stage">
+    <div class="layer sky"><img src="img/sky.webp" alt=""><div class="sun" id="sun"></div></div>
+    <div class="layer clouds" aria-hidden="true">
+      <img class="cloud c1" src="img/cloud1.webp" alt=""><img class="cloud c2" src="img/cloud2.webp" alt=""><img class="cloud c3" src="img/cloud3.webp" alt="">
+    </div>
+    <div class="layer land" data-depth="0.25"><img src="img/land.webp" alt=""><div class="mist"></div></div>
+    <canvas class="layer dust" id="dust" aria-hidden="true"></canvas>
+    <div class="layer cliffwrap" data-depth="0.6"><img class="cliff" id="cliff" src="img/cliff.webp" alt=""></div>
+    <canvas class="hiro hiro--s1" id="hiro1" width="10" height="10" role="img" aria-label="Hiro standing on the cliff at sunrise, his cape moving in the wind"></canvas>
+    <div class="s1__copy" id="s1copy">
+      <p class="eyebrow"><i></i>Double Helix · Presale now open</p>
+      <h1>Ten rings.<br>Ten worlds.<br>One quest.</h1>
+      <p class="lead">Created by Steve Aoki. Follow Hiro across the multiverse and collect the cards that tell his story.</p>
+      <div class="ctas">
+        <button class="btn btn--pink" type="button" data-add="box">Pre-order Double Helix</button>
+        <button class="btn btn--ghost" type="button" id="trailerBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch trailer</button>
+      </div>
+      <p class="note">Ships mid-December · From $40</p>
+    </div>
+    <div class="scrollcue" id="cue" aria-hidden="true"><span></span>Scroll to begin</div>
+  </div>
+</section>
+
+<!-- 02 RIP A PACK -->
+<section class="s2" id="s2" data-n="02" data-name="Rip a pack" aria-label="Rip a pack">
+  <div class="s2__stage">
+    <div class="layer s2sky"><div class="rays"></div></div>
+    <div class="layer clouds clouds--s2" aria-hidden="true"><img class="cloud c4" src="img/cloud2.webp" alt=""><img class="cloud c5" src="img/cloud1.webp" alt=""></div>
+    <canvas class="hiro hiro--s2" id="hiro2" width="10" height="10" role="img" aria-label="Hiro tears open a Double Helix card pack"></canvas>
+    <div class="flash" id="flash"></div>
+    <div class="fan" id="fan"></div>
+    <div class="s2__copy" id="s2copy">
+      <p class="eyebrow"><i></i>Double Helix Collector Box</p>
+      <h2>Nine parallels.<br>One card.</h2>
+      <p class="lead">12 packs of 8 cards. More than 3,800 designs and parallels, from Chrome to Gold 1/1.</p>
+      <div class="par" id="par" role="radiogroup" aria-label="Parallel colour"></div>
+      <p class="parlbl" id="parlbl">Chrome · unnumbered</p>
+      <div class="ctas">
+        <button class="btn btn--pink" type="button" data-add="box">Pre-order the box · $180</button>
+        <button class="btn btn--ghost" type="button" id="packBtn">Open a virtual pack</button>
+      </div>
+      <p class="note">Every box: at least one card numbered /50 or rarer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="next" aria-label="Coming next">
+  <p class="eyebrow"><i></i>End of the proof</p>
+  <h2>Next: the Double Helix box opens.</h2>
+  <p class="lead">Scenes 03 to 12 follow the approved storyboard.</p>
+  <a class="btn btn--ghost" href="../direction/">See the full storyboard</a>
+</section>
+</main>
+
+<!-- virtual pack -->
+<div class="vpack" id="vpack" role="dialog" aria-modal="true" aria-labelledby="vpTitle" hidden>
+  <div class="vpack__in">
+    <button class="x" type="button" id="vpClose" aria-label="Close">×</button>
+    <h3 id="vpTitle">Your virtual pack</h3>
+    <p class="lead" id="vpHint">Tap each card to flip it. Odds follow the real pack odds.</p>
+    <div class="vpack__cards" id="vpCards"></div>
+    <div class="vpack__foot" id="vpFoot"><p id="vpBest"></p><button class="btn btn--pink" type="button" data-add="box">Pull it for real · Pre-order $180</button></div>
+  </div>
+</div>
+
+<!-- trailer -->
+<div class="modal" id="trailer" role="dialog" aria-modal="true" aria-label="Trailer" hidden>
+  <button class="x" type="button" data-close aria-label="Close">×</button>
+  <video id="trailerVid" src="../assets/media/asset-video.mp4" controls playsinline preload="none"></video>
+</div>
+
+<!-- cart -->
+<aside class="cart" id="cart" aria-label="Cart" aria-hidden="true">
+  <div class="cart__head"><h3>Your cart</h3><button class="x" type="button" id="cartClose" aria-label="Close cart">×</button></div>
+  <div class="cart__items" id="cartItems"></div>
+  <div class="cart__more" id="cartMore"></div>
+  <div class="cart__foot">
+    <div class="cart__total"><span>Total</span><b id="cartTotal">$0</b></div>
+    <a class="btn btn--pink btn--full" id="checkout" href="https://hiroquest.com/double-helix#dh-preorder">Checkout</a>
+    <p class="note">Prototype cart. In the build, checkout runs through the HiROQUEST Shopify store.</p>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="hiro-frames.js"></script>
+<script src="proof.js"></script>
+</body>
+</html>
