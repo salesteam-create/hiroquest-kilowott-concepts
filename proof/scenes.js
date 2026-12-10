@@ -240,21 +240,13 @@ window.HQ_SCENES = () => {
     ['cards/hyro.webp', 'Hyro rare', 5000, 'R02K']
   ];
   const postersEl = $('#posters');
-  const posters = POSTERS.map(([img, n, v, code], i) => {
+  const posters = [...POSTERS, ['', 'Every live bounty', 0, '+121 more']].map(([img, n, v, code], i) => {
     const el = document.createElement('a');
-    el.className = 'bcard' + (i === 0 ? ' bcard--top' : ''); el.href = 'https://hiroquest.com/bounty';
-    el.innerHTML = `<span class="bcard__art">${img ? `<img src="${img}" alt="" loading="lazy" draggable="false">` : `<span class="bcard__mystery"><i>?</i><small>${code}</small></span>`}<span class="bcard__shine"></span><span class="bcard__pill">Wanted</span></span>
-      <span class="bcard__price">$${v.toLocaleString('en-US')}</span><b>${n}</b><small>${code}</small>`;
+    el.className = 'poster'; el.href = 'https://hiroquest.com/bounty';
+    el.innerHTML = `<small>Wanted</small><span class="poster__img">${img ? `<img src="${img}" alt="" loading="lazy" draggable="false">` : `<i>${v ? '?' : '+121'}</i>`}</span><b>${n}</b><em>${v ? '$' + v.toLocaleString('en-US') : 'See the list'}</em><span class="poster__code">${code}</span>`;
     postersEl.appendChild(el);
-    const art = $('.bcard__art', el);
-    el.addEventListener('pointermove', e => { const r = art.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; art.style.transform = `rotateY(${(x - .5) * 20}deg) rotateX(${(.5 - y) * 16}deg)`; el.style.setProperty('--gx', x * 100 + '%'); el.style.setProperty('--gy', y * 100 + '%'); el.classList.add('is-hover'); });
-    el.addEventListener('pointerleave', () => { art.style.transform = ''; el.classList.remove('is-hover'); });
     return el;
   });
-  const more = document.createElement('a');
-  more.className = 'bcard bcard--more'; more.href = 'https://hiroquest.com/bounty';
-  more.innerHTML = '<span class="bcard__art"><span class="bcard__mystery"><i>+121</i><small>more cards</small></span></span><span class="bcard__price">See the list</span><b>Every live bounty</b><small>Updated weekly</small>';
-  postersEl.appendChild(more); posters.push(more);
 
   /* ---------- merch as big trading cards on a shelf ---------- */
   const rail = $('#rail');
@@ -302,11 +294,14 @@ window.HQ_SCENES = () => {
   const pl = {};
   $$('canvas[data-clip]').forEach(cv => { pl[cv.dataset.clip] = player(cv); });
   const SIZE = { // height of each Hiro clip on screen, as a share of the viewport height
-    fly: [.34, .2], point: [.66, .4], wave: [.46, .3]
+    fly: [.34, .2], point: [.5, .4], wave: [.46, .3]
   };
   const layout = () => {
     fitCovers();
     Object.entries(pl).forEach(([k, p]) => p.size(Math.min(innerHeight * SIZE[k][small() ? 1 : 0], k === 'wave' ? 420 : 9999)));
+    // bounty: Hiro fills the space under the copy without covering the button
+    const tc = $('.town__copy'), town = $('#s8');
+    if (pl.point && tc && !small()) pl.point.size(Math.max(240, Math.min(innerHeight * .52, town.offsetHeight - tc.offsetTop - tc.offsetHeight - 12)));
   };
   layout();
   addEventListener('resize', layout);
@@ -387,10 +382,12 @@ window.HQ_SCENES = () => {
   // Bounty wall: the total counts up, the cards drop onto the wall one by one
   const bounty = { v: 0 };
   reveal('#s8', tl => {
-    textIn(tl, '.bounty__head > div > *, .bounty__side > *', 0);
-    tl.from(posters, { y: 90, scale: .35, rotation: i => [-10, 8, -6, 9, -8, 6][i % 6], autoAlpha: 0, duration: .8, stagger: .1, ease: 'back.out(2.2)' }, .3)
-      .from('.bcard__price', { scale: .4, autoAlpha: 0, duration: .5, stagger: .09, ease: 'back.out(2.4)' }, .8)
-      .to(bounty, { v: 273011, duration: 2, ease: 'power3.out', onUpdate: () => { $('#bountyN').textContent = Math.round(bounty.v).toLocaleString('en-US'); } }, .1);
+    textIn(tl, '.town__copy > *', 0);
+    tl.from('.town__hiro', { x: -160, autoAlpha: 0, duration: 1, ease: 'power3.out' }, .1)
+      .from('#board', { y: 60, autoAlpha: 0, duration: .8, ease: 'power3.out' }, .15);
+    posters.forEach((p, i) => tl.fromTo(p, { rotation: (i % 2 ? 1 : -1) * 60, y: -50, autoAlpha: 0 },
+      { rotation: [-2, 1.5, -1, 1.8, -1.4, 1.2][i], y: 0, autoAlpha: 1, duration: .8, ease: 'back.out(2)' }, .55 + i * .1));
+    tl.to(bounty, { v: 273011, duration: 2, ease: 'power3.out', onUpdate: () => { $('#bountyN').textContent = Math.round(bounty.v).toLocaleString('en-US'); } }, .1);
   }, 'top 65%');
 
   // Ten worlds: scrolling down flies sideways past every world, the counter says which one

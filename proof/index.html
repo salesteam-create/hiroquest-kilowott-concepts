@@ -154,21 +154,20 @@
 </section>
 
 <!-- 06 BOUNTY BOARD · story scene, no scroll animation -->
-<section class="pl bounty" id="s8" data-name="Bounty Board" aria-label="Bounty Board">
-  <div class="bounty__bg" aria-hidden="true"></div>
-  <div class="pl__in">
-    <header class="bounty__head">
-      <div>
-        <p class="eyebrow"><i></i>Live bounties</p>
-        <h2 class="bounty__total"><span class="bounty__cur">$</span><span id="bountyN">273,011</span></h2>
-        <p class="bounty__sub">in cash, waiting for <b>126 cards</b>.</p>
-      </div>
-      <div class="bounty__side">
-        <p class="lead">Pull the right card and get paid. Double Helix adds over $1 million in new bounties.</p>
-        <div class="ctas"><a class="btn btn--gold" href="https://hiroquest.com/bounty">Check your cards</a></div>
-      </div>
-    </header>
-    <div class="bounty__wall" id="posters"></div>
+<section class="pl bounty town" id="s8" data-name="Bounty Board" aria-label="Bounty Board">
+  <div class="town__bg" aria-hidden="true"><img src="img/town.webp" alt="" loading="lazy"></div>
+  <div class="town__warm" aria-hidden="true"></div>
+  <div class="town__copy">
+    <p class="eyebrow"><i></i>Live bounties</p>
+    <h2>Pull it.<br>Get paid.</h2>
+    <p class="town__total"><span class="bounty__cur">$</span><span id="bountyN">273,011</span></p>
+    <p class="town__sub">in cash, waiting for <b>126 cards</b>. Double Helix adds over $1 million more.</p>
+    <div class="ctas"><a class="btn btn--gold" href="https://hiroquest.com/bounty">Check your cards</a></div>
+  </div>
+  <canvas class="town__hiro" data-clip="point" data-loop width="10" height="10" role="img" aria-label="Hiro points at the bounty board"></canvas>
+  <div class="board" id="board">
+    <div class="board__head"><span>Wanted</span><small>Top bounties this week</small></div>
+    <div class="board__posters" id="posters"></div>
   </div>
 </section>
 
