@@ -2,7 +2,7 @@
    Same engine as the opening: Hiro is frame animation drawn to canvas, the worlds are painted layers
    that move live, and every scene ends on something you can own. */
 window.HQ_SCENES = () => {
-  const { $, $$, gsap, small, reduce, DPR, F, say, LINES, PRODUCTS, renderCart, setProg, load } = window.HQ;
+  const { $, $$, gsap, small, reduce, DPR, F, say, hideSub, LINES, PRODUCTS, renderCart, setProg, load } = window.HQ;
 
   /* ---------- lines, products ---------- */
   Object.assign(LINES, {
@@ -122,11 +122,13 @@ window.HQ_SCENES = () => {
   };
   const cardHTML = (base, pop, alt) => `<div class="card__float"><div class="card__in"><img class="card__base" src="${base}" alt="${alt}" loading="lazy" draggable="false">${pop ? `<img class="card__pop" src="${pop}" alt="" loading="lazy" draggable="false">` : ''}<div class="card__foil"></div><div class="card__glare"></div></div></div>`;
 
-  /* ---------- scene 03: Double Helix buy panel ---------- */
+  /* ---------- Double Helix: box, packs, options ---------- */
   const orbit = $('#s3orbit');
-  for (let i = 0; i < 12; i++) { const im = document.createElement('img'); im.src = 'img/pack.webp'; im.alt = ''; im.loading = 'lazy'; orbit.appendChild(im); }
+  for (let i = 0; i < 10; i++) { const im = document.createElement('img'); im.src = 'img/pack.webp'; im.alt = ''; im.loading = 'lazy'; im.style.setProperty('--a', i * 36 + 'deg'); orbit.appendChild(im); }
   const packs = $$('img', orbit), lent = $$('.s3box__lent span');
   tiltTile($('#boxTile')); tiltTile($('.gen__case'));
+  let lentI = 0;
+  if (!reduce) setInterval(() => { lentI = (lentI + 1) % 3; lent.forEach((l, i) => l.classList.toggle('is-on', i === lentI)); }, 1800);
   const OPT = { box: ['box', 'Add the box to cart · $180'], case: ['case', 'Add the case to cart · $1,800'], blister: [null, 'Blister pre-order opens in December'] };
   $$('.opt').forEach(b => b.addEventListener('click', () => {
     $$('.opt').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-checked', x === b); });
@@ -134,7 +136,7 @@ window.HQ_SCENES = () => {
     btn.textContent = label; btn.disabled = !k; if (k) btn.dataset.add = k; else delete btn.dataset.add;
   }));
 
-  /* ---------- scene 05: ten worlds ---------- */
+  /* ---------- ten worlds ---------- */
   const WORLDS = [
     ['Astrals', 'Celestial rulers, worshipped by the near-numberless Kult.', '#b065ff', ''],
     ['Taurobons', 'A robot world where three machines learned to think.', '#ffb03a', ''],
@@ -169,7 +171,7 @@ window.HQ_SCENES = () => {
   };
   $('.x', wp).addEventListener('click', () => { wp.hidden = true; });
 
-  /* ---------- scene 06: the crew ---------- */
+  /* ---------- the crew: a clean grid of flip cards ---------- */
   const CREW = [
     ['Hiro', 'hiro', 'A genetically engineered hero, created to save humanity by collecting ten magical rings.'],
     ['Hyro', 'hyro', 'Hiro’s reflection. He grows stronger with every ring Hiro takes.'],
@@ -183,44 +185,34 @@ window.HQ_SCENES = () => {
   const crewEl = $('#crew');
   const crewCards = CREW.map(([n, k, d]) => {
     const el = document.createElement('div');
-    el.className = 'card crewcard'; el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', `${n}. Flip the card`);
-    el.innerHTML = cardHTML(`cards/${k}.webp`, `cards/${k}-pop.webp`, n).replace('<div class="card__glare"></div></div>', `<div class="card__glare"></div><div class="card__back"><b>${n}</b><p>${d}</p><small>In Double Helix packs</small></div></div>`) + `<span class="card__tag">${n}</span>`;
+    el.className = 'card crewcard is-live'; el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', `${n}. Flip the card`);
+    el.innerHTML = cardHTML(`cards/${k}.webp`, `cards/${k}-pop.webp`, n).replace('<div class="card__glare"></div></div>', `<div class="card__glare"></div><div class="card__back"><b>${n}</b><p>${d}</p><small>In Double Helix packs</small></div></div>`) + `<span class="card__name">${n}</span>`;
     const flip = () => el.classList.toggle('is-flipped');
     el.addEventListener('click', flip); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
     crewEl.appendChild(el); tiltCard(el);
     return el;
   });
-  const crewPose = () => {
-    const sm = small(), n = crewCards.length;
-    const cw = sm ? Math.min(innerWidth * .3, 140) : Math.min(innerWidth * .1, 170, innerHeight * .26);
-    crewCards.forEach(c => c.style.setProperty('--cw', cw + 'px'));
-    return crewCards.map((c, i) => {
-      if (sm) { const row = i >> 2, col = i % 4; return { x: (col - 1.5) * cw * .72, y: innerHeight * (-.22 + row * .2), z: row ? -40 : 0, rotation: (col - 1.5) * 4, scale: .82 }; }
-      const k = i - (n - 1) / 2;
-      const row = i >> 2, col = i % 4; return { x: -innerWidth * .17 + (col - 1.5) * cw * 1.02 + row * cw * .3, y: (row - .5) * cw * 1.25 + innerHeight * .02, z: row ? -60 : 40, rotation: (col - 1.5) * 3, scale: row ? .9 : 1 };
-    });
-  };
 
-  /* ---------- scene 07: chase cards on pedestals ---------- */
+  /* ---------- the chase: the rarest cards in a row, the 1 of 1 in the middle ---------- */
   const CHASE = [
-    ['cards/p-orange.webp', 'Orange /25', '1 in 22 packs', 33.7],
-    ['cards/p-purple.webp', 'Purple /10', '1 in 55 packs', 41.6],
-    ['cards/p-gold.webp', 'Steve Aoki 1 of 1', '1 in 120,000 packs', 50],
-    ['cards/p-black.webp', 'Black 1/1', '1 in 273 packs', 58.4],
-    ['cards/hyro.webp', 'Autographs', '1 in 258 packs', 66.3]
+    ['cards/p-orange.webp', 'Orange /25', '1 in 22 packs'],
+    ['cards/p-purple.webp', 'Purple /10', '1 in 55 packs'],
+    ['cards/p-gold.webp', 'Steve Aoki 1 of 1', '1 in 120,000 packs'],
+    ['cards/p-black.webp', 'Black 1/1', '1 in 273 packs'],
+    ['cards/hyro.webp', 'Autographs', '1 in 258 packs']
   ];
   const peds = $('#peds');
   const chaseCards = CHASE.map(([img, n, odds], i) => {
     const ped = document.createElement('div'); ped.className = 'ped' + (i === 2 ? ' ped--top' : '');
     const el = document.createElement('div');
-    el.className = 'card chase'; el.tabIndex = 0;
-    el.innerHTML = cardHTML(img, null, n) + `<span class="card__tag">${n} · ${odds}</span>`;
-    ped.innerHTML = `<span class="ped__beam"></span><span class="ped__base"></span><b>${n}</b><small>${odds}</small>`;
+    el.className = 'card chase is-live'; el.tabIndex = 0;
+    el.innerHTML = cardHTML(img, null, n);
+    ped.innerHTML = `<span class="ped__glow"></span><b>${n}</b><small>${odds}</small>`;
     ped.prepend(el); peds.appendChild(ped); tiltCard(el);
     return ped;
   });
 
-  /* ---------- scene 08: bounty posters ---------- */
+  /* ---------- bounty posters ---------- */
   const POSTERS = [
     ['cards/p-gold.webp', 'Aoki One of One', 30000],
     ['', 'Grembolds + Extant signed autos', 12000],
@@ -238,14 +230,13 @@ window.HQ_SCENES = () => {
     return el;
   });
 
-  /* ---------- scene 09: merch rail + music ---------- */
+  /* ---------- merch grid + music ---------- */
   const rail = $('#rail');
-  const merchEls = Object.entries(MERCH).map(([k, m], i) => {
+  Object.entries(MERCH).forEach(([k, m]) => {
     const el = document.createElement('div');
     el.className = 'merch ptile';
-    el.innerHTML = `<div class="ptile__in"><img src="${m.img}" alt="${m.name}" loading="lazy"><div class="ptile__glare"></div></div><b>${m.name}</b><span>$${m.price}</span><button type="button" class="merch__add" data-add="${k}" aria-label="Add ${m.name} to cart">Add to cart</button>`;
+    el.innerHTML = `<div class="ptile__in"><img src="${m.img}" alt="${m.name}" loading="lazy"><div class="ptile__glare"></div></div><div class="merch__row"><span><b>${m.name}</b><small>${m.note}</small></span><em>$${m.price}</em></div><button type="button" class="merch__add" data-add="${k}" aria-label="Add ${m.name} to cart">Add to cart</button>`;
     rail.appendChild(el); tiltTile(el);
-    return el;
   });
   const lights = $('#lights');
   for (let i = 0; i < 70; i++) {
@@ -268,65 +259,52 @@ window.HQ_SCENES = () => {
   const buf = new Uint8Array(32);
   const pulse = () => { if (an) { an.getByteFrequencyData(buf); lights.style.setProperty('--beat', (buf[2] + buf[3]) / 510); } raf9 = requestAnimationFrame(pulse); };
 
-  /* ---------- scene 10: lanterns ---------- */
-  const lan = $('.lanterns');
-  [[18, 22], [31, 12], [44, 30], [57, 18], [70, 26], [83, 14]].forEach(([x, y], i) => { const l = document.createElement('i'); l.style.left = x + '%'; l.style.top = y + '%'; l.style.animationDelay = i * -.7 + 's'; lan.appendChild(l); });
-
-  /* ---------- scene 11: fire, sign-up ---------- */
-  const sparks = particles($('#sparks'), { n: 40, r: [.8, 2.2], color: '#ffb347', rise: true, glow: true, x0: .5, xw: .06 });
-  $('#fire').addEventListener('click', () => sparks.burst(.5, 40));
   $('#news').addEventListener('submit', e => { e.preventDefault(); $('#newsMsg').textContent = 'Thanks! In the build this joins the HiROQUEST mailing list.'; e.target.reset(); });
 
   /* ambient particle layers */
-  const motes = particles($('.s7 .motes'), { n: 50, r: [.6, 1.8], color: '#ffe7a8', glow: true });
   const leaves = particles($('.s8 .leaves'), { n: 14, r: [2, 4], color: '#d9822b', blow: true });
-  const flies = particles($('.s12 .flies'), { n: 40, r: [1, 2.2], color: '#d8ff7a', glow: true, blink: true });
+  const flies = particles($('.foot .flies'), { n: 40, r: [1, 2.2], color: '#d8ff7a', glow: true, blink: true });
 
   /* ---------- layout ---------- */
   const pl = {};
   $$('canvas[data-clip]').forEach(cv => { pl[cv.dataset.clip] = player(cv); });
-  const H = innerHeight;
   const SIZE = { // height of each Hiro clip on screen, as a share of the viewport height
-    kneel: [.44, .3], ykneel: [.44, .3], fly: [.34, .2],
-    point: [.66, .4], music: [.7, .42], walk: [.5, .3], wave: [.6, .36], away: [.62, .4]
+    kneel: [.44, .3], ykneel: [.44, .3], fly: [.34, .2], point: [.66, .4], music: [.7, .42], wave: [.46, .3]
   };
   const layout = () => {
     fitCovers();
-    Object.entries(pl).forEach(([k, p]) => p.size(innerHeight * SIZE[k][small() ? 1 : 0]));
+    Object.entries(pl).forEach(([k, p]) => p.size(Math.min(innerHeight * SIZE[k][small() ? 1 : 0], k === 'wave' ? 420 : 9999)));
   };
+  layout();
+  addEventListener('resize', layout);
 
-  /* ---------- scroll choreography ---------- */
-  const scene = (sel, len, build, opts = {}) => {
-    const sec = $(sel), line = sec.dataset.line, mine = $$('canvas[data-clip]', sec).map(c => pl[c.dataset.clip]);
-    // start loading this scene's animation a screen and a half before it arrives
-    ScrollTrigger.create({ trigger: sec, start: 'top bottom+=150%', once: true, onEnter: () => mine.forEach(p => loadClip(p.c).then(() => p.draw(p.loop ? 0 : 0))) });
-    const tl = gsap.timeline({ defaults: { ease: 'none' } });
-    build(tl, sec);
-    ScrollTrigger.create({
-      trigger: sec, start: 'top top', end: '+=' + len + '%', pin: true, scrub: reduce ? true : .6, animation: tl,
-      onToggle: s => { mine.forEach(p => p.on = s.isActive); opts.toggle?.(s.isActive); if (s.isActive) setProg(String($$('.s1, .s2, .sc').indexOf(sec) + 1).padStart(2, '0'), sec.dataset.name); },
-      onUpdate: s => { if (line && s.progress > .12) say(line); opts.update?.(s.progress); }
-    });
+  const SECS = $$('.s1, .s2, .sc, .pl');
+  const num = sec => String(SECS.indexOf(sec) + 1).padStart(2, '0');
+  const clipsOf = sec => $$('canvas[data-clip]', sec).map(c => pl[c.dataset.clip]);
+  // every section: load its animation a screen and a half early, run its loops only while on screen, name it in the progress dial
+  SECS.slice(2).forEach(sec => {
+    const mine = clipsOf(sec), line = sec.dataset.line;
+    ScrollTrigger.create({ trigger: sec, start: 'top bottom+=150%', once: true, onEnter: () => mine.forEach(p => loadClip(p.c).then(() => p.draw(0))) });
+    ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top', onToggle: s => mine.forEach(p => p.on = s.isActive) });
+    ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: s => { if (s.isActive) { setProg(num(sec), sec.dataset.name); if (line) say(line); else hideSub(); } } });
+  });
+
+  /* ---------- scroll-driven story scenes (pinned) ---------- */
+  const pin = (sel, len, build, opts = {}) => {
+    const sec = $(sel), tl = gsap.timeline({ defaults: { ease: 'none' } });
+    build(tl);
+    ScrollTrigger.create({ trigger: sec, start: 'top top', end: '+=' + len + '%', pin: true, scrub: reduce ? true : .6, animation: tl, onUpdate: s => opts.update?.(s.progress) });
   };
   const scrubClip = (tl, p, at, dur) => { const o = { f: 0 }; tl.to(o, { f: () => p.c.m.n - 1, duration: dur, onUpdate: () => p.draw(Math.round(o.f)) }, at); };
   const copyIn = (tl, sel, at) => tl.from(sel + ' > *', { y: 36, autoAlpha: 0, stagger: .03, duration: .12, ease: 'power2.out' }, at);
 
-  layout();
-
-  // product stage: products float up through the sky, clouds and light drift at their own depth
-  const prParallax = (tl, sec) => {
-    tl.fromTo($$('.prbg__clouds img', sec), { y: () => innerHeight * .25 }, { y: () => -innerHeight * .15, duration: 1 }, 0)
-      .fromTo($('.prbg__rays', sec), { rotation: -8 }, { rotation: 8, duration: 1 }, 0);
-  };
-  const panelIn = (tl, sel, at) => { tl.from(sel, { autoAlpha: 0, x: 60, duration: .08, ease: 'power2.out' }, at); copyIn(tl, sel, at + .02); };
-
-  // 03 Hiro and Hyro (story): Hiro touches the water, the reflection turns into Hyro
-  scene('.s4', 180, tl => {
-    scrubClip(tl, pl.kneel, .04, .45);
-    tl.fromTo('#water .hyro', { autoAlpha: .15, filter: 'saturate(.2) brightness(1.2)' }, { autoAlpha: .9, filter: 'saturate(1) brightness(.95)', duration: .35 }, .3)
+  // Hiro and Hyro: Hiro touches the water, the reflection turns into Hyro
+  pin('.s4', 120, tl => {
+    scrubClip(tl, pl.kneel, .02, .55);
+    tl.fromTo('#water .hyro', { autoAlpha: .15, filter: 'saturate(.2) brightness(1.2)' }, { autoAlpha: .9, filter: 'saturate(1) brightness(.95)', duration: .4 }, .3)
       .to('#ripple feDisplacementMap', { attr: { scale: 22 }, duration: .2 }, .2)
       .to('#ripple feDisplacementMap', { attr: { scale: 8 }, duration: .3 }, .5);
-    copyIn(tl, '.s4copy', .5);
+    copyIn(tl, '.s4copy', .4);
   });
   if (!reduce) gsap.to('#ripple feTurbulence', { attr: { baseFrequency: '0.011 0.12' }, duration: 5, yoyo: true, repeat: -1, ease: 'sine.inOut' });
   $('#water').closest('.sc__stage').addEventListener('pointermove', e => {
@@ -334,24 +312,9 @@ window.HQ_SCENES = () => {
     gsap.fromTo('#ripple feDisplacementMap', { attr: { scale: 30 } }, { attr: { scale: 8 }, duration: 1.4, ease: 'power2.out', overwrite: true });
   });
 
-  // 04 Double Helix (product): the box rises, packs spiral out, the buy panel arrives
-  scene('.s3', 200, (tl, sec) => {
-    prParallax(tl, sec);
-    tl.from('#s3box', { y: () => innerHeight * .45, scale: .7, rotation: -6, autoAlpha: 0, duration: .2, ease: 'power3.out' }, .02)
-      .to('.s3box__img', { rotationY: 16, duration: .3 }, .22)
-      .to('.s3box__img', { rotationY: -16, duration: .3 }, .52);
-    packs.forEach((im, i) => {
-      const a = i / 12 * Math.PI * 2;
-      tl.fromTo(im, { x: 0, y: 0, scale: .3, autoAlpha: 0, rotation: 0 },
-        { x: () => Math.cos(a) * Math.min(innerWidth * .17, 260), y: () => Math.sin(a) * Math.min(innerHeight * .3, 250), scale: 1, autoAlpha: 1, rotation: (i % 2 ? 1 : -1) * 18, duration: .22, ease: 'power2.out' }, .2 + i * .012);
-    });
-    tl.to(orbit, { rotation: 50, duration: .6 }, .4);
-    panelIn(tl, '#buy', .12);
-  }, { update: p => { const k = p < .38 ? 0 : p < .62 ? 1 : 2; lent.forEach((l, i) => l.classList.toggle('is-on', i === k)); $('#s3box').style.setProperty('--shine', (p * 300 % 200 - 50) + '%'); } });
-
-  // 05 Ten worlds (story): vertical scroll flies the camera sideways past every world
+  // Ten worlds: vertical scroll flies the camera sideways past every world
   const trackW = () => track.scrollWidth - innerWidth * .55;
-  scene('.s5', 440, tl => {
+  pin('.s5', 240, tl => {
     tl.to(track, { x: () => -trackW(), duration: 1 }, 0)
       .to('#s5far', { x: () => -innerWidth * .9, duration: 1 }, 0)
       .to('#s5grass', { x: () => -innerWidth * 1.8, duration: 1 }, 0)
@@ -359,105 +322,75 @@ window.HQ_SCENES = () => {
       .to('.s5copy', { autoAlpha: 0, y: -30, duration: .06 }, .12);
   }, { update: p => { $('#s5n').textContent = String(Math.min(10, 1 + Math.floor(p * 10))).padStart(2, '0'); gsap.to('.hiro--fly', { rotation: (p * 400 % 2 > 1 ? -1 : 1) * 2, y: Math.sin(p * 40) * 10, duration: .6, overwrite: 'auto' }); } });
 
-  // 06 The crew (product): eight cards fly in at different depths
-  scene('.s6', 200, (tl, sec) => {
-    prParallax(tl, sec);
-    crewCards.forEach((c, i) => {
-      tl.fromTo(c, { x: () => (i % 2 ? 1 : -1) * innerWidth * .6, y: () => (i - 4) * 40 + innerHeight * .4, z: 400, rotation: (i % 2 ? 40 : -40), rotationY: 60, opacity: 0, scale: 1.3 },
-        { x: () => crewPose()[i].x, y: () => crewPose()[i].y, z: () => crewPose()[i].z, rotation: () => crewPose()[i].rotation, rotationY: 0, opacity: 1, scale: () => crewPose()[i].scale, duration: .24, ease: 'power3.out' }, .04 + i * .03);
-    });
-    tl.to('#crew', { y: () => -innerHeight * .05, duration: .6 }, .4);
-    panelIn(tl, '.s6 .prcopy', .2);
-  }, { update: p => crewCards.forEach(c => c.classList.toggle('is-live', p > .3)) });
+  // the menu bar gets a dark backing over the light sections so it stays readable
+  $$('.pl--light').forEach(sec => ScrollTrigger.create({ trigger: sec, start: 'top 70px', end: 'bottom 70px', toggleClass: { targets: '.bar', className: 'is-solid' } }));
 
-  // 07 Bounty board (story): posters swing in, the prize total counts up
+  /* ---------- everything else plays once when it comes into view ---------- */
+  const reveal = (sel, build, start = 'top 70%') => {
+    const el = $(sel); if (!el) return;
+    const tl = gsap.timeline({ paused: true });
+    build(tl);
+    if (reduce) { tl.progress(1); return; }
+    ScrollTrigger.create({ trigger: el, start, once: true, onEnter: () => tl.play() });
+  };
+  const textIn = (tl, sel, at = 0) => tl.from($$(sel), { y: 30, autoAlpha: 0, stagger: .07, duration: .7, ease: 'power3.out' }, at);
+
+  // Double Helix: the box spins in, the packs burst out into orbit
+  reveal('#dh', tl => {
+    tl.from('#s3box .ptile', { rotationY: -70, rotationX: 10, scale: .6, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.3)' }, 0)
+      .from(packs, { scale: 0, autoAlpha: 0, duration: .7, stagger: .04, ease: 'back.out(2)' }, .35)
+      .from('.s3box__lent', { autoAlpha: 0, y: 10, duration: .4 }, .9);
+    textIn(tl, '#buy > *', .1);
+  });
+
+  // The cards: the crew deals itself face down, then every card flips over
+  reveal('#crew', tl => {
+    tl.fromTo(crewCards, { y: 160, z: -300, rotationY: 180, rotationZ: i => (i % 2 ? 12 : -12), autoAlpha: 0 },
+      { y: 0, z: 0, rotationZ: 0, autoAlpha: 1, duration: .7, stagger: { each: .07, from: 'center' }, ease: 'power3.out' }, 0)
+      .to(crewCards, { rotationY: 0, duration: .8, stagger: { each: .07, from: 'center' }, ease: 'back.out(1.6)' }, .45);
+  }, 'top 75%');
+  reveal('.cardsec .pl__head', tl => textIn(tl, '.cardsec .pl__head > *'), 'top 80%');
+  // The chase: cards rise one by one, the 1 of 1 last with a flash
+  reveal('.chasebox', tl => {
+    [0, 4, 1, 3].forEach((i, k) => tl.from(chaseCards[i], { y: 120, rotationX: -50, autoAlpha: 0, duration: .7, ease: 'power3.out' }, k * .12));
+    tl.from(chaseCards[2], { y: 160, scale: .6, rotationY: 540, autoAlpha: 0, duration: 1.3, ease: 'power3.out' }, .45)
+      .add(() => chaseCards[2].classList.add('is-lit'), 1.4);
+    textIn(tl, '.chasebox__copy > *', 0);
+  });
+
+  // Bounty board: posters swing in, the prize total counts up
   const bounty = { v: 0 };
-  scene('.s8', 180, tl => {
-    tl.from('#board', { y: () => -innerHeight, rotation: -6, duration: .18, ease: 'bounce.out' }, 0);
-    posters.forEach((p, i) => tl.fromTo(p, { rotation: (i % 2 ? 1 : -1) * 70, y: -80, autoAlpha: 0 }, { rotation: [-1.8, 1.5, -.6, 2, -1.2, .8][i], y: 0, autoAlpha: 1, duration: .1, ease: 'back.out(2)', immediateRender: true }, .16 + i * .05));
-    tl.to(bounty, { v: 273011, duration: .4, ease: 'power2.out', onUpdate: () => { $('#bountyN').textContent = Math.round(bounty.v).toLocaleString('en-US'); } }, .16)
-      .from('.s8 .hiro', { x: () => -innerWidth * .3, autoAlpha: 0, duration: .14, ease: 'power2.out' }, .02);
-    copyIn(tl, '.s8copy', .3);
-  }, { toggle: on => on ? leaves.start() : leaves.stop() });
+  reveal('.s8', tl => {
+    tl.from('#board', { y: -120, rotation: -4, autoAlpha: 0, duration: .9, ease: 'bounce.out' }, 0);
+    posters.forEach((p, i) => tl.fromTo(p, { rotation: (i % 2 ? 1 : -1) * 70, y: -60, autoAlpha: 0 }, { rotation: [-1.8, 1.5, -.6, 2, -1.2, .8][i], y: 0, autoAlpha: 1, duration: .6, ease: 'back.out(2)', immediateRender: true }, .5 + i * .1));
+    tl.to(bounty, { v: 273011, duration: 1.6, ease: 'power2.out', onUpdate: () => { $('#bountyN').textContent = Math.round(bounty.v).toLocaleString('en-US'); } }, .5);
+    textIn(tl, '.s8copy > *', .2);
+  }, 'top 60%');
+  ScrollTrigger.create({ trigger: '.s8', start: 'top bottom', end: 'bottom top', onToggle: s => s.isActive ? leaves.start() : leaves.stop() });
 
-  // 08 The chase (product): the rarest cards rise onto beams of light, rarest last
-  scene('.s7', 200, (tl, sec) => {
-    prParallax(tl, sec);
-    [3, 0, 4, 1, 2].forEach((i, k) => tl.fromTo(chaseCards[i], { y: () => innerHeight * .5, opacity: 0 }, { y: 0, opacity: 1, duration: .14, ease: 'power3.out', onStart: () => chaseCards[i].classList.add('is-lit'), onReverseComplete: () => chaseCards[i].classList.remove('is-lit') }, .04 + k * .06));
-    panelIn(tl, '.s7copy', .3);
-  }, { toggle: on => on ? motes.start() : motes.stop(), update: p => $$('.chase').forEach(c => c.classList.toggle('is-live', p > .35)) });
-
-  // 09 Sound (story): the sun goes down, city lights come on
-  scene('.s9', 160, tl => {
-    tl.fromTo('#dusk', { opacity: 0 }, { opacity: .7, duration: 1 }, 0)
-      .fromTo('#lights', { opacity: .1 }, { opacity: 1, duration: .6 }, .2)
-      .from('.s9 .hiro', { y: () => innerHeight * .4, duration: .14, ease: 'power2.out' }, 0);
-    copyIn(tl, '.s9copy', .08);
+  // Genesis: the case tips into place, partners pop in
+  reveal('#genesis', tl => {
+    tl.from('.gen__case', { rotationY: 60, rotationZ: -8, y: 80, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.4)' }, 0)
+      .from('.ally', { scale: .4, autoAlpha: 0, duration: .5, stagger: .08, ease: 'back.out(2.2)' }, .6);
+    textIn(tl, '.gen__copy > :not(.allies)', .1);
   });
 
-  // 10 Merch (product)
-  scene('.s9m', 170, (tl, sec) => {
-    prParallax(tl, sec);
-    tl.from('.merch', { y: () => innerHeight * .6, rotationX: 40, opacity: 0, stagger: .04, duration: .2, ease: 'power3.out' }, .02);
-    panelIn(tl, '.s9m .prcopy', .2);
+  // Merch: tiles drop in like cards being dealt
+  reveal('#merch', tl => {
+    textIn(tl, '.merchsec .pl__head > *', 0);
+    tl.from('.merch', { y: 100, rotationX: -40, rotationZ: i => (i % 2 ? 6 : -6), autoAlpha: 0, duration: .8, stagger: .08, ease: 'back.out(1.5)' }, .15);
   });
 
-  // 11 Where it began (story): Hiro walks past the Genesis box behind glass
-  scene('.s10', 170, tl => {
-    scrubClip(tl, pl.walk, .02, .8);
-    tl.fromTo('.s10 .hiro', { x: () => -innerWidth * .1 }, { x: () => innerWidth * (small() ? .5 : .42), duration: .8 }, .02)
-      .from('#glass', { autoAlpha: 0, y: 30, duration: .14 }, .04);
-    copyIn(tl, '.s10copy', .14);
+  // Sound: Hiro rises into frame
+  reveal('.s9', tl => {
+    tl.from('.s9 .hiro', { y: 200, autoAlpha: 0, duration: .9, ease: 'power3.out' }, 0);
+    textIn(tl, '.s9copy > *', .2);
+  }, 'top 60%');
+
+  // Finale
+  reveal('#foot', tl => {
+    tl.from('.finale .hiro', { x: -60, autoAlpha: 0, duration: .8, ease: 'power3.out' }, 0);
+    textIn(tl, '.finale__copy > *', .1);
   });
-
-  // 12 Genesis and allies (product)
-  scene('.s10g', 170, (tl, sec) => {
-    prParallax(tl, sec);
-    tl.from('.gen__case', { y: () => innerHeight * .5, rotation: -8, opacity: 0, duration: .2, ease: 'power3.out' }, .02)
-      .from('.ally', { y: () => innerHeight * .4, opacity: 0, stagger: .04, duration: .16, ease: 'power3.out' }, .12);
-    panelIn(tl, '.s10g .prcopy', .2);
-  });
-
-  // 13 The camp (story)
-  scene('.s11', 150, tl => {
-    tl.from('.s11 .hiro', { autoAlpha: 0, x: -40, duration: .14 }, .02);
-    copyIn(tl, '.s11copy', .1);
-  }, { toggle: on => on ? sparks.start() : sparks.stop() });
-
-  // Goodnight: Hiro walks off into the night
-  scene('.s12', 90, tl => {
-    scrubClip(tl, pl.away, 0, .9);
-    tl.from('.foot', { y: 40, autoAlpha: 0, duration: .25 }, .05);
-  }, { toggle: on => on ? flies.start() : flies.stop() });
-
-  /* ---------- one continuous day: every scene dips into the same cloud bank as the next one ---------- */
-  // colour of the sky between two scenes, from dawn to night
-  const BRIDGE = [
-    ['#6aa5ee', 1], ['#d4ebff', 1], ['#b5d8f5', 1], ['#9ccfff', 1], ['#a8dcff', 1], ['#ffdcae', 1],
-    ['#f7c088', 1], ['#ee9a6a', .9], ['#7a3470', .55], ['#4a2440', .45], ['#2a1736', .38], ['#141a3a', .3], ['#070a18', .22]
-  ];
-  const SECS = $$('.s1, .s2, .sc');
-  const all = ScrollTrigger.getAll().filter(t => t.pin);
-  const pins = SECS.map(sec => all.find(t => t.trigger === sec || t.pin === sec)).filter(Boolean);
-  pins.forEach((t, i) => {
-    const sec = t.pin, veil = $('.veil', sec), tl = t.animation, cl = veil ? $$('img', veil) : [];
-    if (!veil || !tl) return;
-    if (tl.duration() < 1) tl.to({}, { duration: 1 - tl.duration() }); // every scene gets the same share of clouds
-    if (i > 0) { // arrive out of the clouds
-      const [c, b] = BRIDGE[i - 1];
-      tl.fromTo(veil, { autoAlpha: 1, backgroundColor: c, '--cb': b }, { autoAlpha: 0, duration: .09, ease: 'power1.in', immediateRender: true }, 0)
-        .fromTo(cl, { y: 0, scale: 1 }, { y: () => -innerHeight * .45, scale: 1.25, duration: .09, ease: 'power1.in', immediateRender: false }, 0);
-    }
-    if (i < pins.length - 1) { // leave into the clouds
-      const [c, b] = BRIDGE[i], at = tl.duration();
-      if (i === 0) { veil.style.backgroundColor = c; veil.style.setProperty('--cb', b); } // the hero's timeline is rebuilt on resize, so it keeps no tweened colour
-      tl.fromTo(veil, i === 0 ? { autoAlpha: 0 } : { autoAlpha: 0, backgroundColor: c, '--cb': b }, { autoAlpha: 1, duration: .09, ease: 'power1.out', immediateRender: false }, at)
-        .fromTo(cl, { y: () => innerHeight * .45, scale: 1.25 }, { y: 0, scale: 1, duration: .09, ease: 'power1.out', immediateRender: false }, at);
-    }
-  });
-  // the next scene waits under the clouds until its turn, instead of sliding up over the one before
-  const gate = self => { const y = self.scroll(); pins.forEach((t, i) => { if (i) t.pin.style.visibility = y >= t.start - 2 ? '' : 'hidden'; }); };
-  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: gate, onRefresh: gate });
-  if (!reduce) $$('.veil').forEach(v => v.classList.add('is-on'));
-  addEventListener('resize', layout);
+  ScrollTrigger.create({ trigger: '#foot', start: 'top bottom', end: 'bottom top', onToggle: s => s.isActive ? flies.start() : flies.stop() });
 };

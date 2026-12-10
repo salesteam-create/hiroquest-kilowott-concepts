@@ -52,7 +52,7 @@
     const ww = hh * F.idle.w / F.idle.h;
     sizeCanvas(cv1, ww, hh);
     const fx = r.left - wr.left + r.width * (small() ? .2 : .24), fy = r.top - wr.top + r.height * .155;
-    gsap.set(cv1, { x: fx - ww / 2, y: fy - hh });
+    gsap.set(cv1, { x: fx - ww * .41, y: fy - hh * .93 }); // his feet sit at 41% of the clip width (the cape needs room on the right)
   };
   const layout2 = () => {
     const hh = small() ? Math.min(innerHeight * .5, 480) : Math.min(innerHeight * .78, 860);
@@ -302,7 +302,7 @@
       .to('.s1 .clouds', { yPercent: 46, duration: .44 }, .52)
       .to('.s1__stage', { backgroundColor: '#6aa5ee', duration: .2 }, .8)
       .to('.s1 .sky', { autoAlpha: 0, duration: .2 }, .8);
-    ScrollTrigger.create({ trigger: '.s1', start: 'top top', end: '+=170%', pin: true, scrub: reduce ? true : .6, animation: tl1,
+    ScrollTrigger.create({ trigger: '.s1', start: 'top top', end: '+=150%', pin: true, scrub: reduce ? true : .6, animation: tl1,
       onToggle: s => { s1Visible = s.isActive || s.progress < 1; if (s.isActive) setProg('01', 'The Call'); } });
 
     /* 02: Hiro rips the pack, cards burst out toward you and settle into a fan */
@@ -323,10 +323,10 @@
       .to('#s2copy', { autoAlpha: 1, duration: .1 }, .68)
       .from('#s2copy > *', { y: 30, autoAlpha: 0, stagger: .015, duration: .08, ease: 'power2.out' }, .68)
       .to('.fan', { y: -30, duration: .2 }, .8);
-    const st2t = ScrollTrigger.create({ trigger: '.s2', start: 'top top', end: '+=240%', pin: true, scrub: reduce ? true : .6, animation: tl2,
+    const st2t = ScrollTrigger.create({ trigger: '.s2', start: 'top top', end: '+=200%', pin: true, scrub: reduce ? true : .6, animation: tl2,
       onUpdate: s => { const live = s.progress > .72; allCards.forEach(c => c.classList.toggle('is-live', live)); fan.style.pointerEvents = 'none'; allCards.forEach(c => c.style.pointerEvents = live ? 'auto' : 'none'); },
       onToggle: s => { if (s.isActive) setProg('02', 'Rip a pack'); } });
-    window.HQ = { $, $$, gsap, small, reduce, DPR, F, say, LINES, PRODUCTS, renderCart, setProg, lenis, load };
+    window.HQ = { $, $$, gsap, small, reduce, DPR, F, say, hideSub, LINES, PRODUCTS, renderCart, setProg, lenis, load };
     if (window.HQ_SCENES) window.HQ_SCENES();
     ScrollTrigger.refresh();
   };
