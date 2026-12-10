@@ -110,12 +110,23 @@ window.HQ_SCENES = () => {
     });
     card.addEventListener('pointerleave', () => { card.classList.remove('is-hover'); inn.style.setProperty('--ry', '0deg'); inn.style.setProperty('--rx', '0deg'); if (pop) pop.style.transform = ''; });
   };
+  // product tiles (box, merch, Genesis): same tilt and glare as the cards
+  const tiltTile = el => {
+    const inn = $('.ptile__in', el);
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      inn.style.transform = `rotateY(${(x - .5) * 26}deg) rotateX(${(.5 - y) * 22}deg) translateZ(20px)`;
+      el.style.setProperty('--gx', x * 100 + '%'); el.style.setProperty('--gy', y * 100 + '%'); el.classList.add('is-hover');
+    });
+    el.addEventListener('pointerleave', () => { inn.style.transform = ''; el.classList.remove('is-hover'); });
+  };
   const cardHTML = (base, pop, alt) => `<div class="card__float"><div class="card__in"><img class="card__base" src="${base}" alt="${alt}" loading="lazy" draggable="false">${pop ? `<img class="card__pop" src="${pop}" alt="" loading="lazy" draggable="false">` : ''}<div class="card__foil"></div><div class="card__glare"></div></div></div>`;
 
   /* ---------- scene 03: Double Helix buy panel ---------- */
   const orbit = $('#s3orbit');
   for (let i = 0; i < 12; i++) { const im = document.createElement('img'); im.src = 'img/pack.webp'; im.alt = ''; im.loading = 'lazy'; orbit.appendChild(im); }
   const packs = $$('img', orbit), lent = $$('.s3box__lent span');
+  tiltTile($('#boxTile')); tiltTile($('.gen__case'));
   const OPT = { box: ['box', 'Add the box to cart · $180'], case: ['case', 'Add the case to cart · $1,800'], blister: [null, 'Blister pre-order opens in December'] };
   $$('.opt').forEach(b => b.addEventListener('click', () => {
     $$('.opt').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-checked', x === b); });
@@ -181,12 +192,12 @@ window.HQ_SCENES = () => {
   });
   const crewPose = () => {
     const sm = small(), n = crewCards.length;
-    const cw = sm ? Math.min(innerWidth * .3, 140) : Math.min(innerWidth * .115, 200);
+    const cw = sm ? Math.min(innerWidth * .3, 140) : Math.min(innerWidth * .1, 170, innerHeight * .26);
     crewCards.forEach(c => c.style.setProperty('--cw', cw + 'px'));
     return crewCards.map((c, i) => {
-      if (sm) { const row = i >> 2, col = i % 4; return { x: (col - 1.5) * cw * .72, y: innerHeight * (.06 + row * .2), z: row ? -40 : 0, rotation: (col - 1.5) * 4, scale: .82 }; }
+      if (sm) { const row = i >> 2, col = i % 4; return { x: (col - 1.5) * cw * .72, y: innerHeight * (-.22 + row * .2), z: row ? -40 : 0, rotation: (col - 1.5) * 4, scale: .82 }; }
       const k = i - (n - 1) / 2;
-      return { x: innerWidth * .08 + k * cw * .78, y: innerHeight * .12 + Math.abs(k) ** 1.5 * 9, z: -Math.abs(k) * 30 + (i % 2) * 60, rotation: k * 3.2, scale: 1 };
+      const row = i >> 2, col = i % 4; return { x: -innerWidth * .17 + (col - 1.5) * cw * 1.02 + row * cw * .3, y: (row - .5) * cw * 1.25 + innerHeight * .02, z: row ? -60 : 40, rotation: (col - 1.5) * 3, scale: row ? .9 : 1 };
     });
   };
 
@@ -199,13 +210,14 @@ window.HQ_SCENES = () => {
     ['cards/hyro.webp', 'Autographs', '1 in 258 packs', 66.3]
   ];
   const peds = $('#peds');
-  const chaseCards = CHASE.map(([img, n, odds, x], i) => {
+  const chaseCards = CHASE.map(([img, n, odds], i) => {
+    const ped = document.createElement('div'); ped.className = 'ped' + (i === 2 ? ' ped--top' : '');
     const el = document.createElement('div');
-    el.className = 'card chase' + (i === 2 ? ' chase--top' : ''); el.tabIndex = 0;
-    el.style.left = x + '%';
-    el.innerHTML = cardHTML(img, null, n) + `<span class="card__tag">${n} · ${odds}</span><span class="chase__glow"></span>`;
-    peds.appendChild(el); tiltCard(el);
-    return el;
+    el.className = 'card chase'; el.tabIndex = 0;
+    el.innerHTML = cardHTML(img, null, n) + `<span class="card__tag">${n} · ${odds}</span>`;
+    ped.innerHTML = `<span class="ped__beam"></span><span class="ped__base"></span><b>${n}</b><small>${odds}</small>`;
+    ped.prepend(el); peds.appendChild(ped); tiltCard(el);
+    return ped;
   });
 
   /* ---------- scene 08: bounty posters ---------- */
@@ -230,9 +242,9 @@ window.HQ_SCENES = () => {
   const rail = $('#rail');
   const merchEls = Object.entries(MERCH).map(([k, m], i) => {
     const el = document.createElement('div');
-    el.className = 'merch'; el.style.setProperty('--d', (i % 3) * -1.3 + 's');
-    el.innerHTML = `<span class="merch__hook" aria-hidden="true"></span><img src="${m.img}" alt="${m.name}" loading="lazy"><b>${m.name}</b><span>$${m.price}</span><button type="button" class="merch__add" data-add="${k}" aria-label="Add ${m.name} to cart">Add</button>`;
-    rail.appendChild(el);
+    el.className = 'merch ptile';
+    el.innerHTML = `<div class="ptile__in"><img src="${m.img}" alt="${m.name}" loading="lazy"><div class="ptile__glare"></div></div><b>${m.name}</b><span>$${m.price}</span><button type="button" class="merch__add" data-add="${k}" aria-label="Add ${m.name} to cart">Add to cart</button>`;
+    rail.appendChild(el); tiltTile(el);
     return el;
   });
   const lights = $('#lights');
@@ -275,7 +287,7 @@ window.HQ_SCENES = () => {
   $$('canvas[data-clip]').forEach(cv => { pl[cv.dataset.clip] = player(cv); });
   const H = innerHeight;
   const SIZE = { // height of each Hiro clip on screen, as a share of the viewport height
-    present: [.86, .5], kneel: [.44, .3], ykneel: [.44, .3], fly: [.34, .2], punch: [.9, .55], awe: [.8, .46],
+    kneel: [.44, .3], ykneel: [.44, .3], fly: [.34, .2],
     point: [.66, .4], music: [.7, .42], walk: [.5, .3], wave: [.6, .36], away: [.62, .4]
   };
   const layout = () => {
@@ -292,7 +304,7 @@ window.HQ_SCENES = () => {
     build(tl, sec);
     ScrollTrigger.create({
       trigger: sec, start: 'top top', end: '+=' + len + '%', pin: true, scrub: reduce ? true : .6, animation: tl,
-      onToggle: s => { mine.forEach(p => p.on = s.isActive); opts.toggle?.(s.isActive); if (s.isActive) setProg(sec.dataset.n, sec.dataset.name); },
+      onToggle: s => { mine.forEach(p => p.on = s.isActive); opts.toggle?.(s.isActive); if (s.isActive) setProg(String($$('.s1, .s2, .sc').indexOf(sec) + 1).padStart(2, '0'), sec.dataset.name); },
       onUpdate: s => { if (line && s.progress > .12) say(line); opts.update?.(s.progress); }
     });
   };
@@ -301,23 +313,14 @@ window.HQ_SCENES = () => {
 
   layout();
 
-  // 03 Double Helix: the box floats in, packs spiral out, the buy panel arrives
-  scene('.s3', 220, tl => {
-    tl.from('.s3 .hiro', { xPercent: -40, autoAlpha: 0, duration: .12, ease: 'power2.out' }, 0)
-      .from('#s3box', { y: () => innerHeight * .5, scale: .6, rotation: -8, autoAlpha: 0, duration: .2, ease: 'power3.out' }, .04)
-      .to('.s3box__img', { rotationY: 22, duration: .3 }, .22)
-      .to('.s3box__img', { rotationY: -22, duration: .3 }, .52);
-    packs.forEach((im, i) => {
-      const a = i / 12 * Math.PI * 2;
-      tl.fromTo(im, { x: 0, y: 0, scale: .3, autoAlpha: 0, rotation: 0 },
-        { x: () => Math.cos(a) * Math.min(innerWidth * .15, 230), y: () => Math.sin(a) * Math.min(innerHeight * .27, 230), scale: 1, autoAlpha: 1, rotation: (i % 2 ? 1 : -1) * 18, duration: .22, ease: 'power2.out' }, .28 + i * .012);
-    });
-    tl.to(orbit, { rotation: 60, duration: .5 }, .45);
-    tl.from('#buy', { autoAlpha: 0, x: 60, duration: .06, ease: 'power2.out' }, .3);
-    copyIn(tl, '#buy', .31);
-  }, { update: p => { const k = p < .38 ? 0 : p < .62 ? 1 : 2; lent.forEach((l, i) => l.classList.toggle('is-on', i === k)); $('#s3box').style.setProperty('--shine', (p * 300 % 200 - 50) + '%'); } });
+  // product stage: products float up through the sky, clouds and light drift at their own depth
+  const prParallax = (tl, sec) => {
+    tl.fromTo($$('.prbg__clouds img', sec), { y: () => innerHeight * .25 }, { y: () => -innerHeight * .15, duration: 1 }, 0)
+      .fromTo($('.prbg__rays', sec), { rotation: -8 }, { rotation: 8, duration: 1 }, 0);
+  };
+  const panelIn = (tl, sel, at) => { tl.from(sel, { autoAlpha: 0, x: 60, duration: .08, ease: 'power2.out' }, at); copyIn(tl, sel, at + .02); };
 
-  // 04 Hiro and Hyro: Hiro touches the water, the reflection turns into Hyro
+  // 03 Hiro and Hyro (story): Hiro touches the water, the reflection turns into Hyro
   scene('.s4', 180, tl => {
     scrubClip(tl, pl.kneel, .04, .45);
     tl.fromTo('#water .hyro', { autoAlpha: .15, filter: 'saturate(.2) brightness(1.2)' }, { autoAlpha: .9, filter: 'saturate(1) brightness(.95)', duration: .35 }, .3)
@@ -326,46 +329,48 @@ window.HQ_SCENES = () => {
     copyIn(tl, '.s4copy', .5);
   });
   if (!reduce) gsap.to('#ripple feTurbulence', { attr: { baseFrequency: '0.011 0.12' }, duration: 5, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-  // ripples follow the cursor over the water
   $('#water').closest('.sc__stage').addEventListener('pointermove', e => {
     if (e.clientY < innerHeight * .55) return;
     gsap.fromTo('#ripple feDisplacementMap', { attr: { scale: 30 } }, { attr: { scale: 8 }, duration: 1.4, ease: 'power2.out', overwrite: true });
   });
 
-  // 05 Ten worlds: vertical scroll flies the camera sideways past every world
+  // 04 Double Helix (product): the box rises, packs spiral out, the buy panel arrives
+  scene('.s3', 200, (tl, sec) => {
+    prParallax(tl, sec);
+    tl.from('#s3box', { y: () => innerHeight * .45, scale: .7, rotation: -6, autoAlpha: 0, duration: .2, ease: 'power3.out' }, .02)
+      .to('.s3box__img', { rotationY: 16, duration: .3 }, .22)
+      .to('.s3box__img', { rotationY: -16, duration: .3 }, .52);
+    packs.forEach((im, i) => {
+      const a = i / 12 * Math.PI * 2;
+      tl.fromTo(im, { x: 0, y: 0, scale: .3, autoAlpha: 0, rotation: 0 },
+        { x: () => Math.cos(a) * Math.min(innerWidth * .17, 260), y: () => Math.sin(a) * Math.min(innerHeight * .3, 250), scale: 1, autoAlpha: 1, rotation: (i % 2 ? 1 : -1) * 18, duration: .22, ease: 'power2.out' }, .2 + i * .012);
+    });
+    tl.to(orbit, { rotation: 50, duration: .6 }, .4);
+    panelIn(tl, '#buy', .12);
+  }, { update: p => { const k = p < .38 ? 0 : p < .62 ? 1 : 2; lent.forEach((l, i) => l.classList.toggle('is-on', i === k)); $('#s3box').style.setProperty('--shine', (p * 300 % 200 - 50) + '%'); } });
+
+  // 05 Ten worlds (story): vertical scroll flies the camera sideways past every world
   const trackW = () => track.scrollWidth - innerWidth * .55;
-  scene('.s5', 480, tl => {
+  scene('.s5', 440, tl => {
     tl.to(track, { x: () => -trackW(), duration: 1 }, 0)
       .to('#s5far', { x: () => -innerWidth * .9, duration: 1 }, 0)
       .to('#s5grass', { x: () => -innerWidth * 1.8, duration: 1 }, 0)
       .to('.s5sky', { backgroundPosition: '0% 100%', duration: 1 }, 0)
-      .to('.s5copy', { autoAlpha: 0, y: -30, duration: .06 }, .1);
+      .to('.s5copy', { autoAlpha: 0, y: -30, duration: .06 }, .12);
   }, { update: p => { $('#s5n').textContent = String(Math.min(10, 1 + Math.floor(p * 10))).padStart(2, '0'); gsap.to('.hiro--fly', { rotation: (p * 400 % 2 > 1 ? -1 : 1) * 2, y: Math.sin(p * 40) * 10, duration: .6, overwrite: 'auto' }); } });
 
-  // 06 The crew: Hiro punches out at you, then the cards fly in at different depths
-  scene('.s6', 230, tl => {
-    scrubClip(tl, pl.punch, 0, .3);
-    tl.fromTo('.s6 .hiro', { scale: .9 }, { scale: 1.12, duration: .3 }, 0)
-      .to('.s6 .hiro', { x: () => small() ? 0 : -innerWidth * .36, y: () => small() ? -innerHeight * .2 : innerHeight * .1, scale: small() ? .5 : .55, autoAlpha: small() ? 0 : 1, duration: .16, ease: 'power2.inOut' }, .3)
-      .to('.speed', { scale: 1.4, autoAlpha: .5, duration: .3 }, 0);
-    const pose = crewPose();
+  // 06 The crew (product): eight cards fly in at different depths
+  scene('.s6', 200, (tl, sec) => {
+    prParallax(tl, sec);
     crewCards.forEach((c, i) => {
-      tl.fromTo(c, { x: () => (i % 2 ? 1 : -1) * innerWidth * .7, y: () => (i - 4) * 30, z: 400, rotation: (i % 2 ? 40 : -40), rotationY: 60, opacity: 0, scale: 1.4 },
-        { x: () => crewPose()[i].x, y: () => crewPose()[i].y, z: pose[i].z, rotation: pose[i].rotation, rotationY: 0, opacity: 1, scale: pose[i].scale, duration: .22, ease: 'power3.out' }, .34 + i * .025);
+      tl.fromTo(c, { x: () => (i % 2 ? 1 : -1) * innerWidth * .6, y: () => (i - 4) * 40 + innerHeight * .4, z: 400, rotation: (i % 2 ? 40 : -40), rotationY: 60, opacity: 0, scale: 1.3 },
+        { x: () => crewPose()[i].x, y: () => crewPose()[i].y, z: () => crewPose()[i].z, rotation: () => crewPose()[i].rotation, rotationY: 0, opacity: 1, scale: () => crewPose()[i].scale, duration: .24, ease: 'power3.out' }, .04 + i * .03);
     });
-    copyIn(tl, '.s6copy', .5);
-  }, { update: p => crewCards.forEach(c => c.classList.toggle('is-live', p > .62)) });
+    tl.to('#crew', { y: () => -innerHeight * .05, duration: .6 }, .4);
+    panelIn(tl, '.s6 .prcopy', .2);
+  }, { update: p => crewCards.forEach(c => c.classList.toggle('is-live', p > .3)) });
 
-  // 07 The chase: pedestals light up one by one
-  scene('.s7', 220, tl => {
-    scrubClip(tl, pl.awe, .02, .5);
-    chaseCards.forEach((c, i) => tl.fromTo(c, { y: 60, opacity: 0, scale: .7 }, { y: 0, opacity: 1, scale: 1, duration: .1, ease: 'back.out(1.6)', onStart: () => c.classList.add('is-lit'), onReverseComplete: () => c.classList.remove('is-lit') }, .1 + [2, 1, 3, 0, 4].indexOf(i) * .07));
-    tl.to('.s7 .hiro', { x: () => small() ? 0 : -innerWidth * .04, duration: .3 }, .5);
-    tl.from('.s7copy', { autoAlpha: 0, x: 60, duration: .1, ease: 'power2.out' }, .46);
-    copyIn(tl, '.s7copy', .48);
-  }, { toggle: on => on ? motes.start() : motes.stop(), update: p => chaseCards.forEach(c => c.classList.toggle('is-live', p > .5)) });
-
-  // 08 Bounty board: posters swing in, the prize total counts up
+  // 07 Bounty board (story): posters swing in, the prize total counts up
   const bounty = { v: 0 };
   scene('.s8', 180, tl => {
     tl.from('#board', { y: () => -innerHeight, rotation: -6, duration: .18, ease: 'bounce.out' }, 0);
@@ -375,35 +380,84 @@ window.HQ_SCENES = () => {
     copyIn(tl, '.s8copy', .3);
   }, { toggle: on => on ? leaves.start() : leaves.stop() });
 
-  // 09 Sound and merch: the sun goes down, city lights come on
-  scene('.s9', 180, tl => {
+  // 08 The chase (product): the rarest cards rise onto beams of light, rarest last
+  scene('.s7', 200, (tl, sec) => {
+    prParallax(tl, sec);
+    [3, 0, 4, 1, 2].forEach((i, k) => tl.fromTo(chaseCards[i], { y: () => innerHeight * .5, opacity: 0 }, { y: 0, opacity: 1, duration: .14, ease: 'power3.out', onStart: () => chaseCards[i].classList.add('is-lit'), onReverseComplete: () => chaseCards[i].classList.remove('is-lit') }, .04 + k * .06));
+    panelIn(tl, '.s7copy', .3);
+  }, { toggle: on => on ? motes.start() : motes.stop(), update: p => $$('.chase').forEach(c => c.classList.toggle('is-live', p > .35)) });
+
+  // 09 Sound (story): the sun goes down, city lights come on
+  scene('.s9', 160, tl => {
     tl.fromTo('#dusk', { opacity: 0 }, { opacity: .7, duration: 1 }, 0)
       .fromTo('#lights', { opacity: .1 }, { opacity: 1, duration: .6 }, .2)
-      .from('.s9 .hiro', { y: () => innerHeight * .4, duration: .14, ease: 'power2.out' }, 0)
-      .from('.merch', { y: -innerHeight * .6, rotation: 25, stagger: .04, duration: .16, ease: 'back.out(1.4)' }, .14);
+      .from('.s9 .hiro', { y: () => innerHeight * .4, duration: .14, ease: 'power2.out' }, 0);
     copyIn(tl, '.s9copy', .08);
   });
 
-  // 10 Genesis: Hiro walks past the box behind glass, the partner banners rise
-  scene('.s10', 200, tl => {
+  // 10 Merch (product)
+  scene('.s9m', 170, (tl, sec) => {
+    prParallax(tl, sec);
+    tl.from('.merch', { y: () => innerHeight * .6, rotationX: 40, opacity: 0, stagger: .04, duration: .2, ease: 'power3.out' }, .02);
+    panelIn(tl, '.s9m .prcopy', .2);
+  });
+
+  // 11 Where it began (story): Hiro walks past the Genesis box behind glass
+  scene('.s10', 170, tl => {
     scrubClip(tl, pl.walk, .02, .8);
-    tl.fromTo('.s10 .hiro', { x: () => -innerWidth * .1 }, { x: () => innerWidth * (small() ? .5 : .42), duration: .8 }, .02);
-    tl.from('#glass', { autoAlpha: 0, y: 30, duration: .14 }, .04)
-      .from('.banner', { y: () => -innerHeight * .7, stagger: .05, duration: .2, ease: 'power2.out' }, .28);
+    tl.fromTo('.s10 .hiro', { x: () => -innerWidth * .1 }, { x: () => innerWidth * (small() ? .5 : .42), duration: .8 }, .02)
+      .from('#glass', { autoAlpha: 0, y: 30, duration: .14 }, .04);
     copyIn(tl, '.s10copy', .14);
   });
 
-  // 11 The camp
-  scene('.s11', 160, tl => {
+  // 12 Genesis and allies (product)
+  scene('.s10g', 170, (tl, sec) => {
+    prParallax(tl, sec);
+    tl.from('.gen__case', { y: () => innerHeight * .5, rotation: -8, opacity: 0, duration: .2, ease: 'power3.out' }, .02)
+      .from('.ally', { y: () => innerHeight * .4, opacity: 0, stagger: .04, duration: .16, ease: 'power3.out' }, .12);
+    panelIn(tl, '.s10g .prcopy', .2);
+  });
+
+  // 13 The camp (story)
+  scene('.s11', 150, tl => {
     tl.from('.s11 .hiro', { autoAlpha: 0, x: -40, duration: .14 }, .02);
     copyIn(tl, '.s11copy', .1);
   }, { toggle: on => on ? sparks.start() : sparks.stop() });
 
-  // 12 Goodnight: Hiro walks off into the night
+  // Goodnight: Hiro walks off into the night
   scene('.s12', 90, tl => {
     scrubClip(tl, pl.away, 0, .9);
     tl.from('.foot', { y: 40, autoAlpha: 0, duration: .25 }, .05);
   }, { toggle: on => on ? flies.start() : flies.stop() });
 
+  /* ---------- one continuous day: every scene dips into the same cloud bank as the next one ---------- */
+  // colour of the sky between two scenes, from dawn to night
+  const BRIDGE = [
+    ['#6aa5ee', 1], ['#d4ebff', 1], ['#b5d8f5', 1], ['#9ccfff', 1], ['#a8dcff', 1], ['#ffdcae', 1],
+    ['#f7c088', 1], ['#ee9a6a', .9], ['#7a3470', .55], ['#4a2440', .45], ['#2a1736', .38], ['#141a3a', .3], ['#070a18', .22]
+  ];
+  const SECS = $$('.s1, .s2, .sc');
+  const all = ScrollTrigger.getAll().filter(t => t.pin);
+  const pins = SECS.map(sec => all.find(t => t.trigger === sec || t.pin === sec)).filter(Boolean);
+  pins.forEach((t, i) => {
+    const sec = t.pin, veil = $('.veil', sec), tl = t.animation, cl = veil ? $$('img', veil) : [];
+    if (!veil || !tl) return;
+    if (tl.duration() < 1) tl.to({}, { duration: 1 - tl.duration() }); // every scene gets the same share of clouds
+    if (i > 0) { // arrive out of the clouds
+      const [c, b] = BRIDGE[i - 1];
+      tl.fromTo(veil, { autoAlpha: 1, backgroundColor: c, '--cb': b }, { autoAlpha: 0, duration: .09, ease: 'power1.in', immediateRender: true }, 0)
+        .fromTo(cl, { y: 0, scale: 1 }, { y: () => -innerHeight * .45, scale: 1.25, duration: .09, ease: 'power1.in', immediateRender: false }, 0);
+    }
+    if (i < pins.length - 1) { // leave into the clouds
+      const [c, b] = BRIDGE[i], at = tl.duration();
+      if (i === 0) { veil.style.backgroundColor = c; veil.style.setProperty('--cb', b); } // the hero's timeline is rebuilt on resize, so it keeps no tweened colour
+      tl.fromTo(veil, i === 0 ? { autoAlpha: 0 } : { autoAlpha: 0, backgroundColor: c, '--cb': b }, { autoAlpha: 1, duration: .09, ease: 'power1.out', immediateRender: false }, at)
+        .fromTo(cl, { y: () => innerHeight * .45, scale: 1.25 }, { y: 0, scale: 1, duration: .09, ease: 'power1.out', immediateRender: false }, at);
+    }
+  });
+  // the next scene waits under the clouds until its turn, instead of sliding up over the one before
+  const gate = self => { const y = self.scroll(); pins.forEach((t, i) => { if (i) t.pin.style.visibility = y >= t.start - 2 ? '' : 'hidden'; }); };
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: gate, onRefresh: gate });
+  if (!reduce) $$('.veil').forEach(v => v.classList.add('is-on'));
   addEventListener('resize', layout);
 };

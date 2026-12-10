@@ -275,3 +275,98 @@
 @media (prefers-reduced-motion:reduce){
   .s3 .cloud.dr,.s3box__img,.s4mist,.world__p,.s5grass img,.speed,.beams i,.merch,.birds svg,.citylights i,.lanterns i,.banner,.fire,.shooting i,.s12grass img{animation:none}
 }
+
+/* ================= v3: one continuous day, story and product alternate ================= */
+/* scenes overlap: each one opens out of the cloud bank the previous one closed into */
+.s2,.sc{margin-top:-100svh}
+.s2,.sc{position:relative}
+.veil{position:absolute;inset:0;z-index:40;pointer-events:none;opacity:0;visibility:hidden;overflow:hidden}
+.veil img{position:absolute;max-width:none;height:auto;filter:brightness(var(--cb,1)) drop-shadow(0 0 40px rgba(255,255,255,.25));opacity:.95}
+.veil img:nth-child(1){width:70vw;left:-12vw;top:8vh}
+.veil img:nth-child(2){width:80vw;right:-18vw;top:38vh}
+.veil img:nth-child(3){width:60vw;left:18vw;top:62vh}
+
+/* product stage: the sky above Hiro's world, in the colour of the hour */
+.pr .sc__stage{background:var(--t,#3b7fe0)}
+.prbg{position:absolute;inset:0;background:linear-gradient(180deg,var(--t),var(--b));overflow:hidden}
+.prbg::before{content:"";position:absolute;left:34%;top:52%;width:80vmax;height:80vmax;margin:-40vmax 0 0 -40vmax;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 55%);opacity:.75}
+.prbg__rays{position:absolute;left:34%;top:52%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;opacity:.22;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.7) 0 3deg,transparent 3deg 13deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 50%);mask:radial-gradient(circle,#000 0,transparent 50%)}
+.prbg__clouds{position:absolute;inset:0}
+.prbg__clouds img{position:absolute;max-width:none;opacity:.9;filter:brightness(var(--cl,1))}
+.prbg__clouds img:nth-child(1){width:46vw;left:-10vw;bottom:-6vh}
+.prbg__clouds img:nth-child(2){width:38vw;right:30vw;bottom:-10vh;opacity:.75}
+.s9m .prbg__clouds,.s10g .prbg__clouds{--cl:.55}
+.prstage{position:absolute;inset:0;transform-style:preserve-3d;perspective:1400px}
+.prcopy{right:clamp(16px,4vw,70px);top:50%;transform:translateY(-50%);width:min(420px,34vw);max-width:none;padding:30px;border-radius:24px;
+  background:rgba(12,14,38,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 30px 80px rgba(10,20,60,.3)}
+.prcopy h2{font-size:clamp(32px,3.2vw,52px)}
+.prcopy .lead{font-size:16px}
+.prcopy .ctas{margin-top:22px}
+
+/* product tiles: tilt and glare like the cards */
+.ptile{perspective:900px;cursor:pointer}
+.ptile__in{position:relative;transform-style:preserve-3d;transition:transform .35s var(--ease)}
+.ptile.is-hover .ptile__in{transition:transform .08s linear}
+.ptile__in>img{width:100%;display:block;filter:drop-shadow(0 30px 40px rgba(10,20,60,.45))}
+.ptile__glare{position:absolute;inset:6%;border-radius:8px;pointer-events:none;mix-blend-mode:overlay;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.95),transparent 45%)}
+.ptile.is-hover .ptile__glare{opacity:1}
+
+/* 04 double helix */
+.s3box{left:32%;top:52%;width:min(30vw,470px)}
+.s3box .ptile{position:relative;z-index:2}
+.s3box__img{animation:none;filter:drop-shadow(0 40px 50px rgba(10,30,80,.45))}
+.s3box .ptile{animation:float 5s ease-in-out infinite alternate}
+
+/* 06 the crew */
+.s6 .crew{position:absolute;inset:0;transform-style:preserve-3d}
+
+/* 08 the chase: cards on beams of light */
+.peds{position:absolute;left:clamp(16px,4vw,70px);right:calc(min(420px,34vw) + clamp(16px,4vw,70px) + 30px);top:0;bottom:0;display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,1.6vw,28px);padding-bottom:16vh;pointer-events:auto}
+.ped{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:clamp(90px,9vw,150px);text-align:center;color:#3a230b}
+.ped--top{width:clamp(110px,11.5vw,190px);margin-bottom:5vh}
+.ped .card.chase{position:relative;left:auto;top:auto;width:100%;margin:0 0 14px;opacity:1;aspect-ratio:700/970;--cw:100%}
+.ped__beam{position:absolute;left:50%;bottom:30px;width:140%;height:160%;transform:translateX(-50%);background:linear-gradient(0deg,rgba(255,246,210,.85),transparent 75%);filter:blur(10px);opacity:0;transition:opacity .8s;pointer-events:none;z-index:-1;clip-path:polygon(25% 100%,75% 100%,100% 0,0 0)}
+.ped.is-lit .ped__beam{opacity:.9}
+.ped__base{width:120%;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,214,140,.6) 40%,transparent 70%);box-shadow:0 0 40px rgba(255,214,140,.8)}
+.ped b{font:700 14px/1.2 var(--display);color:#fff;text-shadow:0 1px 8px rgba(90,40,0,.6);margin-top:6px}
+.ped small{font:600 12px var(--sans);color:#fff;opacity:.9;text-shadow:0 1px 6px rgba(90,40,0,.6)}
+.ped .card__tag{display:none}
+.s7copy{width:min(420px,34vw)}
+
+/* 10 merch: product tiles */
+.s9m .rail{position:absolute;left:clamp(16px,4vw,70px);right:calc(min(420px,34vw) + clamp(16px,4vw,70px) + 30px);top:50%;transform:translateY(-46%);width:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 22px;border:0;padding:0}
+.merch{animation:none;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);padding:14px 12px 16px}
+.merch .ptile__in{width:82%;margin:0 auto}
+.merch .ptile__in>img{aspect-ratio:1;object-fit:contain}
+.merch b{color:#fff}
+.merch__add{height:36px}
+
+/* 12 genesis and allies */
+.gen{position:absolute;left:clamp(16px,4vw,70px);right:calc(min(420px,34vw) + clamp(16px,4vw,70px) + 30px);top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vh}
+.gen__case{width:min(30vw,440px)}
+.gen__case .ptile__in>img{filter:drop-shadow(0 30px 50px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(255,160,190,.35))}
+.allies{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ally{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:clamp(96px,8.5vw,132px);aspect-ratio:700/970;padding:10px;border-radius:12px;text-align:center;color:#fff;
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 20px 40px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .35s var(--ease)}
+.ally:hover{transform:translateY(-6px) rotate(-2deg)}
+.ally b{font:800 16px/1.1 var(--display)}
+.ally small{font-size:11.5px;opacity:.8;line-height:1.3}
+.ally--g{background:linear-gradient(160deg,rgba(255,0,136,.35),rgba(255,0,136,.08))}
+
+@media (max-width:900px){
+  .prcopy{left:16px!important;right:16px!important;width:auto!important;top:auto!important;bottom:16px;transform:none!important;padding:18px}
+  .prcopy .lead{display:none}
+  .prcopy h2{font-size:28px}
+  .s3box{left:50%;top:30%;width:56vw}
+  .peds,.s9m .rail,.gen{left:12px;right:12px;top:10vh;bottom:42vh;transform:none}
+  .peds{padding-bottom:2vh;gap:6px}.ped{width:16vw}.ped--top{width:21vw;margin-bottom:2vh}.ped b,.ped small{display:none}
+  .s7copy .odds,.s7copy .note{display:none}
+  .s9m .rail{grid-template-columns:repeat(3,1fr);gap:8px;top:11vh;bottom:auto}
+  .merch{padding:6px}.merch b{font-size:11px}.merch__add{height:28px;padding:0 10px;font-size:11px}
+  .gen__case{width:56vw}.ally{width:17vw;padding:4px}.ally b{font-size:11px}.ally small{display:none}
+}
+@media (max-width:900px){
+  .peds,.s9m .rail,.gen{width:auto!important;height:auto!important;top:9vh!important;bottom:44vh!important;left:12px!important;right:12px!important}
+  .pr .prcopy,.s3 .buy{bottom:96px!important}
+  .s3 .buy__opts .opt:nth-child(n+3){display:none}
+}
