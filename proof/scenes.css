@@ -601,3 +601,4 @@
 }
 .foot .foot__nav{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;justify-content:normal}
 @media (max-width:900px){.foot .foot__nav{grid-template-columns:repeat(2,1fr);gap:28px 20px}.foot .news input{flex:none;width:100%}}
+.progress{transition:opacity .3s,visibility .3s}body.at-foot .progress{opacity:0;visibility:hidden}

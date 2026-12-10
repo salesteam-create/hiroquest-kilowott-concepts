@@ -286,6 +286,8 @@ window.HQ_SCENES = () => {
   };
   $('#shelfPrev').addEventListener('click', () => shelfGo(-1));
   $('#shelfNext').addEventListener('click', () => shelfGo(1));
+  // the progress dial steps aside when the footer's bottom bar arrives, so it never sits on the copyright line
+  ScrollTrigger.create({ trigger: '.foot__trust', start: 'top 85%', refreshPriority: -10, onEnter: () => document.body.classList.add('at-foot'), onLeaveBack: () => document.body.classList.remove('at-foot') });
   $('#news').addEventListener('submit', e => { e.preventDefault(); $('#newsMsg').textContent = 'Thanks! In the build this joins the HiROQUEST mailing list.'; e.target.reset(); });
 
   /* ambient particle layers */
