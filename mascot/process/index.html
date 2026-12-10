@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HiROQUEST · Hiro companion · Process</title>
+<style>
+:root{--bg:#08080C;--ink:#F4F2F7;--muted:#B1B1B3;--dim:#77767c;--pink:#FF0088;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:64px 24px 120px}
+h1{font:800 clamp(36px,6vw,64px)/1 Impact,"Anton",sans-serif;letter-spacing:.01em;margin:0 0 12px;text-transform:uppercase}
+h2{font:800 28px/1.1 Impact,"Anton",sans-serif;text-transform:uppercase;margin:0 0 8px}
+.k{font:600 11px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);margin:0 0 10px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+p{color:var(--muted);max-width:760px}b{color:var(--ink)}.dim{color:var(--dim);font-size:14px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:24px}
+figure{margin:0;background:#111018;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}figcaption{padding:10px 14px;font-size:13px;color:var(--muted)}
+figure.pick{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+.wide{grid-template-columns:1fr}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:32%}audio{height:32px;max-width:220px}
+a{color:var(--pink)}ul{color:var(--muted);max-width:760px;padding-left:20px}li{margin:6px 0}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}.steps span{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font:600 11px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+figure img[src*="m-mission"]{max-height:300px;object-fit:cover;object-position:top}</style></head><body><main>
+<p class="k">HiROQUEST redesign · Kilowott concept</p>
+<h1>Meet Hiro, your guide</h1>
+<p>How we took Hiro from a sketch to a talking companion that walks visitors through the site. One Hiro on screen at a time, one line at a time, and nothing that gets in the way of the content or the pre-order button.</p>
+<div class="steps"><span>1 Direction</span><span>2 Master pose</span><span>3 Pose set and rig</span><span>4 Norwegian voice</span><span>5 Placement</span><span>6 On the site</span></div>
+
+<section><p class="k">Step 1</p><h2>Direction</h2>
+<p>We explored four routes: chibi and heroic, each in 2D and 3D. We went with <b>heroic 2D</b>. It matches the anime trading card art collectors already know, it keeps Hiro looking like the hero on the cards rather than a kids' mascot, and 2D loads fast and stays sharp on every screen.</p>
+<div class="grid">
+<figure><img src="../concepts/hiro-2d-concept.png" alt="Chibi 2D concept"><figcaption>Chibi 2D</figcaption></figure>
+<figure><img src="../concepts/hiro-3d-concept.png" alt="Chibi 3D concept"><figcaption>Chibi 3D</figcaption></figure>
+<figure class="pick"><img src="../concepts/hiro-2d-heroic-concept.png" alt="Heroic 2D concept"><figcaption><b>Heroic 2D · chosen</b></figcaption></figure>
+<figure><img src="../concepts/hiro-3d-heroic-concept.png" alt="Heroic 3D concept"><figcaption>Heroic 3D</figcaption></figure>
+</div></section>
+
+<section><p class="k">Step 2</p><h2>Master pose</h2>
+<p>We locked one master drawing first, built from the official Hiro artwork so the face, suit, colours and antennae stay on model. Every later pose was made from this master.</p>
+<div class="grid wide" style="max-width:520px"><figure><img src="01-master-pose.jpg" alt="Hiro master pose"></figure></div></section>
+
+<section><p class="k">Step 3</p><h2>Pose set and rig</h2>
+<p>From the master we made five full-body poses (idle, wave, point, fist pump, flying) and a portrait with matching mouth-open and eyes-closed frames, all cut out on transparent backgrounds. In the browser these are animated in code: Hiro breathes, blinks every few seconds, his mouth moves while he talks, and his head turns slightly toward your cursor.</p>
+<div class="grid wide"><figure><img src="02-pose-set.jpg" alt="Hiro pose set"></figure></div></section>
+
+<section><p class="k">Step 4</p><h2>Norwegian voice</h2>
+<p>Hiro speaks Norwegian, with English subtitles under every line so everyone can follow. The voice is <b>off until the visitor turns it on</b> (browsers block autoplay sound, and an unexpected voice is the fastest way to lose someone). When it is on, the mouth moves in time with the actual audio.</p>
+<table><tr><td><b>End of the hero</b><br><span class="dim">Portrait pops in, says hello, voice button pulses once</span></td><td lang="nb">Hei! Jeg er Hiro. Ti ringer, ti verdener. Er du klar for eventyret?<br><span class="dim">Hi! I'm Hiro. Ten rings, ten worlds. Ready for the quest?</span></td><td><audio controls preload="none" src="../../assets/voice/hero.mp3"></audio></td></tr>
+<tr><td><b>01 The Mission</b><br><span class="dim">Portrait</span></td><td lang="nb">Jeg ble skapt for å redde menneskeheten. Men jeg klarer det ikke alene.<br><span class="dim">I was created to save humanity. But I can't do it alone.</span></td><td><audio controls preload="none" src="../../assets/voice/mission.mp3"></audio></td></tr>
+<tr><td><b>02 Hiro / Hyro</b><br><span class="dim">Portrait</span></td><td lang="nb">Hyro… Han ser ut som meg. Men han er ikke meg.<br><span class="dim">Hyro… He looks like me. But he isn't me.</span></td><td><audio controls preload="none" src="../../assets/voice/duality.mp3"></audio></td></tr>
+<tr><td><b>04 Ten Worlds</b><br><span class="dim">Full body flies across in step with the sideways scroll (phone: one quick fly-by)</span></td><td lang="nb">Hold deg fast! Neste verden, her kommer vi!<br><span class="dim">Hold on tight! Next world, here we come!</span></td><td><audio controls preload="none" src="../../assets/voice/worlds.mp3"></audio></td></tr>
+<tr><td><b>06 Double Helix</b><br><span class="dim">Full body steps in and points at the pre-order button (phone: Hiro stays out so the button is clear)</span></td><td lang="nb">Double Helix er her. Sikre deg ditt eksemplar før det er borte!<br><span class="dim">Double Helix is here. Grab your copy before it's gone!</span></td><td><audio controls preload="none" src="../../assets/voice/helix.mp3"></audio></td></tr>
+<tr><td><b>08 Bounty Board</b><br><span class="dim">Portrait</span></td><td lang="nb">Et nytt oppdrag venter. Tør du?<br><span class="dim">A new quest awaits. Do you dare?</span></td><td><audio controls preload="none" src="../../assets/voice/bounty.mp3"></audio></td></tr>
+<tr><td><b>09 The Sound</b><br><span class="dim">Full body fist pump in the empty half of the screen (phone: portrait)</span></td><td lang="nb">Skru opp lyden! Dette er kampsangen min.<br><span class="dim">Turn it up! This is my battle anthem.</span></td><td><audio controls preload="none" src="../../assets/voice/music.mp3"></audio></td></tr>
+<tr><td><b>11 Finale</b><br><span class="dim">Portrait says goodbye</span></td><td lang="nb">Takk for at du ble med. Eventyret fortsetter. Ha det!<br><span class="dim">Thanks for joining. The quest continues. See you!</span></td><td><audio controls preload="none" src="../../assets/voice/finale.mp3"></audio></td></tr>
+<tr><td><b>Click on Hiro</b><br><span class="dim">Easter egg lines, rotate on each click</span></td><td lang="nb">Hei, det kiler!<br><span class="dim">Hey, that tickles!</span></td><td><audio controls preload="none" src="../../assets/voice/poke1.mp3"></audio></td></tr>
+<tr><td><b>Click on Hiro</b><br><span class="dim"></span></td><td lang="nb">Klar når du er!<br><span class="dim">Ready when you are!</span></td><td><audio controls preload="none" src="../../assets/voice/poke2.mp3"></audio></td></tr>
+<tr><td><b>Click on Hiro</b><br><span class="dim"></span></td><td lang="nb">Fokus! Ringene venter.<br><span class="dim">Focus! The rings are waiting.</span></td><td><audio controls preload="none" src="../../assets/voice/poke3.mp3"></audio></td></tr>
+</table>
+<p class="dim" style="margin-top:20px">The lines are drafts for client approval. A native Norwegian speaker should check them and the accent before launch.</p>
+<p style="margin-top:28px"><b>Voice options.</b> The site currently uses Leo. Three alternatives saying the same line:</p>
+<div class="grid">
+<figure><figcaption><b>Leo · in use</b><br><audio controls preload="none" src="voice-tests/test_Leo.mp3"></audio></figcaption></figure>
+<figure><figcaption><b>Julian</b><br><audio controls preload="none" src="voice-tests/test_Julian.mp3"></audio></figcaption></figure>
+<figure><figcaption><b>Jake</b><br><audio controls preload="none" src="voice-tests/test_Jake.mp3"></audio></figcaption></figure>
+<figure><figcaption><b>Miles</b><br><audio controls preload="none" src="voice-tests/test_Miles.mp3"></audio></figcaption></figure>
+</div></section>
+
+<section><p class="k">Step 5</p><h2>Placement</h2>
+<p>We started from the <a href="../wireframe.html">wireframe</a>, then tested it on the real pages and changed three things:</p>
+<ul>
+<li><b>No extra Hiro in the hero or finale.</b> Those scenes already show Hiro in the artwork, so a second one would be clutter. The small portrait greets you as the hero ends and says goodbye at the finale.</li>
+<li><b>Hiro sits out the Cast, Film, Unboxed and Collabs chapters.</b> The trailer, the character lineup and the partners get the full screen.</li>
+<li><b>The fist pump moved to the Sound chapter.</b> That layout has an empty half that suits a full-body pose, so Hiro fills it instead of covering text.</li>
+</ul>
+<p>Visitors stay in control: <b>Voice on/off</b>, <b>Hide</b> (brings Hiro down to a small icon; click it to bring him back), and clicking Hiro for a few hidden lines. Each line plays once per visit, and people who prefer reduced motion get simple fades.</p></section>
+
+<section><p class="k">Step 6</p><h2>On the site</h2>
+<p><a href="../../index.html">Open the live concept</a> and scroll. Turn the voice on with the button next to Hiro.</p>
+<div class="grid">
+<figure><img src="site/2-mission.jpg" alt=""><figcaption>01 Mission · portrait and dialogue</figcaption></figure>
+<figure><img src="site/4-worlds.jpg" alt=""><figcaption>04 Ten Worlds · Hiro flies with the scroll</figcaption></figure>
+<figure><img src="site/5-helix.jpg" alt=""><figcaption>06 Double Helix · points at pre-order</figcaption></figure>
+<figure><img src="site/7-music.jpg" alt=""><figcaption>09 Sound · fist pump</figcaption></figure>
+<figure><img src="site/6-bounty.jpg" alt=""><figcaption>08 Bounty Board · portrait</figcaption></figure>
+<figure><img src="site/m-mission.jpg" alt=""><figcaption>Phone · portrait and dialogue</figcaption></figure>
+</div></section>
+
+<section><p class="k">What's next</p><h2>Open decisions</h2>
+<ul>
+<li>Approve the dialogue lines and pick the voice.</li>
+<li>Native Norwegian review of the script and pronunciation.</li>
+<li>For production: a 2D animator can rebuild Hiro as a bone rig (Spine or Live2D) for smoother in-between motion. The current version uses posed drawings animated in code.</li>
+</ul></section>
+</main></body></html>

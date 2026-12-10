@@ -1,0 +1,14 @@
+{
+ "hero":    ["Hei! Jeg er Hiro. Ti ringer, ti verdener. Er du klar for eventyret?", "Hi! I'm Hiro. Ten rings, ten worlds. Ready for the quest?"],
+ "mission": ["Jeg ble skapt for å redde menneskeheten. Men jeg klarer det ikke alene.", "I was created to save humanity. But I can't do it alone."],
+ "duality": ["Hyro… Han ser ut som meg. Men han er ikke meg.", "Hyro… He looks like me. But he isn't me."],
+ "worlds":  ["Hold deg fast! Neste verden, her kommer vi!", "Hold on tight! Next world, here we come!"],
+ "cast":    ["Venner og fiender. Velg med omhu.", "Friends and foes. Choose wisely."],
+ "helix":   ["Double Helix er her. Sikre deg ditt eksemplar før det er borte!", "Double Helix is here. Grab your copy before it's gone!"],
+ "bounty":  ["Et nytt oppdrag venter. Tør du?", "A new quest awaits. Do you dare?"],
+ "music":   ["Skru opp lyden! Dette er kampsangen min.", "Turn it up! This is my battle anthem."],
+ "finale":  ["Takk for at du ble med. Eventyret fortsetter. Ha det!", "Thanks for joining. The quest continues. See you!"],
+ "poke1":   ["Hei, det kiler!", "Hey, that tickles!"],
+ "poke2":   ["Klar når du er!", "Ready when you are!"],
+ "poke3":   ["Fokus! Ringene venter.", "Focus! The rings are waiting."]
+}
