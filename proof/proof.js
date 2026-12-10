@@ -131,6 +131,7 @@
 
   /* ---------- cards ---------- */
   const fan = $('#fan');
+  let fp = null;
   const makeCard = (d, main) => {
     const el = document.createElement('div');
     el.className = 'card' + (main ? ' card--main' : '');
@@ -153,23 +154,49 @@
       card.style.setProperty('--fx', x * 100 + '%'); card.style.setProperty('--fy', y * 100 + '%');
       if (pop) pop.style.transform = `translateZ(70px) scale(.94) translate(${(x - .5) * -10}px,${(y - .5) * -10}px)`;
     };
-    card.addEventListener('pointerenter', () => { card.classList.add('is-hover'); card.style.zIndex = 50; });
-    card.addEventListener('pointermove', move);
-    card.addEventListener('pointerleave', () => { card.classList.remove('is-hover'); inn.style.transform = ''; card.style.zIndex = ''; if (pop) pop.style.transform = ''; });
+    card._tilt = move;
+    card._untilt = () => { inn.style.transform = ''; if (pop) pop.style.transform = ''; };
   });
 
-  // hover: the card rises, its neighbours slide aside to show it off
+  // hover: whichever card the pointer is over (judged from the cards' resting spots, so nothing
+  // flickers as cards slide) comes forward full size and straightens; the others make room
   const fanLeft = Math.ceil(fanCards.length / 2);
   const fanOrder = [...fanCards.slice(0, fanLeft), mainCard, ...fanCards.slice(fanLeft)];
+  const poseOf = c => fp[allCards.indexOf(c)];
+  let fanLive = false, act = -1;
   const fanSpread = h => {
+    if (h === act) return; act = h;
     const cw = parseFloat(mainCard.style.getPropertyValue('--cw')) || 200;
     fanOrder.forEach((c, k) => {
-      if (h < 0) { c.style.translate = ''; return; }
+      const p = poseOf(c); c.classList.toggle('is-hover', k === h);
+      const fl = c.firstElementChild;
+      if (h < 0) { c.style.translate = fl.style.scale = fl.style.rotate = ''; c.style.removeProperty('--ts'); c.style.removeProperty('--tr'); c._untilt(); return; }
       const d = k - h;
-      c.style.translate = d === 0 ? `0 ${-cw * .2}px` : `${Math.sign(d) * cw * .34 * Math.max(.4, 1 - (Math.abs(d) - 1) * .22)}px 0`;
+      if (d === 0) {
+        // bring it forward to z 160 but keep it where it sits on screen (perspective 1400 would push it out and up)
+        const P = 1400, zt = 160, m = poseOf(mainCard), k1 = (P - zt) / P;
+        const sx = p.x * P / (P - p.z), sy = m.y * P / (P - m.z) + cw * .03;
+        c.style.translate = `${(sx * k1 - p.x).toFixed(1)}px ${(sy * k1 - p.y).toFixed(1)}px ${zt - p.z}px`;
+        const S = (1.0 * m.scale * (P - zt) / (P - m.z) / p.scale).toFixed(3); fl.style.scale = S; c.style.setProperty('--ts', S); c.style.setProperty('--tr', -p.rotation + 'deg'); fl.style.rotate = -p.rotation + 'deg'; return;
+      }
+      c._untilt();
+      const push = Math.sign(d) * cw * (.62 - Math.min(Math.abs(d) - 1, 3) * .1);
+      c.style.translate = `${push}px 0 ${c === mainCard ? -60 : 0}px`; fl.style.scale = c === mainCard ? '.86' : ''; fl.style.rotate = ''; c.style.removeProperty('--ts'); c.style.removeProperty('--tr');
     });
   };
-  fanOrder.forEach((c, k) => { c.addEventListener('pointerenter', () => fanSpread(k)); c.addEventListener('pointerleave', () => fanSpread(-1)); });
+  const stage2 = $('.s2__stage');
+  stage2.addEventListener('pointermove', e => {
+    if (!fanLive || !fp) return;
+    const r = fan.getBoundingClientRect(), cw = parseFloat(mainCard.style.getPropertyValue('--cw')) || 200;
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    let best = -1, bd = 1e9;
+    fanOrder.forEach((c, k) => { const p = poseOf(c), hw = cw * p.scale * .5, hh = cw * 1.386 * p.scale * .5 + 20;
+      const ex = Math.abs(dx - p.x); if (ex < hw && Math.abs(dy - p.y) < hh) { const sc = ex - (k === act ? cw * .12 : 0) - (c === mainCard ? cw * .15 : 0); if (sc < bd) { bd = sc; best = k; } } });
+    fanSpread(best);
+    if (best >= 0) fanOrder[best]._tilt(e);
+  });
+  stage2.addEventListener('pointerleave', () => fanSpread(-1));
+  allCards.forEach(c => { c.addEventListener('focus', () => fanLive && fanSpread(fanOrder.indexOf(c))); c.addEventListener('blur', () => fanSpread(-1)); });
 
   // parallel switch on the main card
   const par = $('#par');
@@ -335,16 +362,17 @@
 
     /* 02: Hiro rips the pack, cards burst out toward you and settle into a fan */
     const st2 = { rip: 0 };
-    const fp = fanPose(), bp = burstPose();
+    fp = fanPose(); let bp = burstPose();
+    ScrollTrigger.addEventListener('refreshInit', () => { fanSpread(-1); fp = fanPose(); bp = burstPose(); });
     const tl2 = gsap.timeline({ defaults: { ease: 'none' } });
     tl2.from(cv2, { yPercent: 30, autoAlpha: 0, duration: .08, ease: 'power2.out' }, 0)
       .to(st2, { rip: F.rip.n - 1, duration: .28, onUpdate: () => draw(ctx2, frames.rip[Math.round(st2.rip)]), onComplete: () => say('packs') }, .04)
       .fromTo('#flash', { scale: 0, autoAlpha: 0 }, { scale: 160, autoAlpha: 1, duration: .05, ease: 'power2.out' }, .3)
       .to('#flash', { autoAlpha: 0, duration: .08 }, .35);
     allCards.forEach((c, i) => {
-      tl2.fromTo(c, { x: 0, y: innerHeight * .1, z: 0, scale: .15, rotation: 0, rotationY: 0, opacity: 0 },
-        { x: bp[i].x, y: bp[i].y, z: bp[i].z, scale: 1, rotation: bp[i].rotation, rotationY: bp[i].rotationY, opacity: 1, duration: .16, ease: 'power3.out' }, .31 + i * .006)
-        .to(c, { x: fp[i].x, y: fp[i].y, z: fp[i].z, scale: fp[i].scale, rotation: fp[i].rotation, rotationY: 0, duration: .2, ease: 'power2.inOut' }, .5 + i * .01);
+      tl2.fromTo(c, { x: 0, y: () => innerHeight * .1, z: 0, scale: .15, rotation: 0, rotationY: 0, opacity: 0 },
+        { x: () => bp[i].x, y: () => bp[i].y, z: () => bp[i].z, scale: 1, rotation: () => bp[i].rotation, rotationY: () => bp[i].rotationY, opacity: 1, duration: .16, ease: 'power3.out' }, .31 + i * .006)
+        .to(c, { x: () => fp[i].x, y: () => fp[i].y, z: () => fp[i].z, scale: () => fp[i].scale, rotation: () => fp[i].rotation, rotationY: 0, duration: .2, ease: 'power2.inOut' }, .5 + i * .01);
     });
     tl2.to(cv2, { x: () => small() ? 0 : -innerWidth * .36, y: () => small() ? innerHeight * .2 : 0, scale: small() ? .55 : .62, duration: .2, ease: 'power2.inOut' }, .48)
       .to(cv2, { autoAlpha: 0, yPercent: 25, duration: .12, ease: 'power2.in' }, .56)
@@ -352,8 +380,8 @@
       .call(() => { if (!small()) hideSub(); }, null, .66)
       .from('#s2copy > *', { y: 30, autoAlpha: 0, stagger: .015, duration: .08, ease: 'power2.out' }, .68)
       .to('.fan', { y: -30, duration: .2 }, .8);
-    const st2t = ScrollTrigger.create({ trigger: '.s2', start: 'top top', end: '+=200%', pin: true, scrub: reduce ? true : .6, animation: tl2,
-      onUpdate: s => { const live = s.progress > .72; allCards.forEach(c => c.classList.toggle('is-live', live)); fan.style.pointerEvents = 'none'; allCards.forEach(c => c.style.pointerEvents = live ? 'auto' : 'none'); },
+    const st2t = ScrollTrigger.create({ trigger: '.s2', start: 'top top', end: '+=200%', pin: true, scrub: reduce ? true : .6, animation: tl2, invalidateOnRefresh: true,
+      onUpdate: s => { const live = s.progress > .72; if (live === fanLive) return; fanLive = live; if (!live) fanSpread(-1); allCards.forEach(c => { c.classList.toggle('is-live', live); c.style.pointerEvents = live ? 'auto' : 'none'; }); fan.style.pointerEvents = 'none'; },
       onToggle: s => { if (s.isActive) setProg('02', 'Rip a pack'); } });
     window.HQ = { $, $$, gsap, small, reduce, DPR, F, say, hideSub, LINES, PRODUCTS, renderCart, setProg, lenis, load };
     if (window.HQ_SCENES) window.HQ_SCENES();

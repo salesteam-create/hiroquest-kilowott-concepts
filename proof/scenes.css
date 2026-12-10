@@ -643,3 +643,68 @@
 .fin{--lh:min(56svh,40vw)}
 @media (max-width:900px){.fin .fin__join{font-size:18vw}.fin{--lh:min(46svh,78vw)}}
 @media (min-width:901px){.fin .fin__join{top:clamp(110px,17vh,170px)}}
+
+/* worlds: heading and planets sit together as one centred group (no empty band between them) */
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+  .wsec__pin{display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5.5vh,64px);padding-top:clamp(64px,8vh,90px);box-sizing:border-box}
+  .wsec__head{position:relative;inset:auto;width:100%;flex:none}
+  .wsec__track{position:relative;bottom:auto;align-self:flex-start;flex:none}
+  .planet{--s:clamp(160px,min(17vw,31vh),300px)}
+  .world{width:clamp(220px,min(20vw,36vh),320px);gap:clamp(14px,2.6vh,24px)}
+}
+
+/* ---------- laptop fit: every scene fits one screen on 13" to 16" laptops (heights about 700 to 900) ---------- */
+@media (min-width:901px){
+  /* merch: card size follows the screen height so heading, cards and arrows all fit */
+  .merchsec .mcard{flex:0 0 clamp(230px,min(27vw,(100svh - 370px) / 1.43),440px)}
+  .merchsec .shelf{padding-top:20px;padding-bottom:32px}
+  .merchsec .shelf__bar{order:-1;margin:0 16px 0 clamp(120px,12vw,170px)}
+  /* bounty town: one screen tall, posters follow the height */
+  .town{min-height:max(100svh,640px)}
+  .poster__img{height:clamp(96px,16.5vh,210px)}
+}
+@media (min-width:901px) and (max-height:920px){
+  .pl:not(.wsec):not(.town):not(.foot):not(.dh):not(.merchsec){padding:clamp(76px,12vh,120px) 0 clamp(56px,9vh,100px)}
+  .pl__head{margin-bottom:clamp(20px,4vh,48px)}
+  .pl h2{font-size:clamp(38px,min(5vw,8.4vh),76px)}
+  /* double helix: box, stats and picker sized to the height */
+  .dh__stage{min-height:min(640px,calc(100svh - 150px))}
+  .dh__box{width:min(78%,440px,calc((100svh - 220px) * .78))}
+  .buy h2{font-size:clamp(38px,min(4.8vw,8.6vh),76px)}
+  .buy .lead{margin-top:10px}
+  .dh__stats{margin-top:clamp(14px,2.6vh,28px);padding:clamp(10px,2vh,20px) 0}
+  .dh__stats dt{font-size:clamp(28px,min(3.4vw,6vh),52px)}
+  .dh__opts{margin-top:clamp(12px,2.4vh,24px)}
+  .opt__img{aspect-ratio:16/10}
+  .dh__guar{margin-top:12px}
+  .buy .ctas{margin-top:14px}
+  /* crew carousel: card size follows the height */
+  .flow__stage{--cw:clamp(200px,min(25vw,calc((100svh - 330px) / 1.5)),400px)}
+}
+@media (min-width:901px) and (max-height:920px){
+  .pl.dh{padding:clamp(72px,10.5vh,110px) 0 clamp(28px,5vh,70px)}
+  .dh .buy h2{font-size:clamp(36px,min(4.6vw,7.4vh),76px)}
+  .dh .buy .lead{font-size:15px;line-height:1.45}
+  .dh__stats dt{font-size:clamp(26px,min(3.4vw,5.2vh),52px)}
+  .dh .opt__img{aspect-ratio:2/1;margin-bottom:6px}
+  .dh .opt{padding:10px 10px 12px}
+  .dh .opt em{margin-top:4px;font-size:20px}
+  .pl.merchsec{padding:clamp(80px,11vh,120px) 0 clamp(16px,2.5vh,36px)}
+  .merchsec .mcard{flex-basis:clamp(220px,min(27vw,(100svh - 360px) / 1.43),440px)}
+  /* crew: card and its text side by side so the whole carousel fits one screen */
+  .cardsec .pl__head{max-width:none}
+  .cardsec .flow{grid-template-columns:minmax(0,2fr) minmax(0,1fr);justify-items:stretch;gap:clamp(20px,3vw,50px)}
+  .cardsec .flow__stage{--cw:clamp(200px,min(18vw,calc((100svh - 345px) / 1.5)),400px)}
+  .cardsec .flow__info{position:relative;z-index:2}
+  .cardsec .flow__info{text-align:left;max-width:420px}
+  .cardsec .flow__info > *{margin-left:0;margin-right:auto;justify-content:flex-start}
+}
+@media (min-width:901px) and (max-height:920px){
+  .dh__stats{margin-top:clamp(10px,2vh,28px);padding:clamp(8px,1.6vh,20px) 0}
+  .dh__guar{margin-top:8px;font-size:13px}
+  .dh .buy .ctas{margin-top:10px}
+}
+@media (min-width:901px) and (max-height:920px){
+  .pl.merchsec{padding-top:clamp(96px,13vh,124px)}
+  .merchsec .mcard{flex-basis:clamp(210px,min(27vw,(100svh - 390px) / 1.43),440px)}
+}
