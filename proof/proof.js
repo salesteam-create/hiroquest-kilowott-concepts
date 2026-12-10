@@ -347,7 +347,6 @@
     tl1.to('#cue', { autoAlpha: 0, duration: .06 }, 0)
       .to(st1, { leap: F.leap.n - 1, duration: .5, onUpdate: () => { const i = Math.round(st1.leap); leapI = i; draw(ctx1, i === 0 ? frames.idle[idleI] : frames.leap[i]); } }, .06)
       .to('#s1copy', { y: -80, autoAlpha: 0, duration: .16, ease: 'power1.in' }, .42)
-      .to('#s1cards', { y: -120, autoAlpha: 0, duration: .16, ease: 'power1.in' }, .4)
       .to('.s1 .land', { yPercent: 90, duration: .36, ease: 'power2.in' }, .48)
       .to('.s1 .land', { autoAlpha: 0, duration: .2, ease: 'power1.in' }, .64)
       .to('.s1 .cliffwrap', { yPercent: 110, duration: .32, ease: 'power2.in' }, .48)
@@ -395,7 +394,6 @@
     ambient(); dust();
     requestAnimationFrame(tickIdle);
     // first visit: the intro, then Hiro says hello
-    if (!reduce) gsap.from('#s1cards', { y: 70, autoAlpha: 0, rotation: 8, duration: 1.3, ease: 'power3.out', delay: .7 });
     if (!reduce) gsap.from('#s1copy > *', { y: 40, autoAlpha: 0, stagger: .1, duration: 1, ease: 'power3.out', delay: .2 });
     setTimeout(() => say('hero'), 1600);
     [frames.leap, frames.rip] = await Promise.all([Promise.all(seq('leap', F.leap.n).map(load)), Promise.all(seq('rip', F.rip.n).map(load))]);
@@ -405,23 +403,3 @@
   start();
 })();
 
-/* ---------- hero: two stacked cards with 3D tilt ---------- */
-(() => {
-  const box = document.getElementById('s1cards'), stack = document.getElementById('s1stack');
-  if (!box) return;
-  const cards = [...stack.querySelectorAll('.s1card')];
-  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  let raf = 0, tx = 0, ty = 0;
-  const apply = () => { raf = 0; stack.style.setProperty('--rx', (-ty * 18).toFixed(2) + 'deg'); stack.style.setProperty('--ry', (tx * 24).toFixed(2) + 'deg');
-    cards.forEach(c => { c.style.setProperty('--gx', (50 + tx * 60) + '%'); c.style.setProperty('--gy', (50 + ty * 60) + '%'); }); };
-  if (fine) {
-    box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; box.classList.add('is-hover'); if (!raf) raf = requestAnimationFrame(apply); });
-    box.addEventListener('pointerleave', () => { tx = ty = 0; box.classList.remove('is-hover'); if (!raf) raf = requestAnimationFrame(apply); });
-  }
-  // click (or tap / Enter) the back card to swap the stack order
-  cards.forEach(c => c.addEventListener('click', () => {
-    if (c.classList.contains('s1card--front')) return;
-    cards.forEach(x => { x.classList.toggle('s1card--front'); x.classList.toggle('s1card--back'); });
-    box.classList.remove('is-swap'); void box.offsetWidth; box.classList.add('is-swap');
-  }));
-})();
