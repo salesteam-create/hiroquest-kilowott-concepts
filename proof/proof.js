@@ -191,7 +191,15 @@
     const sm = small();
     const cw = sm ? Math.min(innerWidth * .27, 130) : Math.min(innerWidth * .12, innerHeight * .2, 220);
     // centred in the frame; the copy sits centred underneath
-    const cx = 0, cy = sm ? -innerHeight * .16 : -innerHeight * .16;
+    // desktop: fan and copy form one tight group, centred in the space under the nav
+    let cy = -innerHeight * .16;
+    const cx = 0;
+    if (!sm) {
+      const copy = $('#s2copy'), copyH = copy.offsetHeight, fanH = cw * 1.4 * 1.16 + cw * .25, gap = Math.max(20, innerHeight * .035), nav = 70;
+      const top = nav + Math.max(0, (innerHeight - nav - fanH - gap - copyH) / 2);
+      cy = top + cw * 1.4 * 1.16 / 2 - innerHeight / 2;
+      copy.style.top = (top + fanH + gap) + 'px';
+    }
     allCards.forEach(c => c.style.setProperty('--cw', cw + 'px'));
     // three cards each side of the big one, each stepping out far enough to show itself
     const n = fanCards.length, left = Math.ceil(n / 2);

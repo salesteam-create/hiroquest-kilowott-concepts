@@ -124,7 +124,7 @@ window.HQ_SCENES = () => {
   const dhPacks = $('#dhPacks');
   const packs = Array.from({ length: 12 }, (_, i) => {
     const im = document.createElement('img'); im.src = 'img/pack.webp'; im.alt = ''; im.loading = 'lazy'; im.draggable = false;
-    im.style.setProperty('--a', (i - 5.5) * 13 + 'deg'); im.style.setProperty('--i', i); dhPacks.appendChild(im);
+    im.style.setProperty('--a', (i - 5.5) * 9 + 'deg'); im.style.setProperty('--i', i); dhPacks.appendChild(im);
     return im;
   });
   tiltTile($('#boxTile')); tiltTile($('.gen__case'));
@@ -274,8 +274,26 @@ window.HQ_SCENES = () => {
   const step = () => rail.clientWidth;
   const bar = () => { const max = rail.scrollWidth - rail.clientWidth; $('#shelfBar').style.width = (rail.clientWidth / rail.scrollWidth * 100) + '%'; $('#shelfBar').style.transform = `translateX(${max ? rail.scrollLeft / max * (rail.scrollWidth / rail.clientWidth - 1) * 100 : 0}%)`; };
   rail.addEventListener('scroll', bar, { passive: true }); addEventListener('resize', bar); bar();
-  $('#shelfPrev').addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
-  $('#shelfNext').addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+  // desktop: the section pins and scrolling down slides the shelf sideways
+  const mMax = () => rail.scrollWidth - rail.clientWidth, M_RATE = 1.3;
+  let mPin = null;
+  if (!reduce && !small()) {
+    rail.classList.add('is-pinned');
+    mPin = ScrollTrigger.create({
+      trigger: '#merch', pin: true, invalidateOnRefresh: true,
+      start: () => $('#merch').offsetHeight > innerHeight ? 'bottom bottom' : 'top top',
+      end: () => '+=' + mMax() * M_RATE,
+      onUpdate: s => { rail.scrollLeft = s.progress * mMax(); bar(); }
+    });
+  }
+  const shelfGo = dir => {
+    if (mPin && mPin.isActive || mPin && dir > 0 && mPin.progress === 0 || mPin && dir < 0 && mPin.progress === 1) {
+      const y = Math.min(mPin.end, Math.max(mPin.start, scrollY + dir * step() * M_RATE));
+      window.HQ?.lenis ? window.HQ.lenis.scrollTo(y, { duration: 1.1 }) : scrollTo({ top: y, behavior: 'smooth' });
+    } else rail.scrollBy({ left: dir * step(), behavior: 'smooth' });
+  };
+  $('#shelfPrev').addEventListener('click', () => shelfGo(-1));
+  $('#shelfNext').addEventListener('click', () => shelfGo(1));
   $('#news').addEventListener('submit', e => { e.preventDefault(); $('#newsMsg').textContent = 'Thanks! In the build this joins the HiROQUEST mailing list.'; e.target.reset(); });
 
   /* ambient particle layers */
