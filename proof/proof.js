@@ -239,7 +239,7 @@
   /* ---------- cart (prototype; build connects to Shopify) ---------- */
   const PRODUCTS = {
     box: { name: 'Double Helix Collector Box', price: 180, img: 'img/box-thumb.webp', note: 'Presale · ships mid-December · limit 10', max: 10, url: 'https://hiroquest.com/product/hiroquest-double-helix-collector-box' },
-    case: { name: 'Double Helix Case (10 boxes)', price: 1800, img: 'img/box-thumb.webp', note: 'Presale · ships mid-December · limit 1', max: 1, url: 'https://hiroquest.com/product/hiroquest-double-helix-case' }
+    case: { name: 'Double Helix Case (10 boxes)', price: 1800, img: 'img/p-dh-case.webp', note: 'Presale · ships mid-December · limit 1', max: 1, url: 'https://hiroquest.com/product/hiroquest-double-helix-case' }
   };
   let cart = {};
   try { cart = JSON.parse(localStorage.getItem('hq-cart') || '{}'); } catch {}
@@ -251,13 +251,13 @@
     $('#cartMore').innerHTML = `<p>Also in the presale</p>` + (cart.case ? '' : `<div class="up"><img src="img/box-thumb.webp" alt=""><div><b>Case of 10 boxes</b><small>$1,800 · at least one 1/1, autograph or Founder's Words</small></div><button type="button" data-add="case">Add</button></div>`) +
       `<div class="up" style="margin-top:8px"><img src="img/blister.webp" alt=""><div><b>3-Pack Blister</b><small>$40 · pre-order opens in December</small></div><button type="button" disabled style="opacity:.5">Soon</button></div>`;
     $('#cartTotal').textContent = money(items.reduce((a, [k, q]) => a + PRODUCTS[k].price * q, 0));
-    $('#checkout').href = items.length === 1 ? PRODUCTS[items[0][0]].url : 'https://hiroquest.com/double-helix#dh-preorder';
+    $('#checkout').href = items.length === 1 ? PRODUCTS[items[0][0]].url : items.every(([k]) => k === 'box' || k === 'case') ? 'https://hiroquest.com/double-helix#dh-preorder' : 'https://hiroquest.com/products';
     try { localStorage.setItem('hq-cart', JSON.stringify(cart)); } catch {}
   };
   const openCart = on => { $('#cart').classList.toggle('is-open', on); $('#cart').setAttribute('aria-hidden', !on); $('#scrim').classList.toggle('is-on', on); if (on) $('#cartClose').focus(); };
   document.addEventListener('click', e => {
     const add = e.target.closest('[data-add]');
-    if (add) { const k = add.dataset.add, p = PRODUCTS[k]; cart[k] = Math.min(p.max, (cart[k] || 0) + 1); renderCart(); openCart(true); const cb = $('#cartBtn'); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); }
+    if (add) { const k = add.dataset.add, p = PRODUCTS[k]; if (!p) return; cart[k] = Math.min(p.max, (cart[k] || 0) + 1); renderCart(); openCart(true); const cb = $('#cartBtn'); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); }
     const q = e.target.closest('[data-q]');
     if (q) { const k = q.dataset.q; cart[k] = Math.max(0, Math.min(PRODUCTS[k].max, (cart[k] || 0) + +q.dataset.d)); renderCart(); }
   });
@@ -280,7 +280,7 @@
   const progSun = $('#progSun');
   const setProg = (n, name) => { $('#progNum').textContent = n; $('#progName').textContent = name; };
   ScrollTrigger.create({ trigger: document.body, start: 0, end: 'max', onUpdate: s => {
-    const a = Math.PI * (1 - Math.min(1, s.progress * .18 + .02)); // these two scenes are the first 18% of the day
+    const a = Math.PI * (1 - Math.min(1, s.progress * .96 + .02)); // dawn at the top of the page, night at the bottom
     progSun.setAttribute('cx', 32 + 28 * Math.cos(a)); progSun.setAttribute('cy', 31 - 28 * Math.sin(a));
   } });
 
@@ -326,6 +326,8 @@
     const st2t = ScrollTrigger.create({ trigger: '.s2', start: 'top top', end: '+=240%', pin: true, scrub: reduce ? true : .6, animation: tl2,
       onUpdate: s => { const live = s.progress > .72; allCards.forEach(c => c.classList.toggle('is-live', live)); fan.style.pointerEvents = 'none'; allCards.forEach(c => c.style.pointerEvents = live ? 'auto' : 'none'); },
       onToggle: s => { if (s.isActive) setProg('02', 'Rip a pack'); } });
+    window.HQ = { $, $$, gsap, small, reduce, DPR, F, say, LINES, PRODUCTS, renderCart, setProg, lenis, load };
+    if (window.HQ_SCENES) window.HQ_SCENES();
     ScrollTrigger.refresh();
   };
 

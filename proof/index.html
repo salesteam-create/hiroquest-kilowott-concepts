@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>HiROQUEST · Proof · The Call and Rip a pack</title>
-<meta name="description" content="HiROQUEST redesign proof: scenes 01 and 02 with animated Hiro and 3D Double Helix cards.">
+<title>HiROQUEST · One day in Hiro's world</title>
+<meta name="description" content="HiROQUEST redesign concept: one day in Hiro's world, twelve animated scenes, Double Helix presale.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="proof.css">
+<link rel="stylesheet" href="scenes.css">
 </head>
 <body>
 
@@ -87,12 +88,213 @@
   </div>
 </section>
 
-<section class="next" aria-label="Coming next">
-  <p class="eyebrow"><i></i>End of the proof</p>
-  <h2>Next: the Double Helix box opens.</h2>
-  <p class="lead">Scenes 03 to 12 follow the approved storyboard.</p>
-  <a class="btn btn--ghost" href="../direction/">See the full storyboard</a>
+<!-- 03 DOUBLE HELIX -->
+<section class="sc s3" id="s3" data-n="03" data-name="Double Helix" data-line="helix" aria-label="Double Helix">
+  <div class="sc__stage">
+    <div class="layer bgimg" data-depth=".2"><img src="img/helix.webp" alt="" loading="lazy"></div>
+    <div class="layer s3sun"></div>
+    <div class="layer clouds" aria-hidden="true"><img class="cloud dr" src="img/cloud1.webp" alt="" style="left:6%;top:16%;width:20vw"><img class="cloud dr" src="img/cloud3.webp" alt="" style="left:64%;top:9%;width:15vw"></div>
+    <canvas class="hiro" data-clip="present" data-loop width="10" height="10" role="img" aria-label="Hiro proudly presents the Double Helix box"></canvas>
+    <div class="s3box" id="s3box">
+      <div class="s3box__orbit" id="s3orbit" aria-hidden="true"></div>
+      <img class="s3box__img" src="img/p-dh-box.webp" alt="Double Helix Collector Box with lenticular Hiro cover" loading="lazy">
+      <div class="s3box__lent" aria-hidden="true"><span>HIRO</span><span>Split face</span><span>HYRO</span></div>
+    </div>
+    <div class="buy" id="buy">
+      <p class="eyebrow"><i></i>Presale · ships mid-December</p>
+      <h2>Double Helix<br>is here.</h2>
+      <div class="buy__opts" role="radiogroup" aria-label="Choose a product">
+        <button type="button" class="opt is-on" role="radio" aria-checked="true" data-opt="box"><img src="img/p-dh-box.webp" alt="" loading="lazy"><span><b>Collector Box</b><small>12 packs · 96 cards · limit 10</small></span><em>$180</em></button>
+        <button type="button" class="opt" role="radio" aria-checked="false" data-opt="case"><img src="img/p-dh-case.webp" alt="" loading="lazy"><span><b>Case of 10 boxes</b><small>960 cards · limit 1</small></span><em>$1,800</em></button>
+        <button type="button" class="opt" role="radio" aria-checked="false" data-opt="blister"><img src="img/p-dh-blister.webp" alt="" loading="lazy"><span><b>3-Pack Blister</b><small>Pre-order opens in December · ships January</small></span><em>$40</em></button>
+      </div>
+      <ul class="guar">
+        <li tabindex="0"><b>Every box</b> has at least one card numbered /50 or rarer.</li>
+        <li tabindex="0"><b>Every case</b> has a 1/1, an autograph or a Founder's Words card.</li>
+      </ul>
+      <div class="ctas"><button class="btn btn--pink" type="button" id="buyBtn" data-add="box">Add the box to cart · $180</button></div>
+    </div>
+  </div>
 </section>
+
+<!-- 04 HIRO AND HYRO -->
+<section class="sc s4" id="s4" data-n="04" data-name="Hiro and Hyro" data-line="duality" aria-label="Hiro and Hyro">
+  <div class="sc__stage">
+    <div class="layer bgimg" data-depth=".15"><img src="img/lake.webp" alt="" loading="lazy"></div>
+    <div class="layer s4mist"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ripple" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.09" numOctaves="2" seed="3"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+    <div class="water" id="water" aria-hidden="true"><canvas class="hyro" data-clip="ykneel" data-loop width="10" height="10"></canvas></div>
+    <div class="bank" aria-hidden="true"><img src="img/grass.webp" alt="" loading="lazy"></div>
+    <canvas class="hiro" data-clip="kneel" data-scrub width="10" height="10" role="img" aria-label="Hiro kneels at the lake and touches the water. His reflection is Hyro."></canvas>
+    <div class="sc__copy s4copy">
+      <p class="eyebrow"><i></i>The story</p>
+      <h2>He looks like Hiro.<br>He isn't Hiro.</h2>
+      <p class="lead">Hiro was made in a lab to save humanity. Every ring he takes costs him a little more of himself, and Hyro grows stronger.</p>
+      <div class="chips">
+        <a class="chip" href="https://hiroquest.com/cards"><img src="cards/hiro.webp" alt="" loading="lazy">Hiro card <small>bounty up to $10,000</small></a>
+        <a class="chip" href="https://hiroquest.com/cards"><img src="cards/hyro.webp" alt="" loading="lazy">Hyro card <small>bounty $5,000</small></a>
+        <a class="chip" href="https://hiroquest.com/product/hiroquest-book-1-genesis-amp-double-helix-manga-version"><img src="img/p-manga.webp" alt="" loading="lazy">Manga Book 1</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 TEN WORLDS -->
+<section class="sc s5" id="s5" data-n="05" data-name="Ten Worlds" data-line="worlds" aria-label="Ten Worlds">
+  <div class="sc__stage">
+    <div class="s5sky"></div>
+    <div class="s5far" id="s5far"><img src="img/far.webp" alt="" loading="lazy"><img src="img/far.webp" alt="" loading="lazy"></div>
+    <div class="s5track" id="s5track"></div>
+    <canvas class="hiro hiro--fly" data-clip="fly" data-loop data-flip width="10" height="10" role="img" aria-label="Hiro flying past the ten worlds"></canvas>
+    <div class="s5grass" id="s5grass" aria-hidden="true"><img src="img/grass.webp" alt="" loading="lazy"><img src="img/grass.webp" alt="" loading="lazy"><img src="img/grass.webp" alt="" loading="lazy"></div>
+    <div class="sc__copy s5copy">
+      <p class="eyebrow"><i></i>The multiverse</p>
+      <h2>Ten rings. Ten worlds.</h2>
+      <p class="lead">Tap a world to meet its faction.</p>
+    </div>
+    <div class="s5count" aria-hidden="true"><b id="s5n">01</b> / 10</div>
+    <div class="worldpop" id="worldpop" role="dialog" aria-label="World details" hidden>
+      <button class="x" type="button" aria-label="Close">×</button>
+      <p class="eyebrow"><i></i><span id="wpN"></span></p><h3 id="wpName"></h3><p id="wpText"></p>
+      <a class="btn btn--ghost" id="wpLink" href="https://hiroquest.com/cards">See the cards from this world</a>
+    </div>
+  </div>
+</section>
+
+<!-- 06 THE CREW -->
+<section class="sc s6" id="s6" data-n="06" data-name="The Crew" data-line="cast" aria-label="The Crew">
+  <div class="sc__stage">
+    <div class="s6bg"><div class="speed"></div></div>
+    <canvas class="hiro" data-clip="punch" data-scrub width="10" height="10" role="img" aria-label="Hiro punches toward you and bursts out of the frame"></canvas>
+    <div class="sc__copy s6copy">
+      <p class="eyebrow"><i></i>Friends and foes</p>
+      <h2>Meet the crew.<br>Pull their cards.</h2>
+      <p class="lead">Every face in the story is a card in the box. Tap a card to flip it.</p>
+      <a class="btn btn--ghost" href="https://hiroquest.com/cards">See the full card gallery</a>
+    </div>
+    <div class="crew" id="crew"></div>
+  </div>
+</section>
+
+<!-- 07 THE CHASE -->
+<section class="sc s7" id="s7" data-n="07" data-name="The Chase" data-line="chase" aria-label="The Chase">
+  <div class="sc__stage">
+    <div class="cover" data-ar="1.7917" id="vault"><img src="img/vault.webp" alt="" loading="lazy"><div class="peds" id="peds"></div></div>
+    <div class="layer beams" aria-hidden="true"><i></i><i></i><i></i></div>
+    <canvas class="layer motes" aria-hidden="true"></canvas>
+    <canvas class="hiro" data-clip="awe" data-scrub width="10" height="10" role="img" aria-label="Hiro looks up at the chase cards in awe, then grins at you"></canvas>
+    <div class="sc__copy s7copy">
+      <p class="eyebrow"><i></i>The chase</p>
+      <h2>Only one exists<br>in the whole world.</h2>
+      <table class="odds"><caption>Odds per pack</caption>
+        <tr><td>Steve Aoki 1 of 1</td><td>1 in 120,000</td></tr>
+        <tr><td>Founder's Words</td><td>1 in 480</td></tr>
+        <tr><td>Gold or Black 1/1</td><td>1 in 273</td></tr>
+        <tr><td>Autograph</td><td>1 in 258</td></tr>
+        <tr><td>Red /5</td><td>1 in 110</td></tr>
+        <tr><td>Purple /10</td><td>1 in 55</td></tr>
+      </table>
+      <p class="note">Also hidden in packs: 10 hand-painted Alec Monopoly cards and 17 cultural figures.</p>
+      <div class="ctas"><button class="btn btn--pink" type="button" data-add="box">Start the chase · $180</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 BOUNTY BOARD -->
+<section class="sc s8" id="s8" data-n="08" data-name="Bounty Board" data-line="bounty" aria-label="Bounty Board">
+  <div class="sc__stage">
+    <div class="layer bgimg" data-depth=".15"><img src="img/town.webp" alt="" loading="lazy"></div>
+    <div class="layer s8warm"></div>
+    <canvas class="layer leaves" aria-hidden="true"></canvas>
+    <canvas class="hiro" data-clip="point" data-loop width="10" height="10" role="img" aria-label="Hiro points at the bounty board"></canvas>
+    <div class="board" id="board">
+      <div class="board__head"><span>Wanted</span><b>$<span id="bountyN">0</span></b><small>in cash for 126 cards</small></div>
+      <div class="board__posters" id="posters"></div>
+    </div>
+    <div class="sc__copy s8copy">
+      <p class="eyebrow"><i></i>Live bounties</p>
+      <h2>Pull it.<br>Get paid.</h2>
+      <p class="lead">Real cash for the right card. Double Helix adds over $1 million in new bounties.</p>
+      <div class="ctas"><a class="btn btn--pink" href="https://hiroquest.com/bounty">Check your cards</a><a class="btn btn--ghost" href="https://hiroquest.com/bounty">See all 126 bounties</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 SOUND AND MERCH -->
+<section class="sc s9" id="s9" data-n="09" data-name="Sound and merch" data-line="music" aria-label="Sound and merch">
+  <div class="sc__stage">
+    <div class="layer bgimg" data-depth=".12"><img src="img/roof.webp" alt="" loading="lazy"></div>
+    <div class="layer citylights" id="lights" aria-hidden="true"></div>
+    <div class="layer dusk" id="dusk"></div>
+    <div class="layer birds" aria-hidden="true"><svg viewBox="0 0 40 12"><path d="M0 6q5-6 10 0q5-6 10 0" fill="none" stroke="#2a1530" stroke-width="1.6"/></svg><svg viewBox="0 0 40 12"><path d="M0 6q5-6 10 0q5-6 10 0" fill="none" stroke="#2a1530" stroke-width="1.6"/></svg><svg viewBox="0 0 40 12"><path d="M0 6q5-6 10 0q5-6 10 0" fill="none" stroke="#2a1530" stroke-width="1.6"/></svg></div>
+    <canvas class="hiro" data-clip="music" data-loop width="10" height="10" role="img" aria-label="Hiro nods to the music with headphones on"></canvas>
+    <div class="sc__copy s9copy">
+      <p class="eyebrow"><i></i>Music by Steve Aoki</p>
+      <h2>Turn it up.</h2>
+      <p class="lead">The music runs through the whole multiverse. Wear it too: HiROQUEST x DIM MAK.</p>
+      <button class="btn btn--ghost" type="button" id="playBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play the trailer track</span></button>
+    </div>
+    <div class="rail" id="rail" aria-label="Merch"></div>
+  </div>
+</section>
+
+<!-- 10 GENESIS AND ALLIES -->
+<section class="sc s10" id="s10" data-n="10" data-name="Genesis and allies" data-line="genesis" aria-label="Genesis and allies">
+  <div class="sc__stage">
+    <div class="cover" data-ar="1.7917" id="archive"><img src="img/archive.webp" alt="" loading="lazy"><div class="glass" id="glass"><img src="img/p-genesis.webp" alt="HiROQUEST Genesis case" loading="lazy"></div></div>
+    <div class="layer lanterns" aria-hidden="true"></div>
+    <canvas class="hiro" data-clip="walk" data-scrub width="10" height="10" role="img" aria-label="Hiro walks past the Genesis box and glances back with a smile"></canvas>
+    <div class="sc__copy s10copy">
+      <p class="eyebrow"><i></i>Genesis · the first chapter</p>
+      <h2>This is where<br>it all began.</h2>
+      <p class="lead">1,888 cards. Sold out here, still available at CardVault by Tom Brady.</p>
+      <div class="ctas"><a class="btn btn--ghost" href="https://cardvaultbytombrady.com" rel="noopener">Buy Genesis at CardVault</a><button class="btn btn--pink" type="button" data-add="box">Pre-order chapter two</button></div>
+    </div>
+    <div class="banners" id="banners" aria-label="Partners">
+      <div class="banner"><b>DIM MAK</b><small>Music and apparel</small></div>
+      <div class="banner"><b>CardVault</b><small>by Tom Brady</small></div>
+      <div class="banner"><b>Malbon</b><small>Golf collab</small></div>
+      <div class="banner"><b>Cressi</b><small>Collab</small></div>
+      <div class="banner banner--g"><b>Graded by</b><small>TAG · CGC · PSA · Beckett</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 THE CAMP -->
+<section class="sc s11" id="s11" data-n="11" data-name="The Camp" data-line="finale" aria-label="The Camp">
+  <div class="sc__stage">
+    <div class="cover" data-ar="1.7917" id="camp"><img src="img/camp.webp" alt="" loading="lazy"><button class="fire" id="fire" type="button" aria-label="Poke the fire"></button><div class="crewfire" id="crewfire"></div></div>
+    <canvas class="layer sparks" id="sparks" aria-hidden="true"></canvas>
+    <div class="layer shooting" aria-hidden="true"><i></i></div>
+    <canvas class="hiro" data-clip="wave" data-loop width="10" height="10" role="img" aria-label="Hiro waves goodbye by the campfire"></canvas>
+    <div class="sc__copy s11copy">
+      <p class="eyebrow"><i></i>Presale open · ships mid-December</p>
+      <h2>The quest<br>continues.</h2>
+      <div class="ctas"><button class="btn btn--pink" type="button" data-add="box">Pre-order Double Helix · $180</button></div>
+      <form class="news" id="news"><label for="newsMail">Get news and the blister launch first</label><div><input id="newsMail" type="email" placeholder="Your email" autocomplete="email" required><button class="btn btn--ghost" type="submit">Sign up</button></div><p class="note" id="newsMsg" role="status"></p></form>
+      <a class="small" href="https://hiroquest.com/events">See upcoming events →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 12 FOOTER -->
+<footer class="sc s12" id="s12" data-n="12" data-name="Goodnight" aria-label="Footer">
+  <div class="sc__stage">
+    <div class="s12sky"></div>
+    <canvas class="layer flies" aria-hidden="true"></canvas>
+    <canvas class="hiro" data-clip="away" data-scrub width="10" height="10" role="img" aria-label="Hiro walks off into the night"></canvas>
+    <div class="s12grass" aria-hidden="true"><img src="img/grass.webp" alt="" loading="lazy"></div>
+    <div class="foot">
+      <img class="foot__logo" src="../assets/media/loader-logo.png" alt="HiROQUEST" loading="lazy">
+      <nav aria-label="Footer">
+        <div><b>Shop</b><a href="https://hiroquest.com/double-helix">Double Helix</a><a href="https://hiroquest.com/genesis">Genesis</a><a href="https://hiroquest.com/products">Merch</a><a href="https://hiroquest.com/double-helix/retailers">Retailers</a></div>
+        <div><b>Explore</b><a href="https://hiroquest.com/cards">Cards</a><a href="https://hiroquest.com/characters">Characters</a><a href="https://hiroquest.com/story">Story</a><a href="https://hiroquest.com/bounty">Bounty</a></div>
+        <div><b>Company</b><a href="https://hiroquest.com/collaborations">Collaborations</a><a href="https://hiroquest.com/events">Events</a><a href="https://hiroquest.com/press-kit">Press kit</a><a href="https://hiroquest.com/contact">Contact</a></div>
+      </nav>
+      <p class="note">Concept by Kilowott for HiROQUEST. Prototype, not the live store.</p>
+    </div>
+  </div>
+</footer>
 </main>
 
 <!-- virtual pack -->
@@ -130,5 +332,6 @@
 <script src="../assets/vendor/lenis.min.js"></script>
 <script src="hiro-frames.js"></script>
 <script src="proof.js"></script>
+<script src="scenes.js"></script>
 </body>
 </html>
