@@ -438,8 +438,7 @@ window.HQ_SCENES = () => {
     ];
   };
   const finTl = gsap.timeline({ paused: true });
-  finTl.fromTo('.fin__row--1 > span', { yPercent: 110 }, { yPercent: 0, duration: .8, ease: 'power4.out' }, 0)
-    .fromTo('.fin__row--2 > span', { yPercent: 110 }, { yPercent: 0, duration: .8, ease: 'power4.out' }, .12)
+  finTl.fromTo('.fin__logo', { y: 60, scale: .86, autoAlpha: 0, filter: 'blur(10px)' }, { y: 0, scale: 1, autoAlpha: 1, filter: 'blur(0px)', duration: 1, ease: 'power4.out' }, 0)
     .fromTo('.fin__lines', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: .55, scale: 1, duration: .9, ease: 'power2.in' }, .35)
     .to('.fin__lines', { autoAlpha: 0, scale: .7, duration: .5, ease: 'power2.out' }, 1.65)
     .set(finHiro, { filter: 'blur(3px)' }, .3)

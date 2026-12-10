@@ -236,8 +236,7 @@
   <div class="fin" id="fin">
     <div class="fin__sky" aria-hidden="true"></div>
     <h2 class="fin__type" aria-label="HiROQUEST">
-      <span class="fin__row fin__row--1" aria-hidden="true"><span>H<i>i</i>RO</span></span>
-      <span class="fin__row fin__row--2" aria-hidden="true"><span>QUEST</span></span>
+      <img class="fin__logo" src="../assets/media/hiroquest-logo.svg" alt="" aria-hidden="true">
     </h2>
     <div class="fin__halo" aria-hidden="true"></div>
     <div class="fin__card fin__card--a" aria-hidden="true"><img src="../assets/media/hero-row.webp" alt="" loading="lazy"></div>
@@ -254,18 +253,36 @@
       </div>
     </div>
   </div>
-  <div class="pl__in">
-    <form class="news" id="news"><label for="newsMail">Get news and the blister launch first</label><div><input id="newsMail" type="email" placeholder="Your email" autocomplete="email" required><button class="btn btn--ghost" type="submit">Sign up</button></div><p class="note" id="newsMsg" role="status"></p></form>
-    <div class="foot__bar">
-      <img class="foot__logo" src="../assets/media/loader-logo.png" alt="HiROQUEST" loading="lazy">
-      <nav aria-label="Footer">
+  <div class="pl__in foot__in">
+    <div class="foot__news">
+      <div>
+        <p class="eyebrow"><i></i>Newsletter</p>
+        <h3>Join the quest.</h3>
+        <p class="foot__lead">New drops, bounty updates and the blister launch, before anyone else.</p>
+      </div>
+      <form class="news" id="news"><label for="newsMail" class="sr">Your email</label><div><input id="newsMail" type="email" placeholder="Your email" autocomplete="email" required><button class="btn btn--pink" type="submit">Sign up</button></div><p class="note" id="newsMsg" role="status"></p></form>
+    </div>
+    <div class="foot__main">
+      <div class="foot__brand">
+        <img class="foot__logo" src="../assets/media/hiroquest-logo.svg" alt="HiROQUEST" loading="lazy">
+        <p>A multiverse saga of music, story and heroism. One hero. Ten rings. Ten worlds.</p>
+        <div class="foot__social"><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2Zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.4.1 4.1s0 3-.1 4c-.1 2.7-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3.1.1-4.1c.1-2.6 1.3-3.9 4-4 1-.1 1.3-.1 4-.1Z"/></svg></a><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8Z"/></svg></a><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg></a><a href="#" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.2 18.1A19.8 19.8 0 0 0 6.2 21l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.7-3.5-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg></a><a href="#" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.4L5.4 21H2.3l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a></div>
+      </div>
+      <nav class="foot__nav" aria-label="Footer">
         <div><b>Shop</b><a href="https://hiroquest.com/double-helix">Double Helix</a><a href="https://hiroquest.com/genesis">Genesis</a><a href="https://hiroquest.com/products">Merch</a><a href="https://hiroquest.com/double-helix/retailers">Retailers</a></div>
         <div><b>Explore</b><a href="https://hiroquest.com/cards">Cards</a><a href="https://hiroquest.com/characters">Characters</a><a href="https://hiroquest.com/story">Story</a><a href="https://hiroquest.com/bounty">Bounty</a></div>
         <div><b>Company</b><a href="https://hiroquest.com/collaborations">Collaborations</a><a href="https://hiroquest.com/events">Events</a><a href="https://hiroquest.com/press-kit">Press kit</a><a href="https://hiroquest.com/contact">Contact</a></div>
+        <div><b>Help</b><a href="https://hiroquest.com/contact">FAQ</a><a href="https://hiroquest.com/contact">Shipping</a><a href="https://hiroquest.com/contact">Returns</a><a href="https://hiroquest.com/contact">Track an order</a></div>
       </nav>
-      <p class="note">Concept by Kilowott for HiROQUEST. Prototype, not the live store.</p>
+    </div>
+    <ul class="foot__trust"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 14.2-3.6-3.6 1.4-1.4 2.2 2.2 5-5 1.4 1.4-6.4 6.4Z"/></svg><span>Official HiROQUEST store</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15 15 0 0 0-1.3-3.9A8 8 0 0 1 18.9 8ZM12 4a13 13 0 0 1 1.9 4h-3.8A13 13 0 0 1 12 4ZM4.3 14a8 8 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3Zm.8 2h3a15 15 0 0 0 1.3 3.9A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.3-3.9A15 15 0 0 0 8.1 8ZM12 20a13 13 0 0 1-1.9-4h3.8A13 13 0 0 1 12 20Zm2.3-6H9.7a14 14 0 0 1 0-4h4.6a14 14 0 0 1 0 4Zm.3 5.9a15 15 0 0 0 1.3-3.9h3a8 8 0 0 1-4.3 3.9Zm1.7-5.9a16 16 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4Z"/></svg><span>Ships worldwide</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"/></svg><span>Secure checkout</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-3V4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2ZM9 4h6v2H9V4Zm3 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg><span>Presale: pay now, ships mid-December</span></li></ul>
+    <div class="foot__bottom">
+      <p>&copy; 2026 HiROQUEST. All rights reserved.</p>
+      <p class="foot__legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></p>
+      <p class="foot__concept">Concept by Kilowott for HiROQUEST. Prototype, not the live store.</p>
     </div>
   </div>
+  <img class="foot__mark" src="../assets/media/hiroquest-logo.svg" alt="" aria-hidden="true">
 </footer>
 
 </main>

@@ -553,3 +553,51 @@
   .board__posters{grid-template-columns:repeat(2,1fr);gap:14px 10px}
   .poster__img{height:auto;width:72%}
 }
+/* finale: the real logo, big */
+.fin__logo{display:block;width:min(58vw,820px);height:auto;max-width:none;filter:drop-shadow(0 6px 0 rgba(255,0,136,.55)) drop-shadow(0 0 50px rgba(255,0,136,.3))}
+@media (max-width:900px){.fin__logo{width:84vw}}
+
+/* ---------- footer ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.foot{padding:0;background:radial-gradient(80% 60% at 15% 0%,rgba(59,91,255,.16),transparent 60%),radial-gradient(60% 50% at 90% 10%,rgba(255,0,136,.12),transparent 60%),#07070f}
+.foot__in{position:relative;z-index:1;padding-top:clamp(50px,6vw,90px)}
+.foot__news{display:grid;grid-template-columns:1fr 1fr;gap:30px 60px;align-items:center;padding:clamp(28px,3.4vw,48px);border-radius:28px;border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(120deg,rgba(255,0,136,.2),rgba(120,60,255,.14) 50%,rgba(59,91,255,.2));box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.foot__news .eyebrow{margin-bottom:12px}
+.foot__news h3{font-size:clamp(32px,3.4vw,52px);line-height:1;color:#fff}
+.foot__lead{margin:12px 0 0;max-width:40ch;color:#d4d1e2;font-size:16px;line-height:1.5}
+.foot .news{margin:0;max-width:none}
+.foot .news div{gap:10px}
+.foot .news input{height:58px;background:rgba(5,5,12,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.foot .news .btn{min-height:58px;padding:0 30px}
+.foot .news .note{margin-top:10px;color:#d4d1e2}
+.foot__main{display:grid;grid-template-columns:1.05fr 2fr;gap:40px clamp(40px,6vw,100px);margin-top:clamp(56px,6vw,90px)}
+.foot__brand .foot__logo{width:clamp(240px,22vw,340px);height:auto}
+.foot__brand p{margin:20px 0 0;max-width:34ch;color:var(--muted);font-size:15px;line-height:1.6}
+.foot__social{display:flex;gap:10px;margin-top:24px}
+.foot__social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);transition:background .25s,border-color .25s,transform .25s}
+.foot__social a:hover{background:var(--pink);border-color:var(--pink);transform:translateY(-3px)}
+.foot__social svg{width:19px;height:19px;fill:#fff}
+.foot__nav{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.foot__nav div{display:flex;flex-direction:column;gap:12px}
+.foot__nav b{margin-bottom:4px;font:700 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--pink2)}
+.foot__nav a{color:#c9c6d6;text-decoration:none;font-size:15px;transition:color .2s}
+.foot__nav a:hover{color:#fff}
+.foot__trust{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:clamp(48px,5vw,72px) 0 0;padding:26px 0;list-style:none;border-top:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09)}
+.foot__trust li{display:flex;align-items:center;gap:12px;color:#d4d1e2;font:600 14px var(--sans)}
+.foot__trust svg{flex:none;width:24px;height:24px;fill:var(--pink2)}
+.foot__bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 30px;padding:24px 0 30px;font-size:13px;color:var(--dim)}
+.foot__bottom p{margin:0}
+.foot__legal{display:flex;gap:22px}
+.foot__legal a{color:var(--dim);text-decoration:none}.foot__legal a:hover{color:#fff}
+.foot__mark{display:block;width:94vw;max-width:none;height:auto;margin:10px auto -5.5vw;opacity:.06;pointer-events:none;user-select:none}
+@media (max-width:1100px){.foot__main{grid-template-columns:1fr}.foot__trust{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+  .foot__news{grid-template-columns:1fr;border-radius:22px}
+  .foot .news div{flex-direction:column}.foot .news .btn{width:100%}
+  .foot__nav{grid-template-columns:repeat(2,1fr);gap:28px 20px}
+  .foot__trust{grid-template-columns:1fr;gap:14px}
+  .foot__bottom{flex-direction:column;align-items:flex-start}
+}
+.foot .foot__nav{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;justify-content:normal}
+@media (max-width:900px){.foot .foot__nav{grid-template-columns:repeat(2,1fr);gap:28px 20px}.foot .news input{flex:none;width:100%}}
