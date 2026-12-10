@@ -158,6 +158,19 @@
     card.addEventListener('pointerleave', () => { card.classList.remove('is-hover'); inn.style.transform = ''; card.style.zIndex = ''; if (pop) pop.style.transform = ''; });
   });
 
+  // hover: the card rises, its neighbours slide aside to show it off
+  const fanLeft = Math.ceil(fanCards.length / 2);
+  const fanOrder = [...fanCards.slice(0, fanLeft), mainCard, ...fanCards.slice(fanLeft)];
+  const fanSpread = h => {
+    const cw = parseFloat(mainCard.style.getPropertyValue('--cw')) || 200;
+    fanOrder.forEach((c, k) => {
+      if (h < 0) { c.style.translate = ''; return; }
+      const d = k - h;
+      c.style.translate = d === 0 ? `0 ${-cw * .2}px` : `${Math.sign(d) * cw * .34 * Math.max(.4, 1 - (Math.abs(d) - 1) * .22)}px 0`;
+    });
+  };
+  fanOrder.forEach((c, k) => { c.addEventListener('pointerenter', () => fanSpread(k)); c.addEventListener('pointerleave', () => fanSpread(-1)); });
+
   // parallel switch on the main card
   const par = $('#par');
   PARALLELS.forEach(([k, c, label], i) => {
@@ -177,7 +190,7 @@
   const fanPose = () => {
     const sm = small();
     const cw = sm ? Math.min(innerWidth * .27, 130) : Math.min(innerWidth * .13, 230);
-    const cx = sm ? 0 : -innerWidth * .14, cy = sm ? -innerHeight * .16 : innerHeight * .02;
+    const cl = $('#s2copy').getBoundingClientRect().left, cx = sm ? 0 : (cl > innerWidth * .4 ? cl / 2 - innerWidth / 2 : -innerWidth * .04), cy = sm ? -innerHeight * .16 : innerHeight * .02;
     allCards.forEach(c => c.style.setProperty('--cw', cw + 'px'));
     // three cards each side of the big one, each stepping out far enough to show itself
     const n = fanCards.length, left = Math.ceil(n / 2);
@@ -324,7 +337,7 @@
         .to(c, { x: fp[i].x, y: fp[i].y, z: fp[i].z, scale: fp[i].scale, rotation: fp[i].rotation, rotationY: 0, duration: .2, ease: 'power2.inOut' }, .5 + i * .01);
     });
     tl2.to(cv2, { x: () => small() ? 0 : -innerWidth * .36, y: () => small() ? innerHeight * .2 : 0, scale: small() ? .55 : .62, duration: .2, ease: 'power2.inOut' }, .48)
-      .to(cv2, { autoAlpha: small() ? 0 : 1, duration: .1 }, .6)
+      .to(cv2, { autoAlpha: 0, yPercent: 25, duration: .12, ease: 'power2.in' }, .56)
       .to('#s2copy', { autoAlpha: 1, duration: .1 }, .68)
       .from('#s2copy > *', { y: 30, autoAlpha: 0, stagger: .015, duration: .08, ease: 'power2.out' }, .68)
       .to('.fan', { y: -30, duration: .2 }, .8);

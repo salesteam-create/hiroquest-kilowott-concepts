@@ -6,7 +6,7 @@
 <title>HiROQUEST · One day in Hiro's world</title>
 <meta name="description" content="HiROQUEST redesign concept: one day in Hiro's world, twelve animated scenes, Double Helix presale.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="proof.css">
 <link rel="stylesheet" href="scenes.css">
 </head>
@@ -92,10 +92,8 @@
 
 <!-- 03 DOUBLE HELIX · plain product section -->
 <section class="pl pl--light dh" id="dh" data-name="Double Helix" aria-label="Double Helix">
-  <canvas class="dh__helix" id="helix" aria-hidden="true"></canvas>
   <div class="pl__in dh__grid">
     <div class="dh__stage">
-      <div class="dh__word" aria-hidden="true"><span>DOUBLE</span><span>HELIX</span></div>
       <div class="dh__packs" id="dhPacks" aria-hidden="true"></div>
       <div class="ptile dh__box" id="boxTile"><div class="ptile__in"><img id="dhImg" src="img/p-dh-box.webp" alt="Double Helix Collector Box with lenticular Hiro cover"><div class="ptile__glare"></div></div></div>
       <p class="dh__lent" aria-hidden="true">Lenticular cover <b id="dhLent">HIRO</b></p>
@@ -196,24 +194,25 @@
 </section>
 
 <!-- 08 TEN WORLDS · ring dial -->
-<section class="pl worlds" id="s5" data-name="Ten Worlds" data-line="worlds" aria-label="Ten Worlds">
-  <div class="worlds__stars" aria-hidden="true"></div>
-  <div class="pl__in worlds__grid">
-    <div class="worlds__copy">
-      <p class="eyebrow"><i></i>The multiverse</p>
-      <h2>Ten rings.<br>Ten worlds.</h2>
-      <p class="lead">Hiro must take a ring from every world. Pick a world to meet its faction.</p>
-      <div class="worlds__detail" id="wDetail" aria-live="polite">
-        <p class="worlds__n" id="wN">World 01 of 10</p>
-        <h3 id="wName">Astrals</h3>
-        <p id="wText"></p>
-        <a class="btn btn--ghost" id="wLink" href="https://hiroquest.com/cards">See the cards from this world</a>
-      </div>
+<section class="pl wsec" id="s5" data-name="Ten Worlds" aria-label="Ten Worlds">
+  <div class="wsec__pin">
+    <div class="wsec__sky" aria-hidden="true"></div>
+    <div class="wsec__head">
+      <h2>Ten rings.<br><em>Ten worlds.</em></h2>
+      <p class="wsec__count" aria-hidden="true"><b>00</b> / 10</p>
     </div>
-    <div class="dial" id="dial">
-      <div class="dial__ring" aria-hidden="true"></div>
-      <div class="dial__core"><span class="dial__planet" id="dialPlanet"></span></div>
-      <div class="dial__orbs" id="dialOrbs" role="tablist" aria-label="The ten worlds"></div>
+    <div class="wsec__track">
+      <article class="world" style="--glow:#3f8cff;--tex:url(../assets/media/world-texture-01.jpg);--k:1.7778"><div class="planet"></div><div class="world__meta"><span class="world__n">00</span><h3>Earth</h3><p>Home. The lab where Hiro was made.</p></div></article>
+      <article class="world" style="--glow:#b065ff;--tex:url(../assets/media/world-texture-02.jpg)"><div class="planet"></div><div class="world__meta"><span class="world__n">01</span><h3>Astrals</h3><p>Celestial rulers, worshipped by the near-numberless Kult.</p></div></article>
+      <article class="world" style="--glow:#ffb03a;--tex:url(../assets/media/world-texture-03.jpg)"><div class="planet"></div><div class="world__meta"><span class="world__n">02</span><h3>Taurobons</h3><p>A robot world where three machines learned to think.</p></div></article>
+      <article class="world" style="--glow:#ff2d55;--tex:url(../assets/media/world-texture-04.jpg)"><div class="planet"></div><div class="world__meta"><span class="world__n">03</span><h3>Bloodlins</h3><p>Home of the Bloodlins, like the many-coloured Aurora Glitterwing.</p></div></article>
+      <article class="world" style="--glow:#56ff9a;--tex:url(../assets/media/world-texture-05.jpg)"><div class="planet"></div><div class="world__meta"><span class="world__n">04</span><h3>Diasos</h3><p>Where the mutant virus got out. Kong will rule them all.</p></div></article>
+      <article class="world" style="--glow:#ff6a2b;--tex:url(../assets/media/world-texture-06.jpg)"><div class="planet"></div><div class="world__meta"><span class="world__n">05</span><h3>Grembolds</h3><p>One of ten worlds. One of ten rings Hiro must take.</p></div></article>
+      <article class="world" style="--glow:#7ad7ff;--tex:url(../assets/media/world-texture-07.jpg)"><div class="planet"></div><div class="world__meta"><span class="world__n">06</span><h3>Gravitons</h3><p>A faction world with its own ring and its own keeper.</p></div></article>
+      <article class="world" style="--glow:#00e1ff;--tex:url(../assets/media/world-texture-08.jpg)"><div class="planet"></div><div class="world__meta"><span class="world__n">07</span><h3>OIO</h3><p>The ring that turned Nexus into something more.</p></div></article>
+      <article class="world" style="--glow:#d4ff3a;--tex:url(../assets/media/world-texture-09.jpg)"><div class="planet"></div><div class="world__meta"><span class="world__n">08</span><h3>Extant</h3><p>Every ring taken costs Hiro a little more of himself.</p></div></article>
+      <article class="world" style="--glow:#ff5ccf;--tex:url(../assets/media/world-texture-10.jpg)"><div class="planet"></div><div class="world__meta"><span class="world__n">09</span><h3>Protea</h3><p>A world of its own faction, waiting for Hiro’s arrival.</p></div></article>
+      <article class="world" style="--glow:#ffd36b;--tex:url(../assets/media/world-texture-11.jpg)"><div class="planet"></div><div class="world__meta"><span class="world__n">10</span><h3>Shamasaya</h3><p>Ten worlds in. Is it still Hiro collecting the rings?</p></div></article>
     </div>
   </div>
 </section>
@@ -229,23 +228,34 @@
       <p class="lead">Hoodies and tees come with a promo card. Plus the vinyl clock and the mystery magnet. <a href="https://hiroquest.com/products">Shop all merch →</a></p>
     </header>
     <div class="shelf" id="rail" aria-label="Merch"></div>
-    <div class="shelf__nav"><button type="button" class="rnd rnd--dark" id="shelfPrev" aria-label="Scroll merch left">←</button><button type="button" class="rnd rnd--dark" id="shelfNext" aria-label="Scroll merch right">→</button></div>
+    <div class="shelf__nav"><button type="button" class="rnd rnd--dark" id="shelfPrev" aria-label="Scroll merch left">←</button><button type="button" class="rnd rnd--dark" id="shelfNext" aria-label="Scroll merch right">→</button><span class="shelf__bar" aria-hidden="true"><i id="shelfBar"></i></span></div>
   </div>
 </section>
 
 <!-- 11 FINALE AND FOOTER · plain -->
-<footer class="pl pl--night foot" id="foot" data-name="See you" data-line="finale" aria-label="Footer">
-  <canvas class="flies" aria-hidden="true"></canvas>
-  <div class="pl__in">
-    <div class="finale">
-      <canvas class="hiro" data-clip="wave" data-loop width="10" height="10" role="img" aria-label="Hiro waves goodbye"></canvas>
-      <div class="finale__copy">
-        <p class="eyebrow"><i></i>Presale open · ships mid-December</p>
-        <h2>The quest continues.</h2>
-        <div class="ctas"><button class="btn btn--pink" type="button" data-add="box">Pre-order Double Helix · $180</button></div>
-        <form class="news" id="news"><label for="newsMail">Get news and the blister launch first</label><div><input id="newsMail" type="email" placeholder="Your email" autocomplete="email" required><button class="btn btn--ghost" type="submit">Sign up</button></div><p class="note" id="newsMsg" role="status"></p></form>
+<footer class="pl pl--night foot" id="foot" data-name="See you" aria-label="Footer">
+  <div class="fin" id="fin">
+    <div class="fin__sky" aria-hidden="true"></div>
+    <h2 class="fin__type" aria-label="HiROQUEST">
+      <span class="fin__row fin__row--1" aria-hidden="true"><span>H<i>i</i>RO</span></span>
+      <span class="fin__row fin__row--2" aria-hidden="true"><span>QUEST</span></span>
+    </h2>
+    <div class="fin__halo" aria-hidden="true"></div>
+    <div class="fin__card fin__card--a" aria-hidden="true"><img src="../assets/media/hero-row.webp" alt="" loading="lazy"></div>
+    <div class="fin__card fin__card--b" aria-hidden="true"><img src="../assets/media/hero-float.webp" alt="" loading="lazy"></div>
+    <div class="fin__card fin__card--c" aria-hidden="true"><img src="../assets/media/hero-float-02.webp" alt="" loading="lazy"></div>
+    <div class="fin__figure"><img class="fin__hiro" src="../assets/media/hiro-the-test-tube-hero-in-his-blue-and-.webp" alt="Hiro flies in, fist first" loading="lazy"></div>
+    <div class="fin__floor" aria-hidden="true"></div>
+    <div class="fin__foot">
+      <p class="fin__sub">A multiverse saga of music, story and heroism. One hero. Ten rings. Ten worlds.</p>
+      <div class="fin__cta">
+        <button class="btn btn--pink" type="button" data-add="box">Pre-order Double Helix</button>
+        <span class="fin__note"><i></i>Presale open</span>
       </div>
     </div>
+  </div>
+  <div class="pl__in">
+    <form class="news" id="news"><label for="newsMail">Get news and the blister launch first</label><div><input id="newsMail" type="email" placeholder="Your email" autocomplete="email" required><button class="btn btn--ghost" type="submit">Sign up</button></div><p class="note" id="newsMsg" role="status"></p></form>
     <div class="foot__bar">
       <img class="foot__logo" src="../assets/media/loader-logo.png" alt="HiROQUEST" loading="lazy">
       <nav aria-label="Footer">

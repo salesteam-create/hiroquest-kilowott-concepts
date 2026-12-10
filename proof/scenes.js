@@ -150,78 +150,6 @@ window.HQ_SCENES = () => {
     gsap.to(packs, { autoAlpha: showPacks ? 1 : .25, duration: .4 });
   }));
 
-  // the helix: two strands, red for Hiro and blue for Hyro, twisting behind the box
-  const hx = $('#helix'), hctx = hx.getContext('2d');
-  let hxOn = false, hxT = 0;
-  const hxSize = () => { const r = hx.getBoundingClientRect(); hx.width = r.width * DPR; hx.height = r.height * DPR; };
-  const hxDraw = () => {
-    const w = hx.width, h = hx.height, cy = h * .5, amp = h * (small() ? .2 : .22), step = 26 * DPR, k = Math.PI * 2 / (w * (small() ? .9 : .55));
-    hctx.clearRect(0, 0, w, h);
-    for (let x = 0; x < w; x += step) {
-      const a = x * k + hxT, s = Math.sin(a), c = Math.cos(a);
-      hctx.strokeStyle = 'rgba(22,19,31,.07)'; hctx.lineWidth = 2 * DPR;
-      hctx.beginPath(); hctx.moveTo(x, cy + s * amp); hctx.lineTo(x, cy - s * amp); hctx.stroke();
-      [[1, '255,45,85'], [-1, '59,91,255']].forEach(([d, rgb]) => {
-        const front = c * d > 0, r = (front ? 7 : 4) * DPR;
-        hctx.fillStyle = `rgba(${rgb},${front ? .55 : .2})`;
-        hctx.beginPath(); hctx.arc(x, cy + s * amp * d, r, 0, Math.PI * 2); hctx.fill();
-      });
-    }
-  };
-  const hxLoop = () => { if (!hxOn) return; hxT += .012; hxDraw(); requestAnimationFrame(hxLoop); };
-  hxSize(); hxDraw();
-  addEventListener('resize', () => { hxSize(); hxDraw(); });
-  ScrollTrigger.create({ trigger: '#dh', start: 'top bottom', end: 'bottom top', onToggle: s => { hxOn = s.isActive && !reduce; if (hxOn) hxLoop(); } });
-
-  /* ---------- ten worlds: a ring dial, the chosen world spins in the middle ---------- */
-  const WORLDS = [
-    ['Astrals', 'Celestial rulers, worshipped by the near-numberless Kult.', '#b065ff', ''],
-    ['Taurobons', 'A robot world where three machines learned to think.', '#ffb03a', ''],
-    ['Bloodlins', 'Home of the Bloodlins, like the many-coloured Aurora Glitterwing.', '#ff2d55', 'bloodlins'],
-    ['Diasos', 'Where the mutant virus got out. Kong will rule them all.', '#56ff9a', ''],
-    ['Grembolds', 'Their ring is one of the ten Hiro must take.', '#ff6a2b', 'grembold'],
-    ['Gravitons', 'A faction world with its own ring and its own keeper.', '#7ad7ff', ''],
-    ['OIO', 'The ring that turned Nexus into something more.', '#00e1ff', 'oio'],
-    ['Extant', 'Every ring taken costs Hiro a little more of himself.', '#d4ff3a', 'extant'],
-    ['Protea', 'A world of its own faction, waiting for Hiro’s arrival.', '#ff5ccf', 'protea'],
-    ['Shamasaya', 'Ten worlds in. Is it still Hiro collecting the rings?', '#ffd36b', 'shamasaya']
-  ];
-  const tex = i => `url(../assets/media/world-texture-${String(i + 2).padStart(2, '0')}.jpg)`;
-  const dial = $('#dial'), orbsEl = $('#dialOrbs'), planet = $('#dialPlanet');
-  let wi = 0, wRot = 0, wHover = false, wVis = false, wShown = reduce;
-  const orbs = WORLDS.map(([n, , glow], i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'orb'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', `World ${i + 1}: ${n}`);
-    b.style.setProperty('--a', i * 36 + 'deg'); b.style.setProperty('--glow', glow); b.style.setProperty('--tex', tex(i));
-    b.innerHTML = `<span class="orb__p"></span><span class="orb__n">${String(i + 1).padStart(2, '0')}</span>`;
-    b.addEventListener('click', () => worldGo(i));
-    orbsEl.appendChild(b);
-    return b;
-  });
-  const worldGo = (i, instant) => {
-    // turn the shortest way so the chosen world comes to the top
-    let d = ((i - wi) % 10 + 10) % 10; if (d > 5) d -= 10;
-    wi = i; wRot -= d * 36;
-    dial.style.setProperty('--rot', wRot + 'deg');
-    const [n, t, glow, slug] = WORLDS[i];
-    dial.style.setProperty('--glow', glow); $('#s5').style.setProperty('--glow', glow);
-    orbs.forEach((o, k) => { o.classList.toggle('is-on', k === i); o.setAttribute('aria-selected', k === i); });
-    const fill = () => {
-      planet.style.setProperty('--tex', tex(i));
-      $('#wN').textContent = `World ${String(i + 1).padStart(2, '0')} of 10`; $('#wName').textContent = n; $('#wText').textContent = t;
-      $('#wLink').href = slug ? `https://hiroquest.com/worlds/${slug}` : 'https://hiroquest.com/cards';
-      $('#wLink').textContent = slug ? `Explore ${n}` : 'See the cards from this world';
-    };
-    if (instant || reduce) { fill(); return; }
-    gsap.timeline().to(['#dialPlanet', '#wDetail'], { autoAlpha: 0, scale: .92, duration: .2, ease: 'power2.in' }).add(fill)
-      .to('#dialPlanet', { autoAlpha: 1, scale: 1, duration: .6, ease: 'back.out(1.6)' })
-      .to('#wDetail', { autoAlpha: 1, scale: 1, duration: .4, ease: 'power2.out' }, '<');
-  };
-  worldGo(0, true);
-  dial.addEventListener('pointerenter', () => { wHover = true; }); dial.addEventListener('pointerleave', () => { wHover = false; });
-  ScrollTrigger.create({ trigger: '#s5', start: 'top bottom', end: 'bottom top', onToggle: s => { wVis = s.isActive; } });
-  if (!reduce) setInterval(() => { if (wShown && wVis && !wHover) worldGo((wi + 1) % 10); }, 4200);
-
   /* ---------- the crew: a clean grid of flip cards ---------- */
   const CREW = [
     ['Hiro', 'hiro', 'A genetically engineered hero, created to save humanity by collecting ten magical rings.'],
@@ -247,7 +175,7 @@ window.HQ_SCENES = () => {
   const flowPose = (i, a) => {
     const N = crewCards.length, d = ((i - a + N + N / 2) % N) - N / 2, ad = Math.abs(d), sg = Math.sign(d);
     const cw = crewCards[0].offsetWidth || 300;
-    const k = small() ? [.22, .5] : [.34, .28];
+    const k = small() ? [.22, .5] : [.4, .34];
     return { x: d * cw * k[0] + sg * cw * k[1], y: ad * 10, z: -ad * 170, rotationY: -sg * Math.min(60, 26 + ad * 8), scale: ad ? .86 - ad * .05 : 1,
       autoAlpha: ad >= 4 ? 0 : 1, filter: `brightness(${ad ? .55 - ad * .06 : 1}) saturate(${ad ? .8 : 1})`, zIndex: 20 - ad };
   };
@@ -343,13 +271,14 @@ window.HQ_SCENES = () => {
     el.addEventListener('pointerleave', () => { inn.style.transform = ''; el.classList.remove('is-hover'); });
     return el;
   });
-  const step = () => (mcards[0].getBoundingClientRect().width + 28) * (small() ? 1 : 2);
+  const step = () => rail.clientWidth;
+  const bar = () => { const max = rail.scrollWidth - rail.clientWidth; $('#shelfBar').style.width = (rail.clientWidth / rail.scrollWidth * 100) + '%'; $('#shelfBar').style.transform = `translateX(${max ? rail.scrollLeft / max * (rail.scrollWidth / rail.clientWidth - 1) * 100 : 0}%)`; };
+  rail.addEventListener('scroll', bar, { passive: true }); addEventListener('resize', bar); bar();
   $('#shelfPrev').addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
   $('#shelfNext').addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
   $('#news').addEventListener('submit', e => { e.preventDefault(); $('#newsMsg').textContent = 'Thanks! In the build this joins the HiROQUEST mailing list.'; e.target.reset(); });
 
   /* ambient particle layers */
-  const flies = particles($('.foot .flies'), { n: 40, r: [1, 2.2], color: '#d8ff7a', glow: true, blink: true });
 
   /* ---------- layout ---------- */
   const pl = {};
@@ -399,8 +328,7 @@ window.HQ_SCENES = () => {
 
   // Double Helix: the packs fan out behind the box, the numbers count up
   reveal('#dh', tl => {
-    tl.from('.dh__word span', { yPercent: 100, autoAlpha: 0, duration: 1, stagger: .12, ease: 'power4.out' }, 0)
-      .from('#boxTile', { y: 120, rotationX: 30, scale: .7, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.3)' }, .1)
+    tl.from('#boxTile', { y: 120, rotationX: 30, scale: .7, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.3)' }, .1)
       .from(packs, { rotation: 0, y: 60, autoAlpha: 0, duration: .9, stagger: { each: .04, from: 'center' }, ease: 'back.out(1.6)' }, .5)
       .from('.opt', { y: 40, autoAlpha: 0, duration: .6, stagger: .08, ease: 'power3.out' }, .5);
     $$('.dh__stats dt').forEach(dt => { const o = { v: 0 }, to = +dt.dataset.to; tl.to(o, { v: to, duration: 1.4, ease: 'power2.out', onUpdate: () => { dt.textContent = Math.round(o.v).toLocaleString('en-US') + (dt.hasAttribute('data-plus') ? '+' : ''); } }, .4); });
@@ -434,14 +362,22 @@ window.HQ_SCENES = () => {
       .to(bounty, { v: 273011, duration: 2, ease: 'power3.out', onUpdate: () => { $('#bountyN').textContent = Math.round(bounty.v).toLocaleString('en-US'); } }, .1);
   }, 'top 65%');
 
-  // Ten worlds: the ring of planets turns in, then the dial takes over
-  reveal('#s5', tl => {
-    textIn(tl, '.worlds__copy > *', 0);
-    tl.from('.dial__ring', { scale: .5, rotation: -90, autoAlpha: 0, duration: 1.2, ease: 'power3.out' }, 0)
-      .from('.orb', { scale: 0, autoAlpha: 0, duration: .6, stagger: .06, ease: 'back.out(2.2)' }, .3)
-      .from('#dialPlanet', { scale: .3, rotation: -60, autoAlpha: 0, duration: 1.2, ease: 'back.out(1.4)' }, .4)
-      .add(() => { wShown = true; });
-  });
+  // Ten worlds: scrolling down flies sideways past every world, the counter says which one
+  const wTrack = $('.wsec__track'), wCount = $('.wsec__count b'), wWorlds = $$('.wsec .world');
+  if (reduce) { /* plain swipeable row */ }
+  else if (!small()) {
+    const wDist = () => wTrack.scrollWidth - innerWidth;
+    const wTween = gsap.to(wTrack, { x: () => -wDist(), ease: 'none', scrollTrigger: { trigger: '#s5', start: 'top top', end: () => '+=' + wDist(), scrub: 1, pin: '.wsec__pin', invalidateOnRefresh: true } });
+    gsap.to('.wsec__sky', { xPercent: -8, ease: 'none', scrollTrigger: { trigger: '#s5', start: 'top top', end: () => '+=' + wDist(), scrub: true } });
+    wWorlds.forEach(w => {
+      gsap.fromTo($('.planet', w), { scale: .55, rotate: -25, filter: 'brightness(.4)' }, { scale: 1, rotate: 0, filter: 'brightness(1)', ease: 'none', scrollTrigger: { trigger: w, containerAnimation: wTween, start: 'left 105%', end: 'left 45%', scrub: true } });
+      gsap.from($('.world__meta', w), { y: 48, opacity: 0, ease: 'none', scrollTrigger: { trigger: w, containerAnimation: wTween, start: 'left 85%', end: 'left 55%', scrub: true } });
+      ScrollTrigger.create({ trigger: w, containerAnimation: wTween, start: 'left 60%', end: 'right 60%', onToggle: st => { if (st.isActive) wCount.textContent = $('.world__n', w).textContent; } });
+    });
+    ScrollTrigger.sort();
+  } else {
+    wTrack.addEventListener('scroll', () => { const i = Math.round(wTrack.scrollLeft / (wWorlds[1].offsetLeft - wWorlds[0].offsetLeft)); wCount.textContent = String(Math.min(10, i)).padStart(2, '0'); }, { passive: true });
+  }
 
   // Genesis: the case tips into place, partners pop in
   reveal('#genesis', tl => {
@@ -457,9 +393,21 @@ window.HQ_SCENES = () => {
   });
 
   // Finale
-  reveal('#foot', tl => {
-    tl.from('.finale .hiro', { x: -60, autoAlpha: 0, duration: .8, ease: 'power3.out' }, 0);
-    textIn(tl, '.finale__copy > *', .1);
+  // Finale: Hiro flies in out of the distance as the footer arrives, the cards burst out from behind him
+  const fin = $('#fin'), finCards = $$('.fin__card');
+  const toCentre = (el, axis) => axis === 'x' ? fin.offsetWidth / 2 - (el.offsetLeft + el.offsetWidth / 2) : fin.offsetHeight * .55 - (el.offsetTop + el.offsetHeight / 2);
+  const finTl = gsap.timeline({ defaults: { ease: 'none' } });
+  finTl.fromTo('.fin__row--1 > span', { yPercent: 110 }, { yPercent: 0, duration: .3, ease: 'power3.out' }, .02)
+    .fromTo('.fin__row--2 > span', { yPercent: 110 }, { yPercent: 0, duration: .3, ease: 'power3.out' }, .1)
+    .fromTo('.fin__halo', { scale: .15, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .5, ease: 'power2.out' }, .15)
+    .fromTo('.fin__hiro', { scale: .08, yPercent: -38, rotation: -14, autoAlpha: 0, filter: 'blur(8px)' },
+      { scale: 1.06, yPercent: 0, rotation: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .62, ease: 'power3.in' }, .12)
+    .to('.fin__hiro', { scale: 1, duration: .14, ease: 'power2.out' }, .74);
+  finCards.forEach((c, i) => {
+    finTl.fromTo(c, { x: () => toCentre(c, 'x'), y: () => toCentre(c, 'y'), scale: .15, rotation: 0, rotationY: 0, autoAlpha: 0 },
+      { x: 0, y: 0, scale: 1, rotation: [-12, 14, 8][i], rotationY: [16, -18, 10][i], autoAlpha: 1, duration: .34, ease: 'back.out(1.4)', immediateRender: false }, .66 + i * .05);
   });
-  ScrollTrigger.create({ trigger: '#foot', start: 'top bottom', end: 'bottom top', onToggle: s => s.isActive ? flies.start() : flies.stop() });
+  finTl.fromTo('.fin__foot > *', { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .2, stagger: .05, ease: 'power2.out' }, .82);
+  if (reduce) finTl.progress(1);
+  else ScrollTrigger.create({ trigger: fin, start: 'top 90%', end: 'top top', scrub: .7, animation: finTl, invalidateOnRefresh: true });
 };

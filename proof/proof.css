@@ -219,3 +219,4 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.015em;margi
 /* seamless hand-off from the opening to the pack scene */
 .s1fade{pointer-events:none;z-index:6;opacity:0;background:linear-gradient(180deg,transparent 0%,rgba(47,99,201,.55) 45%,#2f63c9 85%)}
 .s2fade{pointer-events:none;background:linear-gradient(180deg,#2f63c9 0%,rgba(47,99,201,.85) 14%,rgba(47,99,201,0) 42%)}
+.fan .card{transition:translate .45s cubic-bezier(.2,.7,.1,1)}
