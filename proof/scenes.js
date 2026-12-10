@@ -357,7 +357,7 @@ window.HQ_SCENES = () => {
   const bounty = { v: 0 };
   reveal('#s8', tl => {
     textIn(tl, '.bounty__head > div > *, .bounty__side > *', 0);
-    tl.from(posters, { y: 120, rotationX: -40, autoAlpha: 0, duration: .9, stagger: .09, ease: 'back.out(1.4)' }, .3)
+    tl.from(posters, { y: 90, scale: .35, rotation: i => [-10, 8, -6, 9, -8, 6][i % 6], autoAlpha: 0, duration: .8, stagger: .1, ease: 'back.out(2.2)' }, .3)
       .from('.bcard__price', { scale: .4, autoAlpha: 0, duration: .5, stagger: .09, ease: 'back.out(2.4)' }, .8)
       .to(bounty, { v: 273011, duration: 2, ease: 'power3.out', onUpdate: () => { $('#bountyN').textContent = Math.round(bounty.v).toLocaleString('en-US'); } }, .1);
   }, 'top 65%');
@@ -396,18 +396,45 @@ window.HQ_SCENES = () => {
   // Finale: Hiro flies in out of the distance as the footer arrives, the cards burst out from behind him
   const fin = $('#fin'), finCards = $$('.fin__card');
   const toCentre = (el, axis) => axis === 'x' ? fin.offsetWidth / 2 - (el.offsetLeft + el.offsetWidth / 2) : fin.offsetHeight * .55 - (el.offsetTop + el.offsetHeight / 2);
-  const finTl = gsap.timeline({ defaults: { ease: 'none' } });
-  finTl.fromTo('.fin__row--1 > span', { yPercent: 110 }, { yPercent: 0, duration: .3, ease: 'power3.out' }, .02)
-    .fromTo('.fin__row--2 > span', { yPercent: 110 }, { yPercent: 0, duration: .3, ease: 'power3.out' }, .1)
-    .fromTo('.fin__halo', { scale: .15, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .5, ease: 'power2.out' }, .15)
-    .fromTo('.fin__hiro', { scale: .08, yPercent: -38, rotation: -14, autoAlpha: 0, filter: 'blur(8px)' },
-      { scale: 1.06, yPercent: 0, rotation: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .62, ease: 'power3.in' }, .12)
-    .to('.fin__hiro', { scale: 1, duration: .14, ease: 'power2.out' }, .74);
-  finCards.forEach((c, i) => {
-    finTl.fromTo(c, { x: () => toCentre(c, 'x'), y: () => toCentre(c, 'y'), scale: .15, rotation: 0, rotationY: 0, autoAlpha: 0 },
-      { x: 0, y: 0, scale: 1, rotation: [-12, 14, 8][i], rotationY: [16, -18, 10][i], autoAlpha: 1, duration: .34, ease: 'back.out(1.4)', immediateRender: false }, .66 + i * .05);
+  // a played sequence, not scrubbed: Hiro streaks in from deep space top right, swoops across,
+  // punches into frame with a flash and shockwave, then the cards burst out from behind him
+  const finHiro = $('.fin__hiro'), ghosts = $$('.fin__ghost');
+  const flight = () => {
+    const W = innerWidth, H = innerHeight;
+    return [
+      { x: W * .42, y: -H * .62, scale: .03, rotation: -32, autoAlpha: 0, duration: 0 },
+      { x: W * .3, y: -H * .5, scale: .08, rotation: -26, autoAlpha: 1, duration: .25, ease: 'none' },
+      { x: -W * .16, y: -H * .28, scale: .34, rotation: 14, duration: .6, ease: 'sine.inOut' },
+      { x: 0, y: 0, scale: 1.1, rotation: -2, duration: .45, ease: 'power3.in' },
+      { scale: 1, rotation: 0, duration: .7, ease: 'elastic.out(1,.55)' }
+    ];
+  };
+  const finTl = gsap.timeline({ paused: true });
+  finTl.fromTo('.fin__row--1 > span', { yPercent: 110 }, { yPercent: 0, duration: .8, ease: 'power4.out' }, 0)
+    .fromTo('.fin__row--2 > span', { yPercent: 110 }, { yPercent: 0, duration: .8, ease: 'power4.out' }, .12)
+    .fromTo('.fin__lines', { autoAlpha: 0, scale: 1.6 }, { autoAlpha: .55, scale: 1, duration: .9, ease: 'power2.in' }, .35)
+    .to('.fin__lines', { autoAlpha: 0, scale: .7, duration: .5, ease: 'power2.out' }, 1.65)
+    .set(finHiro, { filter: 'blur(3px)' }, .3)
+    .to(finHiro, { keyframes: flight(), filter: 'blur(0px)' }, .3)
+    .set(finHiro, { filter: 'blur(0px)' }, 1.6);
+  ghosts.forEach((g, i) => {
+    finTl.to(g, { keyframes: flight(), filter: 'blur(4px)' }, .3 + (i + 1) * .07)
+      .set(g, { opacity: [.4, .2][i] }, .56 + (i + 1) * .07)
+      .to(g, { opacity: 0, duration: .25 }, 1.62 + i * .04);
   });
-  finTl.fromTo('.fin__foot > *', { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .2, stagger: .05, ease: 'power2.out' }, .82);
-  if (reduce) finTl.progress(1);
-  else ScrollTrigger.create({ trigger: fin, start: 'top 90%', end: 'top top', scrub: .7, animation: finTl, invalidateOnRefresh: true });
+  finTl.fromTo('.fin__flash', { autoAlpha: 0 }, { autoAlpha: .85, duration: .07, ease: 'none' }, 1.58)
+    .to('.fin__flash', { autoAlpha: 0, duration: .6, ease: 'power2.out' }, 1.65)
+    .fromTo('.fin__wave', { scale: .2, autoAlpha: .9 }, { scale: 2.6, autoAlpha: 0, duration: 1.1, ease: 'expo.out', immediateRender: false }, 1.6)
+    .fromTo('.fin__halo', { scale: .3, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1, ease: 'expo.out' }, 1.6)
+    .to('.fin__sky, .fin__type', { keyframes: { x: [0, -14, 11, -7, 4, 0], y: [0, 8, -6, 4, -2, 0] }, duration: .45, ease: 'none' }, 1.6);
+  finCards.forEach((c, i) => {
+    finTl.fromTo(c, { x: () => toCentre(c, 'x'), y: () => toCentre(c, 'y'), scale: .1, rotation: 0, rotationY: 0, autoAlpha: 0 },
+      { x: 0, y: 0, scale: 1, rotation: [-12, 14, 8][i], rotationY: [16, -18, 10][i], autoAlpha: 1, duration: .9, ease: 'back.out(1.7)' }, 1.68 + i * .08);
+  });
+  finTl.fromTo('.fin__foot > *', { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, stagger: .1, ease: 'power3.out' }, 2.05);
+  if (reduce) { finTl.progress(1); gsap.set('.fin__ghost, .fin__lines, .fin__flash, .fin__wave', { autoAlpha: 0 }); }
+  else {
+    finTl.progress(1).progress(0);
+    ScrollTrigger.create({ trigger: fin, start: 'top 55%', onEnter: () => finTl.restart(), onLeaveBack: () => finTl.pause(0) });
+  }
 };

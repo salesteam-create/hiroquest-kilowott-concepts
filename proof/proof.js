@@ -189,8 +189,9 @@
   /* fan geometry: final resting place of each card */
   const fanPose = () => {
     const sm = small();
-    const cw = sm ? Math.min(innerWidth * .27, 130) : Math.min(innerWidth * .13, 230);
-    const cl = $('#s2copy').getBoundingClientRect().left, cx = sm ? 0 : (cl > innerWidth * .4 ? cl / 2 - innerWidth / 2 : -innerWidth * .04), cy = sm ? -innerHeight * .16 : innerHeight * .02;
+    const cw = sm ? Math.min(innerWidth * .27, 130) : Math.min(innerWidth * .12, innerHeight * .2, 220);
+    // centred in the frame; the copy sits centred underneath
+    const cx = 0, cy = sm ? -innerHeight * .16 : -innerHeight * .16;
     allCards.forEach(c => c.style.setProperty('--cw', cw + 'px'));
     // three cards each side of the big one, each stepping out far enough to show itself
     const n = fanCards.length, left = Math.ceil(n / 2);
@@ -339,6 +340,7 @@
     tl2.to(cv2, { x: () => small() ? 0 : -innerWidth * .36, y: () => small() ? innerHeight * .2 : 0, scale: small() ? .55 : .62, duration: .2, ease: 'power2.inOut' }, .48)
       .to(cv2, { autoAlpha: 0, yPercent: 25, duration: .12, ease: 'power2.in' }, .56)
       .to('#s2copy', { autoAlpha: 1, duration: .1 }, .68)
+      .call(() => { if (!small()) hideSub(); }, null, .66)
       .from('#s2copy > *', { y: 30, autoAlpha: 0, stagger: .015, duration: .08, ease: 'power2.out' }, .68)
       .to('.fan', { y: -30, duration: .2 }, .8);
     const st2t = ScrollTrigger.create({ trigger: '.s2', start: 'top top', end: '+=200%', pin: true, scrub: reduce ? true : .6, animation: tl2,
