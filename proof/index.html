@@ -50,6 +50,7 @@
     <div class="layer land" data-depth="0.25"><img src="img/land.webp" alt=""><div class="mist"></div></div>
     <canvas class="layer dust" id="dust" aria-hidden="true"></canvas>
     <div class="layer cliffwrap" data-depth="0.6"><img class="cliff" id="cliff" src="img/cliff.webp" alt=""></div>
+    <div class="layer s1fade" aria-hidden="true"></div>
     <canvas class="hiro hiro--s1" id="hiro1" width="10" height="10" role="img" aria-label="Hiro standing on the cliff at sunrise, his cape moving in the wind"></canvas>
     <div class="s1__copy" id="s1copy">
       <p class="eyebrow"><i></i>Double Helix · Presale now open</p>
@@ -69,6 +70,7 @@
 <section class="s2" id="s2" data-n="02" data-name="Rip a pack" aria-label="Rip a pack">
   <div class="s2__stage">
     <div class="layer s2sky"><div class="rays"></div></div>
+    <div class="layer s2fade" aria-hidden="true"></div>
     <div class="layer clouds clouds--s2" aria-hidden="true"><img class="cloud c4" src="img/cloud2.webp" alt=""><img class="cloud c5" src="img/cloud1.webp" alt=""></div>
     <canvas class="hiro hiro--s2" id="hiro2" width="10" height="10" role="img" aria-label="Hiro tears open a Double Helix card pack"></canvas>
     <div class="flash" id="flash"></div>
@@ -116,27 +118,6 @@
   </div>
 </section>
 
-<!-- 04 HIRO AND HYRO · story scene, scroll driven -->
-<section class="sc st s4" id="s4" data-name="Hiro and Hyro" data-line="duality" aria-label="Hiro and Hyro">
-  <div class="sc__stage">
-    <div class="layer bgimg" data-depth=".15"><img src="img/lake.webp" alt="" loading="lazy"></div>
-    <div class="layer s4mist"></div>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ripple" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.09" numOctaves="2" seed="3"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-    <div class="water" id="water" aria-hidden="true"><canvas class="hyro" data-clip="ykneel" data-loop width="10" height="10"></canvas></div>
-    <div class="bank" aria-hidden="true"><img src="img/grass.webp" alt="" loading="lazy"></div>
-    <canvas class="hiro" data-clip="kneel" data-scrub width="10" height="10" role="img" aria-label="Hiro kneels at the lake and touches the water. His reflection is Hyro."></canvas>
-    <div class="sc__copy s4copy">
-      <p class="eyebrow"><i></i>The story</p>
-      <h2>He looks like Hiro.<br>He isn't Hiro.</h2>
-      <p class="lead">Hiro was made in a lab to save humanity. Every ring he takes costs him a little more of himself, and Hyro grows stronger.</p>
-      <div class="chips">
-        <a class="chip" href="https://hiroquest.com/story"><img src="cards/hiro.webp" alt="" loading="lazy">Read the story</a>
-        <a class="chip" href="https://hiroquest.com/product/hiroquest-book-1-genesis-amp-double-helix-manga-version"><img src="img/p-manga.webp" alt="" loading="lazy">Manga Book 1</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- 05 THE CARDS · plain product section -->
 <section class="pl pl--dark cardsec" id="cards" data-name="The cards" aria-label="The cards">
   <div class="pl__in">
@@ -145,22 +126,28 @@
       <h2>Every face is a card.</h2>
       <p class="lead">Base, chrome and numbered parallels of the whole crew, in every Double Helix box. Tap a card to flip it.</p>
     </header>
-    <div class="crew" id="crew"></div>
-    <div class="chasebox">
-      <div class="chasebox__copy">
+    <div class="flow" id="crew" tabindex="0" aria-roledescription="carousel" aria-label="Character cards. Use the arrow keys to browse.">
+      <div class="flow__stage" id="flowStage"></div>
+      <div class="flow__info">
+        <p class="flow__n" id="flowN">01 / 08</p>
+        <h3 id="flowName">Hiro</h3>
+        <p id="flowBio" aria-live="polite"></p>
+        <div class="flow__nav"><button type="button" class="rnd" id="flowPrev" aria-label="Previous card">←</button><button type="button" class="rnd" id="flowNext" aria-label="Next card">→</button><span>Tap the big card to flip it</span></div>
+      </div>
+    </div>
+    <div class="chase2">
+      <div class="chase2__stage">
+        <div class="chase2__glow" id="chaseGlow"></div>
+        <div class="card chase2__card is-live" id="chaseCard" tabindex="0"><div class="card__float"><div class="card__in"><img class="card__base" id="chaseImg" src="cards/p-gold.webp" alt="Steve Aoki 1 of 1 card" draggable="false"><div class="card__foil"></div><div class="card__glare"></div></div></div></div>
+        <p class="chase2__tag" id="chaseTag">Only one exists</p>
+      </div>
+      <div class="chase2__copy">
         <p class="eyebrow"><i></i>The chase</p>
         <h3>Only one exists in the whole world.</h3>
-        <table class="odds"><caption>Odds per pack</caption>
-          <tr><td>Steve Aoki 1 of 1</td><td>1 in 120,000</td></tr>
-          <tr><td>Founder's Words</td><td>1 in 480</td></tr>
-          <tr><td>Gold or Black 1/1</td><td>1 in 273</td></tr>
-          <tr><td>Autograph</td><td>1 in 258</td></tr>
-          <tr><td>Red /5</td><td>1 in 110</td></tr>
-          <tr><td>Purple /10</td><td>1 in 55</td></tr>
-        </table>
+        <div class="rarity" id="rarity" role="tablist" aria-label="Chase parallels"></div>
+        <p class="note">Also in packs: Founder's Words 1 in 480, autographs 1 in 258, Red /5 1 in 110, plus 10 hand-painted Alec Monopoly cards.</p>
         <div class="ctas"><button class="btn btn--pink" type="button" data-add="box">Start the chase · $180</button><a class="btn btn--ghost" href="https://hiroquest.com/cards">Card gallery</a></div>
       </div>
-      <div class="peds" id="peds"></div>
     </div>
   </div>
 </section>
@@ -238,24 +225,8 @@
       </div>
       <p class="lead">Hoodies and tees come with a promo card. Plus the vinyl clock and the mystery magnet. <a href="https://hiroquest.com/products">Shop all merch →</a></p>
     </header>
-    <div class="rail" id="rail"></div>
-  </div>
-</section>
-
-<!-- 10 SOUND · story scene, no scroll animation -->
-<section class="sc st still s9" id="s9" data-name="Sound" data-line="music" aria-label="Sound">
-  <div class="sc__stage">
-    <div class="layer bgimg" data-depth=".12"><img src="img/roof.webp" alt="" loading="lazy"></div>
-    <div class="layer citylights" id="lights" aria-hidden="true"></div>
-    <div class="layer dusk" id="dusk"></div>
-    <div class="layer birds" aria-hidden="true"><svg viewBox="0 0 40 12"><path d="M0 6q5-6 10 0q5-6 10 0" fill="none" stroke="#2a1530" stroke-width="1.6"/></svg><svg viewBox="0 0 40 12"><path d="M0 6q5-6 10 0q5-6 10 0" fill="none" stroke="#2a1530" stroke-width="1.6"/></svg><svg viewBox="0 0 40 12"><path d="M0 6q5-6 10 0q5-6 10 0" fill="none" stroke="#2a1530" stroke-width="1.6"/></svg></div>
-    <canvas class="hiro" data-clip="music" data-loop width="10" height="10" role="img" aria-label="Hiro nods to the music with headphones on"></canvas>
-    <div class="sc__copy s9copy">
-      <p class="eyebrow"><i></i>Music by Steve Aoki</p>
-      <h2>Turn it up.</h2>
-      <p class="lead">The music runs through the whole multiverse. Press play and watch the city light up.</p>
-      <button class="btn btn--ghost" type="button" id="playBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play the trailer track</span></button>
-    </div>
+    <div class="shelf" id="rail" aria-label="Merch"></div>
+    <div class="shelf__nav"><button type="button" class="rnd rnd--dark" id="shelfPrev" aria-label="Scroll merch left">←</button><button type="button" class="rnd rnd--dark" id="shelfNext" aria-label="Scroll merch right">→</button></div>
   </div>
 </section>
 

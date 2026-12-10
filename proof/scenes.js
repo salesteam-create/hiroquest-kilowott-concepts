@@ -7,12 +7,10 @@ window.HQ_SCENES = () => {
   /* ---------- lines, products ---------- */
   Object.assign(LINES, {
     helix: ['Double Helix er her. Sikre deg ditt eksemplar før det er borte!', "Double Helix is here. Grab your copy before it's gone!"],
-    duality: ['Hyro… Han ser ut som meg. Men han er ikke meg.', "Hyro… He looks like me. But he isn't me."],
     worlds: ['Hold deg fast! Neste verden, her kommer vi!', 'Hold on tight! Next world, here we come!'],
     cast: ['Venner og fiender. Velg med omhu.', 'Friends and foes. Choose wisely.'],
     chase: ['Bare én av disse finnes i hele verden.', 'Only one of these exists in the whole world.'],
     bounty: ['Et nytt oppdrag venter. Tør du?', 'A new quest awaits. Do you dare?'],
-    music: ['Skru opp lyden! Dette er kampsangen min.', 'Turn it up! This is my battle anthem.'],
     genesis: ['Det var her alt begynte.', 'This is where it all began.'],
     finale: ['Takk for at du ble med. Eventyret fortsetter. Ha det!', 'Thanks for joining. The quest continues. See you!']
   });
@@ -182,35 +180,74 @@ window.HQ_SCENES = () => {
     ['Morgana Grimfeather', 'morgana', 'As beautiful as she is dangerous. What is she afraid of?'],
     ['Kong', 'kong', 'Once an ape, now a mutated experiment from Diasos.']
   ];
-  const crewEl = $('#crew');
-  const crewCards = CREW.map(([n, k, d]) => {
+  const crewEl = $('#flowStage');
+  const crewCards = CREW.map(([n, k, d], i) => {
     const el = document.createElement('div');
-    el.className = 'card crewcard is-live'; el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', `${n}. Flip the card`);
-    el.innerHTML = cardHTML(`cards/${k}.webp`, `cards/${k}-pop.webp`, n).replace('<div class="card__glare"></div></div>', `<div class="card__glare"></div><div class="card__back"><b>${n}</b><p>${d}</p><small>In Double Helix packs</small></div></div>`) + `<span class="card__name">${n}</span>`;
-    const flip = () => el.classList.toggle('is-flipped');
-    el.addEventListener('click', flip); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+    el.className = 'card crewcard is-live'; el.tabIndex = -1; el.setAttribute('aria-label', n);
+    el.innerHTML = cardHTML(`cards/${k}.webp`, `cards/${k}-pop.webp`, n).replace('<div class="card__glare"></div></div>', `<div class="card__glare"></div><div class="card__back"><b>${n}</b><p>${d}</p><small>In Double Helix packs</small></div></div>`);
     crewEl.appendChild(el); tiltCard(el);
     return el;
   });
+  // a 3D carousel: one big card in front, the rest fanned out behind it
+  let fa = 0, flowShown = reduce, flowHover = false, dragX = null, dragged = false;
+  const flowPose = (i, a) => {
+    const N = crewCards.length, d = ((i - a + N + N / 2) % N) - N / 2, ad = Math.abs(d), sg = Math.sign(d);
+    const cw = crewCards[0].offsetWidth || 300;
+    const k = small() ? [.22, .5] : [.34, .28];
+    return { x: d * cw * k[0] + sg * cw * k[1], y: ad * 10, z: -ad * 170, rotationY: -sg * Math.min(60, 26 + ad * 8), scale: ad ? .86 - ad * .05 : 1,
+      autoAlpha: ad >= 4 ? 0 : 1, filter: `brightness(${ad ? .55 - ad * .06 : 1}) saturate(${ad ? .8 : 1})`, zIndex: 20 - ad };
+  };
+  const flowGo = (a, instant) => {
+    fa = (a + crewCards.length) % crewCards.length;
+    crewCards.forEach((c, i) => { const p = flowPose(i, fa); c.classList.toggle('is-front', i === fa); if (i !== fa) c.classList.remove('is-flipped'); gsap.to(c, { ...p, rotationY: p.rotationY, duration: instant ? 0 : .8, ease: 'power3.out', overwrite: 'auto' }); });
+    const [n, , d] = CREW[fa];
+    if (!instant) gsap.fromTo('.flow__info > :not(.flow__nav)', { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .45, stagger: .05, ease: 'power2.out', overwrite: true });
+    $('#flowN').textContent = `${String(fa + 1).padStart(2, '0')} / 0${crewCards.length}`; $('#flowName').textContent = n; $('#flowBio').textContent = d;
+  };
+  crewCards.forEach((c, i) => c.addEventListener('click', () => { if (dragged) return; i === fa ? c.classList.toggle('is-flipped') : flowGo(i); }));
+  $('#flowPrev').addEventListener('click', () => flowGo(fa - 1));
+  $('#flowNext').addEventListener('click', () => flowGo(fa + 1));
+  const flowBox = $('#crew');
+  flowBox.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') flowGo(fa - 1); if (e.key === 'ArrowRight') flowGo(fa + 1); if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); crewCards[fa].classList.toggle('is-flipped'); } });
+  crewEl.addEventListener('pointerdown', e => { dragX = e.clientX; dragged = false; });
+  addEventListener('pointerup', e => { if (dragX === null) return; const dx = e.clientX - dragX; dragX = null; if (Math.abs(dx) > 40) { dragged = true; flowGo(fa + (dx < 0 ? 1 : -1)); setTimeout(() => { dragged = false; }, 50); } });
+  flowBox.addEventListener('pointerenter', () => { flowHover = true; }); flowBox.addEventListener('pointerleave', () => { flowHover = false; });
+  let flowVis = false;
+  ScrollTrigger.create({ trigger: flowBox, start: 'top bottom', end: 'bottom top', onToggle: s => { flowVis = s.isActive; } });
+  if (!reduce) setInterval(() => { if (flowShown && flowVis && !flowHover && !crewCards[fa].classList.contains('is-flipped') && document.activeElement !== flowBox) flowGo(fa + 1); }, 3800);
+  if (reduce) flowGo(0, true); else gsap.set(crewCards, { x: 0, y: 140, z: -500, rotationY: 180, autoAlpha: 0 });
+  addEventListener('resize', () => { if (flowShown) flowGo(fa, true); });
 
-  /* ---------- the chase: the rarest cards in a row, the 1 of 1 in the middle ---------- */
-  const CHASE = [
-    ['cards/p-orange.webp', 'Orange /25', '1 in 22 packs'],
-    ['cards/p-purple.webp', 'Purple /10', '1 in 55 packs'],
-    ['cards/p-gold.webp', 'Steve Aoki 1 of 1', '1 in 120,000 packs'],
-    ['cards/p-black.webp', 'Black 1/1', '1 in 273 packs'],
-    ['cards/hyro.webp', 'Autographs', '1 in 258 packs']
+  /* ---------- the chase: one huge card, every rarity a click away ---------- */
+  const RAR = [
+    ['Steve Aoki 1 of 1', '1 in 120,000 packs', 'cards/p-gold.webp', '#ffc23a', 'Only one exists'],
+    ['Black 1/1', '1 in 273 packs', 'cards/p-black.webp', '#a99bff', 'One of one'],
+    ['Purple /10', '1 in 55 packs', 'cards/p-purple.webp', '#c264ff', 'Numbered to 10'],
+    ['Orange /25', '1 in 22 packs', 'cards/p-orange.webp', '#ff8a3d', 'Numbered to 25']
   ];
-  const peds = $('#peds');
-  const chaseCards = CHASE.map(([img, n, odds], i) => {
-    const ped = document.createElement('div'); ped.className = 'ped' + (i === 2 ? ' ped--top' : '');
-    const el = document.createElement('div');
-    el.className = 'card chase is-live'; el.tabIndex = 0;
-    el.innerHTML = cardHTML(img, null, n);
-    ped.innerHTML = `<span class="ped__glow"></span><b>${n}</b><small>${odds}</small>`;
-    ped.prepend(el); peds.appendChild(ped); tiltCard(el);
-    return ped;
+  const rarEl = $('#rarity'), chaseCard = $('#chaseCard');
+  let ra = 0, chaseHover = false, chaseVis = false, chaseShown = reduce;
+  const rows = RAR.map(([n, o, img, c], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'rar'; b.setAttribute('role', 'tab'); b.style.setProperty('--c', c);
+    b.innerHTML = `<i></i><b>${n}</b><span>${o}</span>`;
+    b.addEventListener('click', () => chaseGo(i)); rarEl.appendChild(b);
+    return b;
   });
+  const chaseGo = (i, instant) => {
+    ra = (i + RAR.length) % RAR.length;
+    const [n, , img, c, tag] = RAR[ra];
+    rows.forEach((r, k) => { r.classList.toggle('is-on', k === ra); r.setAttribute('aria-selected', k === ra); });
+    const swap = () => { $('#chaseImg').src = img; $('#chaseImg').alt = n + ' card'; $('#chaseTag').textContent = tag; chaseCard.parentElement.style.setProperty('--c', c); };
+    if (instant || reduce) { swap(); return; }
+    gsap.timeline().to(chaseCard, { rotationY: 90, scale: .92, duration: .22, ease: 'power2.in', overwrite: 'auto' }).add(swap)
+      .fromTo(chaseCard, { rotationY: -90 }, { rotationY: 0, scale: 1, duration: .6, ease: 'back.out(1.7)' });
+  };
+  chaseGo(0, true);
+  tiltCard(chaseCard);
+  $('.chase2').addEventListener('pointerenter', () => { chaseHover = true; }); $('.chase2').addEventListener('pointerleave', () => { chaseHover = false; });
+  ScrollTrigger.create({ trigger: '.chase2', start: 'top bottom', end: 'bottom top', onToggle: s => { chaseVis = s.isActive; } });
+  if (!reduce) setInterval(() => { if (chaseShown && chaseVis && !chaseHover) chaseGo(ra + 1); }, 3200);
 
   /* ---------- bounty posters ---------- */
   const POSTERS = [
@@ -230,35 +267,24 @@ window.HQ_SCENES = () => {
     return el;
   });
 
-  /* ---------- merch grid + music ---------- */
+  /* ---------- merch as big trading cards on a shelf ---------- */
   const rail = $('#rail');
-  Object.entries(MERCH).forEach(([k, m]) => {
-    const el = document.createElement('div');
-    el.className = 'merch ptile';
-    el.innerHTML = `<div class="ptile__in"><img src="${m.img}" alt="${m.name}" loading="lazy"><div class="ptile__glare"></div></div><div class="merch__row"><span><b>${m.name}</b><small>${m.note}</small></span><em>$${m.price}</em></div><button type="button" class="merch__add" data-add="${k}" aria-label="Add ${m.name} to cart">Add to cart</button>`;
-    rail.appendChild(el); tiltTile(el);
+  const MC = { 'hoodie-hiro': ['#ffc23a', '#ff2d55', 'Promo card inside'], 'hoodie-hyro': ['#8b5cff', '#ff0088', 'Promo card inside'], 'tee-hiro': ['#ffd36b', '#ff6a2b', 'Metal tee'],
+    'tee-hyro': ['#3ddcff', '#3b5bff', 'Metal tee'], clock: ['#ff5ccf', '#7a1d8f', 'Album edition'], magnet: ['#d4ff3a', '#1d9b5b', 'Mystery pull'] };
+  const mcards = Object.entries(MERCH).map(([k, m], i) => {
+    const [c1, c2, tag] = MC[k] || ['#ff0088', '#3b5bff', ''];
+    const el = document.createElement('article');
+    el.className = 'mcard'; el.style.setProperty('--c1', c1); el.style.setProperty('--c2', c2);
+    el.innerHTML = `<div class="mcard__in"><div class="mcard__top"><span>No. ${String(i + 1).padStart(2, '0')}</span><b>$${m.price}</b></div><div class="mcard__art"><img src="${m.img}" alt="${m.name}" loading="lazy" draggable="false"></div><div class="mcard__plate"><b>${m.name}</b><small>${m.note}</small></div><div class="mcard__foot"><span>${tag}</span><button type="button" class="merch__add" data-add="${k}" aria-label="Add ${m.name} to cart">Add to cart</button></div><div class="mcard__shine"></div></div>`;
+    rail.appendChild(el);
+    const inn = $('.mcard__in', el);
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; inn.style.transform = `rotateY(${(x - .5) * 22}deg) rotateX(${(.5 - y) * 18}deg) translateZ(10px)`; el.style.setProperty('--gx', x * 100 + '%'); el.style.setProperty('--gy', y * 100 + '%'); el.classList.add('is-hover'); });
+    el.addEventListener('pointerleave', () => { inn.style.transform = ''; el.classList.remove('is-hover'); });
+    return el;
   });
-  const lights = $('#lights');
-  for (let i = 0; i < 70; i++) {
-    const d = document.createElement('i');
-    d.style.left = Math.random() * 100 + '%'; d.style.top = 48 + Math.random() * 42 + '%';
-    d.style.setProperty('--c', ['#ffd36b', '#ff5ccf', '#3ddcff', '#ffffff'][i % 4]); d.style.animationDelay = Math.random() * -4 + 's';
-    lights.appendChild(d);
-  }
-  let music = null, an = null, raf9 = 0;
-  const playBtn = $('#playBtn');
-  playBtn.addEventListener('click', () => {
-    if (!music) {
-      music = new Audio('../assets/media/asset-video.mp4'); music.loop = true;
-      try { const ac = new (window.AudioContext || window.webkitAudioContext)(); const src = ac.createMediaElementSource(music); an = ac.createAnalyser(); an.fftSize = 64; src.connect(an); an.connect(ac.destination); music._ac = ac; } catch {}
-    }
-    const on = music.paused;
-    if (on) { music._ac?.resume(); music.play().catch(() => {}); pulse(); } else { music.pause(); cancelAnimationFrame(raf9); lights.style.setProperty('--beat', 0); }
-    playBtn.setAttribute('aria-pressed', on); $('span', playBtn).textContent = on ? 'Pause the trailer track' : 'Play the trailer track';
-  });
-  const buf = new Uint8Array(32);
-  const pulse = () => { if (an) { an.getByteFrequencyData(buf); lights.style.setProperty('--beat', (buf[2] + buf[3]) / 510); } raf9 = requestAnimationFrame(pulse); };
-
+  const step = () => (mcards[0].getBoundingClientRect().width + 28) * (small() ? 1 : 2);
+  $('#shelfPrev').addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+  $('#shelfNext').addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
   $('#news').addEventListener('submit', e => { e.preventDefault(); $('#newsMsg').textContent = 'Thanks! In the build this joins the HiROQUEST mailing list.'; e.target.reset(); });
 
   /* ambient particle layers */
@@ -269,7 +295,7 @@ window.HQ_SCENES = () => {
   const pl = {};
   $$('canvas[data-clip]').forEach(cv => { pl[cv.dataset.clip] = player(cv); });
   const SIZE = { // height of each Hiro clip on screen, as a share of the viewport height
-    kneel: [.44, .3], ykneel: [.44, .3], fly: [.34, .2], point: [.66, .4], music: [.7, .42], wave: [.46, .3]
+    fly: [.34, .2], point: [.66, .4], wave: [.46, .3]
   };
   const layout = () => {
     fitCovers();
@@ -297,20 +323,6 @@ window.HQ_SCENES = () => {
   };
   const scrubClip = (tl, p, at, dur) => { const o = { f: 0 }; tl.to(o, { f: () => p.c.m.n - 1, duration: dur, onUpdate: () => p.draw(Math.round(o.f)) }, at); };
   const copyIn = (tl, sel, at) => tl.from(sel + ' > *', { y: 36, autoAlpha: 0, stagger: .03, duration: .12, ease: 'power2.out' }, at);
-
-  // Hiro and Hyro: Hiro touches the water, the reflection turns into Hyro
-  pin('.s4', 120, tl => {
-    scrubClip(tl, pl.kneel, .02, .55);
-    tl.fromTo('#water .hyro', { autoAlpha: .15, filter: 'saturate(.2) brightness(1.2)' }, { autoAlpha: .9, filter: 'saturate(1) brightness(.95)', duration: .4 }, .3)
-      .to('#ripple feDisplacementMap', { attr: { scale: 22 }, duration: .2 }, .2)
-      .to('#ripple feDisplacementMap', { attr: { scale: 8 }, duration: .3 }, .5);
-    copyIn(tl, '.s4copy', .4);
-  });
-  if (!reduce) gsap.to('#ripple feTurbulence', { attr: { baseFrequency: '0.011 0.12' }, duration: 5, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-  $('#water').closest('.sc__stage').addEventListener('pointermove', e => {
-    if (e.clientY < innerHeight * .55) return;
-    gsap.fromTo('#ripple feDisplacementMap', { attr: { scale: 30 } }, { attr: { scale: 8 }, duration: 1.4, ease: 'power2.out', overwrite: true });
-  });
 
   // Ten worlds: vertical scroll flies the camera sideways past every world
   const trackW = () => track.scrollWidth - innerWidth * .55;
@@ -343,19 +355,23 @@ window.HQ_SCENES = () => {
     textIn(tl, '#buy > *', .1);
   });
 
-  // The cards: the crew deals itself face down, then every card flips over
+  // The cards: the deck fans out from the middle, then the carousel takes over
   reveal('#crew', tl => {
-    tl.fromTo(crewCards, { y: 160, z: -300, rotationY: 180, rotationZ: i => (i % 2 ? 12 : -12), autoAlpha: 0 },
-      { y: 0, z: 0, rotationZ: 0, autoAlpha: 1, duration: .7, stagger: { each: .07, from: 'center' }, ease: 'power3.out' }, 0)
-      .to(crewCards, { rotationY: 0, duration: .8, stagger: { each: .07, from: 'center' }, ease: 'back.out(1.6)' }, .45);
+    tl.add(() => {
+      flowShown = true;
+      crewCards.forEach((c, i) => { const p = flowPose(i, 0); gsap.to(c, { ...p, duration: 1.2, delay: Math.abs(p.zIndex - 20) * .12, ease: 'back.out(1.2)' }); });
+      flowGo(0, true);
+    }, 0);
+    textIn(tl, '.flow__info > *', .3);
   }, 'top 75%');
   reveal('.cardsec .pl__head', tl => textIn(tl, '.cardsec .pl__head > *'), 'top 80%');
-  // The chase: cards rise one by one, the 1 of 1 last with a flash
-  reveal('.chasebox', tl => {
-    [0, 4, 1, 3].forEach((i, k) => tl.from(chaseCards[i], { y: 120, rotationX: -50, autoAlpha: 0, duration: .7, ease: 'power3.out' }, k * .12));
-    tl.from(chaseCards[2], { y: 160, scale: .6, rotationY: 540, autoAlpha: 0, duration: 1.3, ease: 'power3.out' }, .45)
-      .add(() => chaseCards[2].classList.add('is-lit'), 1.4);
-    textIn(tl, '.chasebox__copy > *', 0);
+  // The chase: the big card spins in out of the light
+  reveal('.chase2', tl => {
+    tl.from('.chase2__glow', { scale: .2, autoAlpha: 0, duration: 1, ease: 'power2.out' }, 0)
+      .from(chaseCard, { y: 160, scale: .5, rotationY: 720, autoAlpha: 0, duration: 1.6, ease: 'power3.out' }, .1)
+      .from('.rar', { x: 40, autoAlpha: 0, stagger: .08, duration: .5, ease: 'power3.out' }, .5)
+      .add(() => { chaseShown = true; });
+    textIn(tl, '.chase2__copy > :not(.rarity)', .2);
   });
 
   // Bounty board: posters swing in, the prize total counts up
@@ -375,17 +391,11 @@ window.HQ_SCENES = () => {
     textIn(tl, '.gen__copy > :not(.allies)', .1);
   });
 
-  // Merch: tiles drop in like cards being dealt
+  // Merch: the cards are dealt onto the shelf from the right
   reveal('#merch', tl => {
     textIn(tl, '.merchsec .pl__head > *', 0);
-    tl.from('.merch', { y: 100, rotationX: -40, rotationZ: i => (i % 2 ? 6 : -6), autoAlpha: 0, duration: .8, stagger: .08, ease: 'back.out(1.5)' }, .15);
+    tl.from(mcards, { x: () => innerWidth * .6, y: -40, rotation: 14, rotationY: -50, autoAlpha: 0, duration: 1, stagger: .1, ease: 'power3.out' }, .1);
   });
-
-  // Sound: Hiro rises into frame
-  reveal('.s9', tl => {
-    tl.from('.s9 .hiro', { y: 200, autoAlpha: 0, duration: .9, ease: 'power3.out' }, 0);
-    textIn(tl, '.s9copy > *', .2);
-  }, 'top 60%');
 
   // Finale
   reveal('#foot', tl => {

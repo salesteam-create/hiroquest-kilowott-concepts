@@ -295,13 +295,15 @@
     tl1.to('#cue', { autoAlpha: 0, duration: .06 }, 0)
       .to(st1, { leap: F.leap.n - 1, duration: .5, onUpdate: () => { const i = Math.round(st1.leap); leapI = i; draw(ctx1, i === 0 ? frames.idle[idleI] : frames.leap[i]); } }, .06)
       .to('#s1copy', { y: -80, autoAlpha: 0, duration: .16, ease: 'power1.in' }, .42)
-      .to('.s1 .land', { yPercent: 38, duration: .44, ease: 'power1.in' }, .52)
-      .to('.s1 .cliffwrap', { yPercent: 70, duration: .44, ease: 'power1.in' }, .52)
-      .to('.s1 .sky img', { yPercent: 14, duration: .44 }, .52)
-      .to('#sun', { yPercent: 60, duration: .44 }, .52)
-      .to('.s1 .clouds', { yPercent: 46, duration: .44 }, .52)
-      .to('.s1__stage', { backgroundColor: '#6aa5ee', duration: .2 }, .8)
-      .to('.s1 .sky', { autoAlpha: 0, duration: .2 }, .8);
+      .to('.s1 .land', { yPercent: 90, duration: .36, ease: 'power2.in' }, .48)
+      .to('.s1 .land', { autoAlpha: 0, duration: .2, ease: 'power1.in' }, .64)
+      .to('.s1 .cliffwrap', { yPercent: 110, duration: .32, ease: 'power2.in' }, .48)
+      .to('.s1 .sky img', { yPercent: 20, duration: .4 }, .48)
+      .to('#sun', { yPercent: 80, duration: .4 }, .48)
+      .to('.s1 .clouds', { yPercent: 70, autoAlpha: 0, duration: .4, ease: 'power1.in' }, .48)
+      .to('.s1__stage', { backgroundColor: '#2f63c9', duration: .22 }, .7)
+      .to('.s1 .sky', { autoAlpha: 0, duration: .22 }, .7)
+      .fromTo('.s1fade', { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 }, .55);
     ScrollTrigger.create({ trigger: '.s1', start: 'top top', end: '+=150%', pin: true, scrub: reduce ? true : .6, animation: tl1,
       onToggle: s => { s1Visible = s.isActive || s.progress < 1; if (s.isActive) setProg('01', 'The Call'); } });
 
