@@ -47,12 +47,22 @@
   const cliff = $('#cliff'), cliffWrap = $('.cliffwrap');
   cliffWrap.appendChild(cv1); // Hiro moves with the cliff layer
   const layout1 = () => {
-    const r = cliff.getBoundingClientRect(), wr = cliffWrap.getBoundingClientRect();
+    cliff.style.bottom = '';
+    let r = cliff.getBoundingClientRect(); const wr = cliffWrap.getBoundingClientRect();
     const hh = small() ? Math.min(innerHeight * .32, 300) : Math.min(innerHeight * .5, 600);
     const ww = hh * F.idle.w / F.idle.h;
     sizeCanvas(cv1, ww, hh);
+    // keep his head (9% down the frame) clear of the header on every screen: lower the cliff if it rides too high
+    const bar = document.querySelector('.bar'), safe = (bar ? bar.offsetHeight : 70) + innerHeight * .025;
+    // on phones and portrait tablets the copy sits on top, so he stands below it
+    const copyEl = document.querySelector('#s1copy'), copyB = small() && copyEl ? copyEl.getBoundingClientRect().bottom - wr.top + 14 : 0;
+    const need = Math.max(safe, copyB) + hh * (.93 - .09), top0 = r.top - wr.top + r.height * .155;
+    if (top0 < need) { cliff.style.bottom = (parseFloat(getComputedStyle(cliff).bottom) - (need - top0)) + 'px'; r = cliff.getBoundingClientRect(); }
     const fx = r.left - wr.left + r.width * (small() ? .2 : .24), fy = r.top - wr.top + r.height * .155;
     gsap.set(cv1, { x: fx - ww * .41, y: fy - hh * .93 }); // his feet sit at 41% of the clip width (the cape needs room on the right)
+    // phones: the mystery chest sits on the cliff beside his feet, clear of him and the copy
+    const mb = document.querySelector('#mbox');
+    if (mb) { if (small()) { const ch = mb.offsetHeight || 110; mb.style.bottom = 'auto'; mb.style.top = Math.min(fy - ch * .55, innerHeight - ch - 24) + 'px'; } else { mb.style.top = ''; mb.style.bottom = ''; } }
   };
   const layout2 = () => {
     const hh = small() ? Math.min(innerHeight * .5, 480) : Math.min(innerHeight * .78, 860);

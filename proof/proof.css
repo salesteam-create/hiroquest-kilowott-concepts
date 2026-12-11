@@ -86,7 +86,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.015em;margi
 .mist{position:absolute;left:0;right:0;bottom:8%;height:30%;background:linear-gradient(transparent,rgba(255,226,210,.18) 50%,transparent);filter:blur(10px);animation:mist 14s ease-in-out infinite alternate}
 @keyframes mist{to{transform:translateX(4%)}}
 .dust{width:100%;height:100%}
-.cliff{max-width:none;position:absolute;right:-4vw;bottom:-24vh;width:max(64vw,760px);height:auto;filter:drop-shadow(0 -10px 40px rgba(0,0,0,.25))}
+.cliff{max-width:none;position:absolute;right:-4vw;bottom:-24vh;width:max(min(64vw,118vh),700px);height:auto;filter:drop-shadow(0 -10px 40px rgba(0,0,0,.25))}
 .hiro--s1{left:0;top:0;transform-origin:50% 100%}
 .s1__copy{position:absolute;left:clamp(20px,6vw,110px);top:50%;transform:translateY(-46%);max-width:600px;z-index:5}
 .s1__copy h1{font-size:clamp(46px,6.4vw,104px);line-height:.95;text-shadow:0 6px 40px rgba(20,10,40,.45)}

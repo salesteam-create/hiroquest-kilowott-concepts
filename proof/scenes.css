@@ -791,3 +791,19 @@
 
 /* subtitles removed site-wide */
 .subs{display:none!important}
+
+/* every desktop/laptop shape: pack fan and merch shelf follow the height too, so nothing slides under the header */
+@media (min-width:901px){
+  .dh__packs img{width:clamp(40px,min(5.6vw,9vh),86px);transform:translate(-50%,-100%) rotate(var(--a)) translateY(calc(-1 * clamp(110px,min(16vw,25vh),250px)))}
+}
+@media (min-width:901px) and (max-height:820px){
+  .pl.merchsec{padding-top:clamp(72px,12vh,124px)}
+  .merchsec .mcard{flex-basis:clamp(200px,min(27vw,(100svh - 370px) / 1.43),440px)}
+  .merchsec .mcard__art{aspect-ratio:2/1}
+  .merchsec .pl__head{margin-bottom:clamp(10px,2vh,24px)}
+}
+@media (min-width:901px) and (max-height:600px){
+  .pl.merchsec{padding-top:64px;padding-bottom:10px}
+  .merchsec .shelf{padding-top:12px;padding-bottom:20px}
+  .merchsec .mcard__art{aspect-ratio:5/2}
+}
