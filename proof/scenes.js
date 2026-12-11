@@ -166,7 +166,7 @@ window.HQ_SCENES = () => {
   const crewCards = CREW.map(([n, k, d], i) => {
     const el = document.createElement('div');
     el.className = 'card crewcard is-live'; el.tabIndex = -1; el.setAttribute('aria-label', n);
-    el.innerHTML = cardHTML(`cards/${k}.webp`, `cards/${k}-pop.webp`, n).replace('<div class="card__glare"></div></div>', `<div class="card__glare"></div><div class="card__back"><b>${n}</b><p>${d}</p><small>In Double Helix packs</small></div></div>`);
+    el.innerHTML = cardHTML(`cards/${k}.webp`, `cards/${k}-pop.webp`, n).replace('<div class="card__glare"></div></div>', `<div class="card__glare"></div><div class="card__back"><img class="card__inv" src="cards/${k}.webp" alt="" loading="lazy"><i class="card__gloss"></i><b>${n}</b><p>${d}</p><small>In Double Helix packs</small></div></div>`);
     crewEl.appendChild(el); tiltCard(el);
     return el;
   });
@@ -183,10 +183,10 @@ window.HQ_SCENES = () => {
     fa = (a + crewCards.length) % crewCards.length;
     crewCards.forEach((c, i) => { const p = flowPose(i, fa); c.classList.toggle('is-front', i === fa); if (i !== fa) c.classList.remove('is-flipped'); gsap.to(c, { ...p, rotationY: p.rotationY, duration: instant ? 0 : 1.05, ease: 'back.out(1.15)', overwrite: 'auto' }); });
     const [n, k, d] = CREW[fa]; $('#cards').style.setProperty('--crew', CREWC[k]);
-    if (!instant) gsap.fromTo('.flow__info > :not(.flow__nav)', { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .45, stagger: .05, ease: 'power2.out', overwrite: true });
     $('#flowN').textContent = `${String(fa + 1).padStart(2, '0')} / 0${crewCards.length}`; $('#flowName').textContent = n; $('#flowBio').textContent = d;
   };
   crewCards.forEach((c, i) => c.addEventListener('click', () => { if (dragged) return; i === fa ? c.classList.toggle('is-flipped') : flowGo(i); }));
+  crewEl.append($('#flowPrev'), $('#flowNext')); // arrows live in the stage so they can sit just outside the deck
   $('#flowPrev').addEventListener('click', () => flowGo(fa - 1));
   $('#flowNext').addEventListener('click', () => flowGo(fa + 1));
   const flowBox = $('#crew');
@@ -370,7 +370,7 @@ window.HQ_SCENES = () => {
           { ...p, rotation: 0, duration: 1.1, ease: 'expo.out', overwrite: 'auto' }, n === 0 ? '<' : '<.06');
       });
     }, 0);
-    textIn(tl, '.flow__info > *', .3);
+    textIn(tl, '.flow__arr', .3);
   }, 'top 75%');
   reveal('.cardsec .pl__head', tl => textIn(tl, '.cardsec .pl__head > *'), 'top 80%');
   // The chase: the big card spins in out of the light

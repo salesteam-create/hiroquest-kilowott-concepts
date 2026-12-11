@@ -174,14 +174,14 @@
       const d = k - h;
       if (d === 0) {
         // bring it forward to z 160 but keep it where it sits on screen (perspective 1400 would push it out and up)
-        const P = 1400, zt = 160, m = poseOf(mainCard), k1 = (P - zt) / P;
-        const sx = p.x * P / (P - p.z), sy = m.y * P / (P - m.z) + cw * .03;
+        const P = 1400, zt = 260, m = poseOf(mainCard), k1 = (P - zt) / P;
+        const sx = p.x * P / (P - p.z), sy = m.y * P / (P - m.z) + cw * .08;
         c.style.translate = `${(sx * k1 - p.x).toFixed(1)}px ${(sy * k1 - p.y).toFixed(1)}px ${zt - p.z}px`;
-        const S = (1.0 * m.scale * (P - zt) / (P - m.z) / p.scale).toFixed(3); fl.style.scale = S; c.style.setProperty('--ts', S); c.style.setProperty('--tr', -p.rotation + 'deg'); fl.style.rotate = -p.rotation + 'deg'; return;
+        const S = ((c === mainCard ? 1.1 : 1.08) * m.scale * (P - zt) / (P - m.z) / p.scale).toFixed(3); fl.style.scale = S; c.style.setProperty('--ts', S); c.style.setProperty('--tr', -p.rotation + 'deg'); fl.style.rotate = -p.rotation + 'deg'; return;
       }
       c._untilt();
-      const push = Math.sign(d) * cw * (.62 - Math.min(Math.abs(d) - 1, 3) * .1);
-      c.style.translate = `${push}px 0 ${c === mainCard ? -60 : 0}px`; fl.style.scale = c === mainCard ? '.86' : ''; fl.style.rotate = ''; c.style.removeProperty('--ts'); c.style.removeProperty('--tr');
+      const push = Math.sign(d) * cw * (.5 - Math.min(Math.abs(d) - 1, 3) * .09);
+      c.style.translate = `${push}px 0 0px`; fl.style.scale = ''; fl.style.rotate = ''; c.style.removeProperty('--ts'); c.style.removeProperty('--tr');
     });
   };
   const stage2 = $('.s2__stage');
@@ -216,24 +216,28 @@
   /* fan geometry: final resting place of each card */
   const fanPose = () => {
     const sm = small();
-    const cw = sm ? Math.min(innerWidth * .27, 130) : Math.min(innerWidth * .12, innerHeight * .2, 220);
+    let cw = sm ? Math.min(innerWidth * .27, 130) : 0;
     // centred in the frame; the copy sits centred underneath
     // desktop: fan and copy form one tight group, centred in the space under the nav
     let cy = -innerHeight * .16;
     const cx = 0;
     if (!sm) {
-      const copy = $('#s2copy'), copyH = copy.offsetHeight, fanH = cw * 1.4 * 1.16 + cw * .25, gap = Math.max(20, innerHeight * .035), nav = 70;
-      const top = nav + Math.max(0, (innerHeight - nav - fanH - gap - copyH) / 2);
-      cy = top + cw * 1.4 * 1.16 / 2 - innerHeight / 2;
-      copy.style.top = (top + fanH + gap) + 'px';
+      // the main card sits at z 120, so perspective (1400) draws it 1.094x larger and further from the centre
+      const copy = $('#s2copy'), copyH = copy.offsetHeight, gap = Math.max(18, innerHeight * .028), nav = 78, pz = 1400 / 1280;
+      const room = innerHeight - nav - copyH - gap - 18;
+      cw = Math.max(150, Math.min(innerWidth * .2, room / (1.386 * 1.16 * pz * 1.08 + .22), 330));
+      const mainH = cw * 1.386 * 1.16 * pz, fanH = mainH * 1.08 + cw * .22;
+      const top = nav + Math.max(0, (room - fanH) / 2) + mainH * .04;
+      cy = (top + mainH / 2 - innerHeight / 2) / pz + 14;
+      copy.style.top = (top - mainH * .04 + fanH + gap) + 'px';
     }
     allCards.forEach(c => c.style.setProperty('--cw', cw + 'px'));
     // three cards each side of the big one, each stepping out far enough to show itself
     const n = fanCards.length, left = Math.ceil(n / 2);
     const poses = fanCards.map((c, i) => {
       const side = i < left ? -1 : 1, j = i < left ? left - i : i - left + 1;
-      const x0 = sm ? .62 : .66, st = sm ? .3 : .42;
-      return { x: cx + side * cw * (x0 + (j - 1) * st), y: cy + j ** 1.5 * (sm ? 5 : 9) + (sm ? 8 : 16), rotation: side * j * 6, z: -j * 40 - 30, scale: .92 - j * .02 };
+      const x0 = sm ? .62 : .6, st = sm ? .3 : .34;
+      return { x: cx + side * cw * (x0 + (j - 1) * st), y: cy + j ** 1.5 * (sm ? 5 : 7) + (sm ? 8 : 12), rotation: side * j * (sm ? 6 : 5), z: -j * 40 - 30, scale: sm ? .92 - j * .02 : .97 - j * .03 };
     });
     poses.push({ x: cx, y: cy - (sm ? 6 : 14), rotation: 0, z: 120, scale: 1.16 });
     return poses;

@@ -713,8 +713,33 @@
   .cardsec .pl__head{margin-bottom:clamp(8px,2vh,30px)}
   .cardsec h2{font-size:clamp(34px,min(4vw,7vh),64px)}
   .cardsec .flow{gap:clamp(4px,1.2vh,16px)}
-  .cardsec .flow__stage{--cw:clamp(180px,min(20vw,calc((100svh - 445px) / 1.5)),400px)}
+  .cardsec .flow__stage{--cw:clamp(180px,min(20vw,calc((100svh - 365px) / 1.5)),420px)}
   .cardsec .flow__info h3{font-size:clamp(30px,min(3.4vw,6vh),56px);margin-bottom:8px}
   .cardsec .flow__info p#flowBio{font-size:15px;min-height:0}
   .cardsec .flow__nav{margin-top:clamp(8px,1.6vh,20px)}
 }
+
+/* crew: arrows sit either side of the deck; no text under it */
+.cardsec .flow{position:relative;display:block}
+.flow__info{display:none}
+.flow__arr{position:absolute;top:50%;translate:0 -50%;z-index:40;width:58px;height:58px;font-size:22px;backdrop-filter:blur(8px);transition:transform .3s var(--ease),background .3s}
+.flow__arr:hover{transform:scale(1.08)}
+.flow__arr--prev{left:max(0px,calc(50% - var(--cw) * 1.5 - 84px))}
+.flow__arr--next{right:max(0px,calc(50% - var(--cw) * 1.5 - 84px))}
+@media (max-width:900px){.flow__arr{width:44px;height:44px;font-size:18px}.flow__arr--prev{left:0}.flow__arr--next{right:0}}
+
+/* crew card back: the art as a mirrored negative, a holo gloss that sweeps across, the story on frosted glass */
+.card__back{overflow:hidden;isolation:isolate;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--crew,#ff0088) 80%,#fff),0 0 40px -6px color-mix(in srgb,var(--crew,#ff0088) 70%,transparent),0 30px 60px -10px rgba(0,0,0,.55)}
+.card__inv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scaleX(-1);filter:invert(1) hue-rotate(180deg) saturate(1.5) contrast(1.1)}
+.card__back::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(8,6,22,.55) 60%,rgba(8,6,22,.92))}
+.card__gloss{position:absolute;inset:-20%;z-index:-1;pointer-events:none;mix-blend-mode:color-dodge;opacity:.75;
+  background:linear-gradient(115deg,transparent 25%,rgba(255,0,136,.55) 38%,rgba(255,230,120,.6) 46%,rgba(80,230,255,.6) 54%,rgba(170,100,255,.5) 62%,transparent 75%);background-size:250% 250%;background-position:var(--fx,50%) var(--fy,50%)}
+.card__back::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 48%,transparent 60%);background-size:300% 100%;background-position:130% 0;mix-blend-mode:overlay}
+.crewcard.is-flipped .card__back::after{animation:hqbacksweep 1.1s cubic-bezier(.3,.7,.3,1) .35s both}
+.crewcard.is-flipped .card__inv{animation:hqinv 1.2s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes hqbacksweep{to{background-position:-40% 0}}
+@keyframes hqinv{from{filter:invert(1) hue-rotate(180deg) saturate(1.5) contrast(1.1) brightness(2.2);scale:1.12}to{filter:invert(1) hue-rotate(180deg) saturate(1.5) contrast(1.1);scale:1}}
+.card__back b{position:relative;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.card__back p{position:relative;color:rgba(255,255,255,.85)}
+.card__back small{position:relative;color:#fff;opacity:.85;letter-spacing:.04em;text-transform:uppercase;font-size:11px}
+@media (prefers-reduced-motion:reduce){.crewcard.is-flipped .card__back::after,.crewcard.is-flipped .card__inv{animation:none}}

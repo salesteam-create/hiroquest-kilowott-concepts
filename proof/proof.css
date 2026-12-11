@@ -239,3 +239,14 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.015em;margi
 .fan .card__float{transition:scale .5s cubic-bezier(.2,.8,.2,1),rotate .5s cubic-bezier(.2,.8,.2,1)}
 .fan .card__tag{transition:translate .5s cubic-bezier(.2,.8,.2,1),rotate .5s,opacity .3s;rotate:var(--tr,0deg);translate:0 calc(var(--cw,200px) * .7 * (var(--ts,1) - 1))}
 
+
+/* s2 fan hover: the card flicks round, a light sweep crosses it and a holo glow pulses */
+.fan .card__in::after{content:"";position:absolute;inset:0;border-radius:5.5%/4%;pointer-events:none;transform:translateZ(2px);opacity:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 46%,rgba(255,240,200,.5) 52%,transparent 66%);background-size:300% 100%;background-position:120% 0;mix-blend-mode:overlay}
+.fan .card.is-hover .card__in::after{animation:hqsweep .9s cubic-bezier(.3,.7,.3,1) .1s both}
+.fan .card.is-hover .card__in{animation:hqflick .75s cubic-bezier(.2,.9,.25,1.2) both}
+.fan .card.is-hover .card__base{animation:hqglow 2.4s ease-in-out .3s infinite alternate}
+@keyframes hqsweep{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-30% 0}}
+@keyframes hqflick{0%{rotate:y -32deg}55%{rotate:y 9deg}100%{rotate:y 0deg}}
+@keyframes hqglow{0%{box-shadow:0 30px 60px -10px rgba(10,20,50,.55),0 0 0 2px rgba(255,255,255,.7),0 0 34px 4px rgba(255,0,136,.45)}100%{box-shadow:0 30px 60px -10px rgba(10,20,50,.55),0 0 0 2px rgba(255,255,255,.7),0 0 44px 8px rgba(61,220,255,.5)}}
+@media (prefers-reduced-motion:reduce){.fan .card.is-hover .card__in,.fan .card.is-hover .card__in::after,.fan .card.is-hover .card__base{animation:none}}

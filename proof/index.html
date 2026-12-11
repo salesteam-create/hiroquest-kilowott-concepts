@@ -128,12 +128,9 @@
     </header>
     <div class="flow" id="crew" tabindex="0" aria-roledescription="carousel" aria-label="Character cards. Use the arrow keys to browse.">
       <div class="flow__stage" id="flowStage"></div>
-      <div class="flow__info">
-        <p class="flow__n" id="flowN">01 / 08</p>
-        <h3 id="flowName">Hiro</h3>
-        <p id="flowBio" aria-live="polite"></p>
-        <div class="flow__nav"><button type="button" class="rnd" id="flowPrev" aria-label="Previous card">←</button><button type="button" class="rnd" id="flowNext" aria-label="Next card">→</button><span>Tap the big card to flip it</span></div>
-      </div>
+      <button type="button" class="rnd flow__arr flow__arr--prev" id="flowPrev" aria-label="Previous card">←</button>
+      <button type="button" class="rnd flow__arr flow__arr--next" id="flowNext" aria-label="Next card">→</button>
+      <p class="sr" aria-live="polite"><span id="flowN">01 / 08</span> <span id="flowName">Hiro</span>. <span id="flowBio"></span></p>
     </div>
     <div class="chase2">
       <div class="chase2__stage">
