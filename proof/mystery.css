@@ -26,7 +26,7 @@
   -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 14%,transparent 42%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 14%,transparent 42%);animation:spin 40s linear infinite}
 .mbx__rays::after{content:"";position:absolute;inset:38%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,170,.9),rgba(255,190,80,.35) 45%,transparent)}
 .mbx__fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
-.mbx__stage{position:relative;width:0;height:0;translate:0 -8svh;perspective:1400px;z-index:3}
+.mbx__stage{position:relative;width:0;height:0;top:-8svh;perspective:1400px;z-index:3}
 .mbx__chest{position:absolute;left:0;top:0;width:min(400px,62vw,46svh);aspect-ratio:1;margin:calc(min(400px,62vw,46svh) / -2) 0 0 calc(min(400px,62vw,46svh) / -2)}
 .mbx__chest img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 30px rgba(255,200,80,.6))}
 .mbx__open{opacity:0}
@@ -60,4 +60,4 @@
 .mbx__close:hover{background:rgba(255,255,255,.2);transform:rotate(90deg)}
 @media (max-height:700px){.mbx__sub{display:none}.mbx{--cw:min(250px,60vw,calc(44svh * .7216))}}
 @media (prefers-reduced-motion:reduce){.mbox,.mbox__ring,.mbox::before,.mbox::after,.mbx__rays{animation:none}}
-@media (max-height:800px){.mbx__stage{translate:0 -11svh}}
+@media (max-height:800px){.mbx__stage{top:-11svh}}
