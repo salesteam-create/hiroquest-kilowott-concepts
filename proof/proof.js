@@ -353,6 +353,7 @@
     const st1 = { leap: 0 };
     const tl1 = gsap.timeline({ defaults: { ease: 'none' } });
     tl1.to('#cue', { autoAlpha: 0, duration: .06 }, 0)
+      .to('#mbox', { autoAlpha: 0, scale: .6, duration: .12 }, .04)
       .to(st1, { leap: F.leap.n - 1, duration: .5, onUpdate: () => { const i = Math.round(st1.leap); leapI = i; draw(ctx1, i === 0 ? frames.idle[idleI] : frames.leap[i]); } }, .06)
       .to('#s1copy', { y: -80, autoAlpha: 0, duration: .16, ease: 'power1.in' }, .42)
       .to('.s1 .land', { yPercent: 90, duration: .36, ease: 'power2.in' }, .48)
