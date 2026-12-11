@@ -237,7 +237,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.015em;margi
 .s2fade{pointer-events:none;background:linear-gradient(180deg,#2f63c9 0%,rgba(47,99,201,.85) 14%,rgba(47,99,201,0) 42%)}
 .fan .card{transition:translate .5s cubic-bezier(.2,.8,.2,1)}
 .fan .card__float{transition:scale .5s cubic-bezier(.2,.8,.2,1),rotate .5s cubic-bezier(.2,.8,.2,1)}
-.fan .card__tag{transition:translate .5s cubic-bezier(.2,.8,.2,1),rotate .5s,opacity .3s;rotate:var(--tr,0deg);translate:0 calc(var(--cw,200px) * .7 * (var(--ts,1) - 1))}
+.fan .card__tag{transition:translate .5s cubic-bezier(.2,.8,.2,1),rotate .5s,opacity .3s;rotate:var(--tr,0deg);translate:0 calc(var(--cw,200px) * .78 * (var(--ts,1) - 1) + 12px);z-index:5}
 
 
 /* s2 fan hover: the card flicks round, a light sweep crosses it and a holo glow pulses */
