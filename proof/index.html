@@ -63,7 +63,7 @@
       </div>
       <p class="note">Ships mid-December · From $40</p>
     </div>
-    <button class="mbox" id="mbox" type="button" aria-label="A mystery chest. Open it to see what is inside"><span class="mbox__ring" aria-hidden="true"></span><img src="img/mb/chest-closed.webp" alt="" draggable="false"><span class="mbox__tip" aria-hidden="true">Open me</span></button>
+    <button class="mbox" id="mbox" type="button" aria-label="A mystery chest. Open it to see what is inside"><span class="mbox__aura" aria-hidden="true"></span><span class="mbox__rays" aria-hidden="true"></span><span class="mbox__ring" aria-hidden="true"></span><img src="img/mb/chest-closed.webp" alt="" draggable="false"><span class="mbox__tip" aria-hidden="true">Open me</span></button>
     <div class="scrollcue" id="cue" aria-hidden="true"><span></span>Scroll to begin</div>
   </div>
 </section>
@@ -319,7 +319,7 @@
   <div class="mbx__rays" aria-hidden="true"></div>
   <canvas class="mbx__fx" id="mbxFx" aria-hidden="true"></canvas>
   <div class="mbx__stage">
-    <div class="mbx__chest" id="mbxChest"><img class="mbx__closed" src="img/mb/chest-closed.webp" alt="" draggable="false"><img class="mbx__open" src="img/mb/chest-open.webp" alt="" draggable="false"></div>
+    <div class="mbx__chest" id="mbxChest"><i class="mbx__beam"></i><img class="mbx__closed" src="img/mb/chest-closed.webp" alt="" draggable="false"><img class="mbx__open" src="img/mb/chest-open.webp" alt="" draggable="false"></div>
     <div class="mbx__pack" id="mbxPack">
       <div class="mbx__card" id="mbxCard">
         <div class="mbx__face mbx__front"><img src="cards/p-gold.webp" alt="Steve Aoki 1 of 1 gold card" draggable="false"><i class="mbx__foil"></i><i class="mbx__glare"></i></div>
@@ -327,9 +327,9 @@
         <i class="mbx__edge"></i>
       </div>
       <button class="mbx__wrap" id="mbxWrap" type="button" aria-label="Rip the pack open">
-        <img class="mbx__wbody" src="img/mb/wrap.webp" alt="" draggable="false">
+        <i class="mbx__shade" aria-hidden="true"></i><img class="mbx__wbody" src="img/mb/wrap.webp" alt="" draggable="false">
         <img class="mbx__wtop" src="img/mb/wrap.webp" alt="" draggable="false">
-        <i class="mbx__tear" aria-hidden="true"></i>
+        <i class="mbx__lip" aria-hidden="true"></i>
       </button>
     </div>
   </div>

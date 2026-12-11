@@ -747,3 +747,44 @@
 .card__back p{position:relative;color:rgba(255,255,255,.85)}
 .card__back small{position:relative;color:#fff;opacity:.85;letter-spacing:.04em;text-transform:uppercase;font-size:11px}
 @media (prefers-reduced-motion:reduce){.crewcard.is-flipped .card__back::after,.crewcard.is-flipped .card__inv{animation:none}}
+
+/* ---------- short laptop screens (browser area under about 820px tall): smaller type, chrome and spacing ---------- */
+@media (min-width:901px) and (max-height:820px){
+  .bar{padding-top:12px;padding-bottom:12px;gap:18px}
+  .bar__logo img{height:25px}
+  .bar__nav{gap:20px}.bar__nav a{font-size:14px}
+  .pill{height:36px;padding:0 13px;font-size:13px}.pill svg{width:16px;height:16px}
+  .btn{min-height:44px;padding:0 20px;font-size:15px}
+  .eyebrow{margin-bottom:12px;font-size:13px}
+  .lead{font-size:15px}
+  .ctas{margin-top:18px}
+  .note{margin-top:10px;font-size:13px}
+  .s1__copy{top:54%;max-width:500px}
+  .s1__copy h1{font-size:clamp(40px,min(5.6vw,10.6vh),104px)}
+  .s1__copy .lead{max-width:400px;margin-top:12px}
+  .subs{bottom:12px;width:min(680px,calc(100vw - 32px))}
+  .subs__no{font-size:clamp(15px,2.7vh,22px)}.subs__en{font-size:13px}
+  .progress{display:none}
+  .s2__copy h2{font-size:clamp(30px,min(3.4vw,7.4vh),54px)}
+  .pl h2{font-size:clamp(30px,min(4.6vw,7.6vh),76px)}
+  .pl h3{font-size:clamp(22px,min(2.4vw,4.4vh),40px)}
+  .pl.dh{padding-top:clamp(62px,10vh,96px)}
+  .dh .buy h2{font-size:clamp(30px,min(4.2vw,7vh),76px)}
+  .dh__stats dt{font-size:clamp(22px,min(3vw,4.8vh),52px)}
+  .dh .opt__img{aspect-ratio:5/2}
+  .dh .opt b{font-size:13px}.dh .opt em{font-size:17px}
+  .sc__copy h2{font-size:clamp(30px,min(4.2vw,7.4vh),72px)}
+  .bounty__total,.bounty .bounty__total{font-size:clamp(56px,min(10vw,14vh),200px)}
+  .bounty__sub{font-size:16px}
+  .worlds h2,.wsec .wsec__head h2,.wsec .wsec__count,.town__copy h2,.foot__news h3{font-size:clamp(30px,min(4.4vw,7.4vh),76px)}
+  .wsec .world h3{font-size:clamp(22px,min(2.2vw,4vh),38px)}
+  .chase2__copy h3{font-size:clamp(26px,min(3.2vw,5.8vh),54px)}
+  .chase2__odds b{font-size:clamp(34px,min(4.4vw,8vh),78px)}
+  .fin__join,.fin .fin__join{font-size:clamp(72px,min(12vw,22vh),250px)}
+  .cardsec h2{font-size:clamp(28px,min(3.6vw,6.4vh),64px)}
+}
+@media (min-width:901px) and (max-height:660px){
+  .s1__copy .lead{display:none}
+  .dh .buy .lead{display:none}
+  .dh .opt__img{display:none}
+}

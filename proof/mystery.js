@@ -6,9 +6,17 @@
   if (!btn || !dlg || !window.gsap) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const chest = $('#mbxChest'), closedImg = $('.mbx__closed', dlg), openImg = $('.mbx__open', dlg);
-  const pack = $('#mbxPack'), wrap = $('#mbxWrap'), wtop = $('.mbx__wtop', dlg), wbody = $('.mbx__wbody', dlg), tear = $('.mbx__tear', dlg);
+  const pack = $('#mbxPack'), wrap = $('#mbxWrap'), wtop = $('.mbx__wtop', dlg), wbody = $('.mbx__wbody', dlg), lip = $('.mbx__lip', dlg), shade = $('.mbx__shade', dlg), beam = $('.mbx__beam', dlg);
   const card = $('#mbxCard'), rays = $('.mbx__rays', dlg), hint = $('#mbxHint'), ui = $('#mbxUi'), stage = $('.mbx__stage', dlg);
   const veil = $('.mbx__veil', dlg);
+
+  /* ---------- tear line: an irregular foil tear just under the top crimp ---------- */
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const line = []; for (let i = 0; i <= 40; i++) line.push([i * 2.5, 17.4 + (rnd() - .5) * (i % 3 ? 1.6 : 3)]);
+  const pts = a => a.map(([x, y]) => `${x.toFixed(1)}% ${y.toFixed(2)}%`).join(',');
+  wtop.style.clipPath = `polygon(0 0,100% 0,${pts([...line].reverse())})`;
+  wbody.style.clipPath = `polygon(${pts(line)},100% 100%,0 100%)`;
+  lip.style.clipPath = `polygon(${pts(line)},${pts([...line].reverse().map(([x, y]) => [x, y + .55 + rnd() * .5]))})`;
 
   /* ---------- particles ---------- */
   const cv = $('#mbxFx'), cx = cv.getContext('2d');
@@ -65,11 +73,11 @@
   /* ---------- sequence ---------- */
   let tl = null, phase = 'idle', lastFocus = null;
   const reset = () => {
-    gsap.killTweensOf([chest, closedImg, openImg, pack, wtop, wbody, tear, card, rays, hint, ui, stage, veil]);
+    gsap.killTweensOf([chest, closedImg, openImg, pack, wtop, wbody, lip, shade, beam, card, rays, hint, ui, stage, veil]);
     gsap.set(chest, { clearProps: 'all' }); gsap.set(closedImg, { opacity: 1 }); gsap.set(openImg, { opacity: 0 });
     gsap.set(pack, { autoAlpha: 0, x: 0, y: 0, scale: 1, rotation: 0, pointerEvents: 'none' });
-    gsap.set([wtop, wbody], { clearProps: 'transform,opacity' }); gsap.set(wrap, { display: 'block' }); gsap.set(tear, { opacity: 0 });
-    gsap.set(card, { autoAlpha: 0, y: 0, scale: .9, rotationY: 180, rotationX: 0 }); ry = 180; rx = 0; spinLive = false; card.tabIndex = -1;
+    gsap.set([wtop, wbody, lip, shade], { clearProps: 'transform,opacity' }); gsap.set(lip, { opacity: 0, '--p': '0%' }); gsap.set(wrap, { display: 'block' }); gsap.set(beam, { opacity: 0, scaleY: 0 });
+    gsap.set(card, { autoAlpha: 0, y: 0, z: 0, rotation: 0, scale: .9, rotationY: 180, rotationX: 0 }); ry = 180; rx = 0; spinLive = false; card.tabIndex = -1;
     gsap.set(rays, { opacity: 0 }); gsap.set(hint, { opacity: 0 }); gsap.set(ui, { autoAlpha: 0, y: 20 }); gsap.set(stage, { x: 0, y: 0 });
     parts = [];
   };
@@ -94,26 +102,31 @@
       .fromTo(chest, { x: bx - sx, y: by - sy, scale: br.width / sr.width, rotation: -8 },
         { x: 0, y: 0, scale: 1, rotation: 0, duration: 1, ease: 'power3.inOut' }, 0)
       // the chest strains: shakes harder and harder, glowing brighter
-      .to(chest, { keyframes: { rotation: [-3, 3, -4, 4, -6, 6, -7, 7, 0], scale: [1, 1.02, 1, 1.04, 1.02, 1.06, 1.04, 1.08, 1.1] }, duration: 1, ease: 'none' }, 1.05)
-      .to(closedImg, { filter: 'drop-shadow(0 0 60px rgba(255,220,120,1)) brightness(1.25)', duration: 1 }, 1.05)
+      // the chest strains: shakes harder and harder, light leaking out
+      .to(chest, { keyframes: { rotation: [-2, 2, -3, 3, -4, 4, -5, 5, -6, 0] }, duration: .9, ease: 'none' }, 1.05)
+      .to(closedImg, { filter: 'drop-shadow(0 0 70px rgba(255,220,120,1)) brightness(1.3)', duration: .9 }, 1.05)
       .add(() => { const [x, y] = centre(chest); burst(x, y, 14, { speed: 3, g: -.03, life: 60, z: 4 }); }, 1.4)
-      // BURST: flash, swap to the open chest, rays and a fountain of sparks
+      // anticipation: it squashes down for a beat ...
+      .to(chest, { scaleX: 1.08, scaleY: .88, y: () => sr.height * .05, duration: .16, ease: 'power2.in' }, 1.9)
+      // ... then the lid bursts open
       .add(() => {
         flash(); const [x, y, r] = centre(chest);
-        burst(x, y - r.height * .15, 90, { dir: -Math.PI / 2, spread: Math.PI * 1.1, speed: 15, z: 7, life: 90 });
-        burst(x, y - r.height * .1, 40, { speed: 9, z: 5, cols: ['#ff2d8a', '#b065ff', '#3ddcff', '#ffd34d'], life: 70 });
-      }, 2.05)
-      .set(closedImg, { opacity: 0 }, 2.1).set(openImg, { opacity: 1 }, 2.1)
-      .to(chest, { scale: 1, rotation: 0, duration: .5, ease: 'back.out(3)' }, 2.1)
-      .to(stage, { keyframes: { x: [10, -8, 6, -3, 0], y: [-6, 5, -3, 0] }, duration: .45, ease: 'none' }, 2.1)
+        burst(x, y - r.height * .2, 80, { dir: -Math.PI / 2, spread: Math.PI * .9, speed: 15, z: 7, life: 90 });
+        burst(x, y - r.height * .15, 36, { speed: 9, z: 5, cols: ['#ff2d8a', '#b065ff', '#3ddcff', '#ffd34d'], life: 70 });
+      }, 2.06)
+      .set(closedImg, { opacity: 0 }, 2.06).set(openImg, { opacity: 1 }, 2.06)
+      .to(chest, { keyframes: { scaleX: [.94, 1.02, 1], scaleY: [1.12, .97, 1], y: [-sr.height * .04, 0, 0] }, duration: .55, ease: 'power2.out' }, 2.06)
+      .to(stage, { keyframes: { x: [10, -8, 6, -3, 0], y: [-6, 5, -3, 0] }, duration: .45, ease: 'none' }, 2.06)
+      .fromTo(beam, { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: .45, ease: 'power3.out' }, 2.06)
       .to(rays, { opacity: 1, duration: .8, ease: 'power2.out' }, 2.1)
-      // the sealed pack rises out of the light while the chest sinks away
-      .fromTo(pack, { autoAlpha: 0, y: () => sr.height * .02, scale: .25, rotation: -8 },
-        { autoAlpha: 1, y: 0, scale: 1, rotation: 0, duration: 1.3, ease: 'power3.out' }, 2.35)
-      .to(chest, { y: () => innerHeight * .42, scale: .7, autoAlpha: 0, duration: 1, ease: 'power2.in' }, 2.6)
-      .to(rays, { opacity: .55, duration: 1 }, 3.2)
-      .add(() => { phase = 'pack'; gsap.set(pack, { pointerEvents: 'auto' }); wrap.focus({ preventScroll: true }); packIdle(); }, 3.5)
-      .to(hint, { opacity: 1, duration: .4 }, 3.5);
+      // the sealed pack rises out of the open chest (it starts behind the chest front) while the chest sinks away
+      .fromTo(pack, { autoAlpha: 0, y: () => sr.height * .12, scale: .42, rotation: -4 },
+        { autoAlpha: 1, y: () => -sr.height * .08, scale: .7, rotation: 2, duration: .7, ease: 'power2.out' }, 2.3)
+      .to(chest, { y: () => innerHeight * .5, autoAlpha: 0, duration: .9, ease: 'power2.in' }, 2.75)
+      .to(pack, { y: 0, scale: 1, rotation: 0, duration: 1.1, ease: 'power3.inOut' }, 2.9)
+      .to(rays, { opacity: .55, duration: 1 }, 3.3)
+      .add(() => { phase = 'pack'; gsap.set(pack, { pointerEvents: 'auto' }); wrap.focus({ preventScroll: true, focusVisible: false }); packIdle(); }, 4)
+      .to(hint, { opacity: 1, duration: .4 }, 4);
   };
   let idleTw = null;
   const packIdle = () => { idleTw = gsap.to(pack, { y: -10, rotation: 1.5, duration: 1.6, yoyo: true, repeat: -1, ease: 'sine.inOut' }); };
@@ -125,28 +138,43 @@
 
   const rip = () => {
     if (phase !== 'pack') return;
-    phase = 'rip'; idleTw?.kill(); gsap.to(hint, { opacity: 0, duration: .2 });
-    const [x, y, r] = centre(wrap), ty = r.top + r.height * .18;
+    phase = 'rip'; idleTw?.kill(); gsap.to(hint, { opacity: 0, duration: .2 }); wrap.blur();
+    const r = wrap.getBoundingClientRect(), cw = card.offsetWidth, ty = r.top + r.height * .175;
+    const foil = ['#ffffff', '#e9e4ff', '#b9a8ff', '#8fe8ff', '#ffc8f0', '#ffe9a8'];
     const t = gsap.timeline();
-    t.to(pack, { rotation: 0, y: 0, duration: .15 }, 0)
-      .to(wrap, { keyframes: { x: [-4, 4, -3, 0] }, duration: .25 }, 0)
-      .to(tear, { opacity: 1, duration: .12 }, .2)
-      .add(() => { burst(x, ty, 36, { speed: 9, z: 6, shape: 'shred', cols: ['#e9e4ff', '#b9a8ff', '#8fe8ff', '#ffc8f0', '#fff3c4'], g: .22, life: 80 });
-        burst(x, ty, 30, { dir: -Math.PI / 2, spread: Math.PI * .8, speed: 11, z: 5 }); }, .25)
-      // the top strip tears off and spins away
-      .to(wtop, { x: r.width * .55, y: -r.height * .35, rotation: 38, opacity: 0, duration: .8, ease: 'power2.out' }, .25)
-      // the body of the wrapper drops away, the card stays
-      .set(card, { autoAlpha: 1 }, .3)
-      .to(wbody, { y: r.height * .9, rotation: -7, opacity: 0, duration: .9, ease: 'power2.in' }, .4)
-      .to(tear, { opacity: 0, duration: .3 }, .5)
-      // the card rises and spins round to show its face
-      .fromTo(card, { y: r.height * .06, scale: .9 }, { y: 0, scale: 1, duration: .8, ease: 'power3.out' }, .5)
-      .to({ v: 180 }, { v: 720, duration: 1.9, ease: 'power3.out', onUpdate() { ry = this.targets()[0].v; paint(); } }, .6)
-      .to(rays, { opacity: 1, duration: .6 }, .6)
-      .add(() => { const [cx2, cy2] = centre(card); burst(cx2, cy2, 70, { speed: 13, z: 6, life: 95 }); }, 1.9)
-      .set(wrap, { display: 'none' }, 1.4)
-      .to(ui, { autoAlpha: 1, y: 0, duration: .6, ease: 'power3.out' }, 2)
-      .add(() => { ry = 0; paint(); phase = 'card'; spinLive = true; card.tabIndex = 0; }, 2.5);
+    // the card waits inside the pack, behind the foil, showing its back
+    gsap.set(card, { autoAlpha: 1, z: -8, y: cw * .11, scale: .9 }); ry = 180; paint();
+    t.to(pack, { rotation: 0, y: 0, duration: .2, ease: 'power2.out' }, 0)
+      // grip: the foil pinches and the corner starts to lift
+      .to(pack, { scaleX: .985, duration: .12, yoyo: true, repeat: 1 }, .05)
+      .to(wtop, { rotation: -2.5, y: -2, duration: .18, ease: 'power1.out' }, .08)
+      // tear runs from the notch on the right to the left edge; the strip peels up as it goes
+      .to(wtop, { rotation: -15, rotationX: -28, y: -6, duration: .62, ease: 'power1.in' }, .26)
+      .to(lip, { opacity: 1, duration: .05 }, .26)
+      .to(lip, { '--p': '102%', duration: .62, ease: 'power1.in' }, .26)
+      .to(pack, { keyframes: { x: [-2, 2, -2, 1, 0], rotation: [-.6, .6, -.4, 0] }, duration: .62, ease: 'none' }, .26);
+    for (let i = 0; i < 9; i++) t.add(() => { const k = Math.pow(i / 8, 1.4);
+      burst(r.right - r.width * (.04 + .92 * k), ty, 4, { shape: 'shred', cols: foil, speed: 3.2, z: 3.2, g: .2, life: 55, dir: -Math.PI / 2, spread: Math.PI }); }, .26 + i * .07);
+    // the strip comes away, flips over and falls out of frame
+    t.add(() => burst(r.left + r.width * .03, ty, 10, { shape: 'shred', cols: foil, speed: 5, z: 3.5, g: .22, life: 60 }), .88)
+      .to(wtop, { x: -r.width * .45, y: -r.height * .26, rotation: -38, rotationX: -70, duration: .5, ease: 'power2.out' }, .88)
+      .to(wtop, { x: -r.width * .75, y: innerHeight, rotation: -110, rotationX: -160, duration: 1.1, ease: 'power2.in' }, 1.38)
+      // two pulls slide the card up and out of the pack; the pack gives a little each time
+      .to(card, { y: -cw * .36, rotation: 1.5, duration: .55, ease: 'power2.out' }, 1.15)
+      .to(pack, { y: 7, duration: .2, yoyo: true, repeat: 1, ease: 'power1.out' }, 1.15)
+      .to(card, { y: -cw * .74, rotation: -1, duration: .62, ease: 'power2.inOut' }, 1.78)
+      .to(pack, { y: 9, duration: .22, yoyo: true, repeat: 1, ease: 'power1.out' }, 1.78)
+      // the empty pack drops away; the card glides to the middle and turns to show its face
+      // the empty pack slides down off the card and falls away (the card stays behind it until it is clear)
+      .to([wbody, lip, shade], { y: innerHeight * .95, rotation: 9, duration: .95, ease: 'power2.in' }, 2.42)
+      .set(card, { z: 30 }, 3.3)
+      .to(card, { y: 0, scale: 1, rotation: 0, duration: 1, ease: 'power3.inOut' }, 2.42)
+      .to({ v: 180 }, { v: 720, duration: 2.2, ease: 'power2.inOut', onUpdate() { ry = this.targets()[0].v; paint(); } }, 2.6)
+      .to(rays, { opacity: 1, duration: .8 }, 2.9)
+      .add(() => { const [cx2, cy2] = centre(card); burst(cx2, cy2, 70, { speed: 13, z: 6, life: 95 }); }, 3.45)
+      .set(wrap, { display: 'none' }, 3.5)
+      .to(ui, { autoAlpha: 1, y: 0, duration: .6, ease: 'power3.out' }, 4.2)
+      .add(() => { ry = 0; paint(); phase = 'card'; spinLive = true; card.tabIndex = 0; }, 4.8);
   };
 
   const close = () => {
