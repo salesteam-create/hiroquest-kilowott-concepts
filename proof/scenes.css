@@ -788,3 +788,6 @@
   .dh .buy .lead{display:none}
   .dh .opt__img{display:none}
 }
+
+/* subtitles removed site-wide */
+.subs{display:none!important}
