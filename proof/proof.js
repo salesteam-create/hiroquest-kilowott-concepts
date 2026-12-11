@@ -181,7 +181,11 @@
       }
       c._untilt();
       const push = Math.sign(d) * cw * (.5 - Math.min(Math.abs(d) - 1, 3) * .09);
-      c.style.translate = `${push}px 0 0px`; fl.style.scale = ''; fl.style.rotate = ''; c.style.removeProperty('--ts'); c.style.removeProperty('--tr');
+      if (c === mainCard) {
+        // the middle card steps back to the same depth and size as its neighbours
+        const nb = poseOf(fanOrder[fanLeft - 1]), m = poseOf(mainCard);
+        c.style.translate = `${push}px ${(nb.y - m.y).toFixed(1)}px ${nb.z - m.z}px`; fl.style.scale = (nb.scale / m.scale).toFixed(3);
+      } else { c.style.translate = `${push}px 0 0px`; fl.style.scale = ''; } fl.style.rotate = ''; c.style.removeProperty('--ts'); c.style.removeProperty('--tr');
     });
   };
   const stage2 = $('.s2__stage');
@@ -216,7 +220,7 @@
   /* fan geometry: final resting place of each card */
   const fanPose = () => {
     const sm = small();
-    let cw = sm ? Math.min(innerWidth * .27, 130) : 0;
+    let cw = sm ? Math.min(innerWidth * .27, innerHeight * .17, 200) : 0;
     // centred in the frame; the copy sits centred underneath
     // desktop: fan and copy form one tight group, centred in the space under the nav
     let cy = -innerHeight * .16;
@@ -225,7 +229,7 @@
       // the main card sits at z 120, so perspective (1400) draws it 1.094x larger and further from the centre
       const copy = $('#s2copy'), copyH = copy.offsetHeight, gap = Math.max(18, innerHeight * .028), nav = 78, pz = 1400 / 1280;
       const room = innerHeight - nav - copyH - gap - 18;
-      cw = Math.max(150, Math.min(innerWidth * .2, room / (1.386 * 1.16 * pz * 1.08 + .22), 330));
+      cw = Math.max(150, Math.min(innerWidth * .2, room / (1.386 * 1.16 * pz * 1.08 + .22), 460));
       const mainH = cw * 1.386 * 1.16 * pz, fanH = mainH * 1.08 + cw * .22;
       const top = nav + Math.max(0, (room - fanH) / 2) + mainH * .04;
       cy = (top + mainH / 2 - innerHeight / 2) / pz + 14;
