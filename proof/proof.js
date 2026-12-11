@@ -228,8 +228,8 @@
     if (!sm) {
       // the main card sits at z 120, so perspective (1400) draws it 1.094x larger and further from the centre
       const copy = $('#s2copy'), copyH = copy.offsetHeight, gap = Math.max(18, innerHeight * .028), nav = 78, pz = 1400 / 1280;
-      const room = innerHeight - nav - copyH - gap - 18;
-      cw = Math.max(140, Math.min(innerWidth * .145, room / (1.386 * 1.16 * pz * 1.08 + .22) * .8, 300));
+      const room = innerHeight - nav - copyH - gap - Math.max(40, innerHeight * .055);
+      cw = Math.max(110, Math.min(innerWidth * .12, room / (1.386 * 1.16 * pz * 1.08 + .22) * .72, 230));
       const mainH = cw * 1.386 * 1.16 * pz, fanH = mainH * 1.08 + cw * .22;
       const top = nav + Math.max(0, (room - fanH) / 2) + mainH * .04;
       cy = (top + mainH / 2 - innerHeight / 2) / pz + 14;
