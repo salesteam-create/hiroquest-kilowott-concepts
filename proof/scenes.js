@@ -171,7 +171,7 @@ window.HQ_SCENES = () => {
     return el;
   });
   // a 3D carousel: one big card in front, the rest fanned out behind it
-  let fa = 0, flowShown = reduce, flowHover = false, dragX = null, dragged = false;
+  let fa = 0, flowShown = reduce, dragX = null, dragged = false;
   const flowPose = (i, a) => {
     const N = crewCards.length, d = ((i - a + N + N / 2) % N) - N / 2, ad = Math.abs(d), sg = Math.sign(d);
     const cw = crewCards[0].offsetWidth || 300;
@@ -181,7 +181,7 @@ window.HQ_SCENES = () => {
   };
   const flowGo = (a, instant) => {
     fa = (a + crewCards.length) % crewCards.length;
-    crewCards.forEach((c, i) => { const p = flowPose(i, fa); c.classList.toggle('is-front', i === fa); if (i !== fa) c.classList.remove('is-flipped'); gsap.to(c, { ...p, rotationY: p.rotationY, duration: instant ? 0 : .8, ease: 'power3.out', overwrite: 'auto' }); });
+    crewCards.forEach((c, i) => { const p = flowPose(i, fa); c.classList.toggle('is-front', i === fa); if (i !== fa) c.classList.remove('is-flipped'); gsap.to(c, { ...p, rotationY: p.rotationY, duration: instant ? 0 : 1.05, ease: 'back.out(1.15)', overwrite: 'auto' }); });
     const [n, k, d] = CREW[fa]; $('#cards').style.setProperty('--crew', CREWC[k]);
     if (!instant) gsap.fromTo('.flow__info > :not(.flow__nav)', { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .45, stagger: .05, ease: 'power2.out', overwrite: true });
     $('#flowN').textContent = `${String(fa + 1).padStart(2, '0')} / 0${crewCards.length}`; $('#flowName').textContent = n; $('#flowBio').textContent = d;
@@ -193,10 +193,11 @@ window.HQ_SCENES = () => {
   flowBox.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') flowGo(fa - 1); if (e.key === 'ArrowRight') flowGo(fa + 1); if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); crewCards[fa].classList.toggle('is-flipped'); } });
   crewEl.addEventListener('pointerdown', e => { dragX = e.clientX; dragged = false; });
   addEventListener('pointerup', e => { if (dragX === null) return; const dx = e.clientX - dragX; dragX = null; if (Math.abs(dx) > 40) { dragged = true; flowGo(fa + (dx < 0 ? 1 : -1)); setTimeout(() => { dragged = false; }, 50); } });
-  flowBox.addEventListener('pointerenter', () => { flowHover = true; }); flowBox.addEventListener('pointerleave', () => { flowHover = false; });
   let flowVis = false;
   ScrollTrigger.create({ trigger: flowBox, start: 'top bottom', end: 'bottom top', onToggle: s => { flowVis = s.isActive; } });
-  if (!reduce) setInterval(() => { if (flowShown && flowVis && !flowHover && !crewCards[fa].classList.contains('is-flipped') && document.activeElement !== flowBox) flowGo(fa + 1); }, 3800);
+  let flowTouch = 0; const flowHold = () => { flowTouch = performance.now(); };
+  ['pointerdown', 'keydown'].forEach(ev => flowBox.addEventListener(ev, flowHold));
+  if (!reduce) setInterval(() => { if (flowShown && flowVis && !document.hidden && performance.now() - flowTouch > 4000 && !crewCards[fa].classList.contains('is-flipped')) flowGo(fa + 1); }, 2000);
   if (reduce) flowGo(0, true); else gsap.set(crewCards, { x: 0, y: 140, z: -500, rotationY: 180, autoAlpha: 0 });
   addEventListener('resize', () => { if (flowShown) flowGo(fa, true); });
 

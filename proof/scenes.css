@@ -691,13 +691,6 @@
   .dh .opt em{margin-top:4px;font-size:20px}
   .pl.merchsec{padding:clamp(80px,11vh,120px) 0 clamp(16px,2.5vh,36px)}
   .merchsec .mcard{flex-basis:clamp(220px,min(27vw,(100svh - 360px) / 1.43),440px)}
-  /* crew: card and its text side by side so the whole carousel fits one screen */
-  .cardsec .pl__head{max-width:none}
-  .cardsec .flow{grid-template-columns:minmax(0,2fr) minmax(0,1fr);justify-items:stretch;gap:clamp(20px,3vw,50px)}
-  .cardsec .flow__stage{--cw:clamp(200px,min(18vw,calc((100svh - 345px) / 1.5)),400px)}
-  .cardsec .flow__info{position:relative;z-index:2}
-  .cardsec .flow__info{text-align:left;max-width:420px}
-  .cardsec .flow__info > *{margin-left:0;margin-right:auto;justify-content:flex-start}
 }
 @media (min-width:901px) and (max-height:920px){
   .dh__stats{margin-top:clamp(10px,2vh,28px);padding:clamp(8px,1.6vh,20px) 0}
@@ -707,4 +700,21 @@
 @media (min-width:901px) and (max-height:920px){
   .pl.merchsec{padding-top:clamp(96px,13vh,124px)}
   .merchsec .mcard{flex-basis:clamp(210px,min(27vw,(100svh - 390px) / 1.43),440px)}
+}
+
+/* crew: heading centred over the deck at every size */
+.cardsec .pl__head{max-width:760px;margin-left:auto;margin-right:auto;text-align:center}
+.cardsec .pl__head .eyebrow{justify-content:center}
+.cardsec .pl__head .lead{margin-left:auto;margin-right:auto}
+.cardsec .pl__head h2 br{display:none}
+@media (min-width:901px){
+  /* crew: centred and compact so heading, deck and details share one screen */
+  .pl.cardsec{padding:clamp(72px,10vh,110px) 0 clamp(32px,5vh,70px)}
+  .cardsec .pl__head{margin-bottom:clamp(8px,2vh,30px)}
+  .cardsec h2{font-size:clamp(34px,min(4vw,7vh),64px)}
+  .cardsec .flow{gap:clamp(4px,1.2vh,16px)}
+  .cardsec .flow__stage{--cw:clamp(180px,min(20vw,calc((100svh - 445px) / 1.5)),400px)}
+  .cardsec .flow__info h3{font-size:clamp(30px,min(3.4vw,6vh),56px);margin-bottom:8px}
+  .cardsec .flow__info p#flowBio{font-size:15px;min-height:0}
+  .cardsec .flow__nav{margin-top:clamp(8px,1.6vh,20px)}
 }
