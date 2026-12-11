@@ -709,7 +709,11 @@
 .cardsec .pl__head h2 br{display:none}
 @media (min-width:901px){
   /* crew: centred and compact so heading, deck and details share one screen */
-  .pl.cardsec{padding:clamp(72px,10vh,110px) 0 clamp(32px,5vh,70px)}
+  .pl.cardsec{padding:clamp(72px,10vh,110px) 0 clamp(96px,13vh,160px)}
+  .cardsec .chase2{margin-top:clamp(64px,9vh,120px)}
+  .card.chase2__card{width:min(26vw,380px,calc((100svh - 250px) / 1.45))}
+  .chase2__stage{min-height:0}
+  .chase2__stage{padding-bottom:24px}
   .cardsec .pl__head{margin-bottom:clamp(8px,2vh,30px)}
   .cardsec h2{font-size:clamp(34px,min(4vw,7vh),64px)}
   .cardsec .flow{gap:clamp(4px,1.2vh,16px)}
